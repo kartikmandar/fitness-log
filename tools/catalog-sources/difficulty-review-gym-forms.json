@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "ratings": [
+    {"id": "openbody-russian-twist-cable-2f97796d54", "name": "Cable Russian Twist", "equipment": ["cable", "swiss_ball"], "difficulty": "beginner", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Cable_Russian_Twists.json", "note": "The pinned beginner exercise supports the upper back on a stability ball with feet planted and hips elevated. The cable pulls from beside the ball as the torso turns."},
+    {"id": "openbody-squat-barbell-narrow-stance-fa1a9cd152", "name": "Narrow Stance Squat", "equipment": ["barbell"], "difficulty": "intermediate", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Narrow_Stance_Squats.json", "note": "The published intermediate form places the bar across the upper back and uses both feet in a stance narrower than shoulder width for each squat."}
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "redirects": {
+    "openactivity-lib-1773070890279-znlgak": "fitnesslog-childs-pose-arms-forward",
+    "openactivity-lib-1773092799229-fb1ixe": "oedb-636",
+    "openactivity-lib-1773096605677-uo3a49": "oedb-1243",
+    "openactivity-lib-1773372063530-10l80a": "oedb-1388",
+    "openactivity-lib-1774765233035-hfoj5n": "openbody-walk",
+    "openactivity-lib-1774910700271-4ovl5u": "oedb-184",
+    "openactivity-lib-1787797554171-f6f8x0": "oedb-1093",
+    "openactivity-lib-1788127150848-3p7f4b": "fitnesslog-alternating-forward-lunge",
+    "openactivity-lib-1788127151571-sjrdpi": "oedb-981",
+    "openactivity-lib-1788127152283-bzkq6f": "oedb-1111",
+    "openactivity-lib-1788127152429-shr81h": "oedb-1112",
+    "openactivity-lib-1788127154785-e8w69v": "openbody-pull-up-band-assisted-3e8addc4e3",
+    "openactivity-lib-1788127155642-o7ytn2": "oedb-1283",
+    "openactivity-lib-1788127156883-69wd64": "oedb-1523",
+    "openactivity-lib-1788127157163-6l84s6": "oedb-1091",
+    "openactivity-lib-1788127159239-035tg3": "oedb-1774",
+    "openactivity-lib-1788127159372-46axs4": "oedb-194",
+    "openactivity-lib-1788127160552-kfegp1": "oedb-910",
+    "openactivity-lib-1788127160834-th0qwn": "oedb-2492",
+    "openactivity-lib-1788127164724-zd6ws8": "openbody-standing-long-jump",
+    "openactivity-lib-1788127165307-cic3bw": "openbody-tuck-jump",
+    "openactivity-lib-1788127166838-l04nmq": "fitnesslog-balance-trainer-dome-squat",
+    "openactivity-lib-1788127167222-xq02da": "openbody-walk",
+    "openactivity-lib-1788127168127-zn51wk": "oedb-177",
+    "openactivity-lib-1788127168254-8qspnb": "oedb-624",
+    "openactivity-lib-1788127168630-2agelu": "oedb-1526",
+    "openactivity-lib-1788127168758-mh5481": "oedb-962",
+    "openactivity-lib-1788127169012-qylx1d": "openbody-air-bike",
+    "openactivity-lib-1788127170254-7wo2sp": "oedb-1713",
+    "openactivity-lib-1788127172532-89md5q": "oedb-1858",
+    "openactivity-lib-1788127172653-p797r9": "oedb-1855",
+    "openactivity-lib-1788127172784-9sl85e": "oedb-1854",
+    "openactivity-lib-1788127172904-sdnnu2": "oedb-1859",
+    "openactivity-lib-1788127173785-5afjv4": "fitnesslog-jump-rope-high-knees",
+    "openactivity-lib-1788127174049-5esji6": "oedb-57",
+    "openactivity-lib-1788127174563-rgrzdk": "oedb-1100",
+    "openactivity-lib-1788131476278-972rfz": "openyoga-downward-facing-dog",
+    "openactivity-lib-1788131476481-m1hnsw": "openyoga-upward-facing-dog",
+    "openactivity-lib-1788131476640-a7oys9": "openyoga-standing-forward-bend",
+    "openactivity-lib-1788131476792-pqof89": "openyoga-warrior-i",
+    "openactivity-lib-1788131476970-mdli1f": "openyoga-warrior-ii",
+    "openactivity-lib-1788131477144-1akope": "openyoga-warrior-iii",
+    "openactivity-lib-1788131481361-f58zo7": "oedb-1409",
+    "openactivity-lib-1788132443491-mlmj2t": "openyoga-seated-twist",
+    "openactivity-lib-1788215813531-1bfyy2": "oedb-1131",
+    "openactivity-lib-1788215814609-tvj2mn": "oedb-1372",
+    "openactivity-lib-1788215816360-ia92wa": "oedb-2493",
+    "openactivity-lib-1788215816531-siy09b": "oedb-990",
+    "openactivity-lib-1788215817500-pnz1t5": "oedb-1489",
+    "openactivity-lib-1788215817797-nvbfl0": "fitnesslog-simultaneous-battle-rope-slams",
+    "openactivity-lib-1788215818132-vo5n2c": "openbody-carioca",
+    "openactivity-lib-1788215818427-v972mz": "oedb-1884",
+    "openactivity-lib-1788215818631-fgu9jy": "oedb-1860",
+    "openactivity-lib-1788215819863-5cdwws": "openbody-fallout-suspension-d4fe676a0b",
+    "openactivity-lib-1788279083464-o9xqmg": "oedb-1270",
+    "openactivity-lib-1788297353961-b9h7vj": "oedb-623"
+  },
+  "retired": {
+    "openactivity-lib-1772519902674-jdjkxi": "Running Session",
+    "openactivity-lib-1774910663899-yw2hnq": "Seated Sled Leg Press",
+    "openactivity-lib-1775591936138-we2udo": "Dumbbell Hip Hinge into an Upright Row",
+    "openactivity-lib-1775591937519-upjsef": "Goblet Squat into a Dumbbell Chop",
+    "openactivity-lib-1775591938822-jcugjh": "Dumbbell Reverse Lunge with Knee Drive",
+    "openactivity-lib-1775591940105-5zek5o": "Single-Dumbbell Row into a Triceps Kickback",
+    "openactivity-lib-1775591941437-d9plhc": "Dumbbell Push-Up with a Plank Row",
+    "openactivity-lib-1775591944094-8ulgb3": "Hammer Curl into a Dumbbell Overhead Press",
+    "openactivity-lib-1776657681638-kwmljk": "Clamshell from a Side Plank",
+    "openactivity-lib-1787797556396-9ichtq": "Foam Rolling Session",
+    "openactivity-lib-1787911238545-gjd0sp": "Timed Rope Skipping",
+    "openactivity-lib-1787950346772-a64vuv": "Jogging Session",
+    "openactivity-lib-1788127147797-k8eiol": "Unloaded Squat to a Box",
+    "openactivity-lib-1788127149515-6uxo07": "Hip Hinge with a Dowel",
+    "openactivity-lib-1788127150995-t90fsj": "Unloaded Walking Lunge",
+    "openactivity-lib-1788127151433-lcvxul": "Cross-Behind Lunge",
+    "openactivity-lib-1788127151858-8cqje7": "Side Step-Up",
+    "openactivity-lib-1788127154215-sobko1": "Handstand Hold with Wall Support",
+    "openactivity-lib-1788127154926-vordma": "Slow-Lowering Pull-Up",
+    "openactivity-lib-1788127155783-43uep5": "Chest-Supported Machine Row",
+    "openactivity-lib-1788127156072-mfsftb": "Row against Elastic Resistance",
+    "openactivity-lib-1788127156480-scccp9": "Front-Racked Kettlebell Carry",
+    "openactivity-lib-1788127156608-zr0m90": "Single-Dumbbell Overhead Carry",
+    "openactivity-lib-1788127156747-11hou9": "Sandbag Carry in a Bear Hug",
+    "openactivity-lib-1788127158112-bf1lf9": "Diagonal Cable Chops",
+    "openactivity-lib-1788127158956-db9s5d": "Lying EZ-Bar Triceps Extension to the Forehead",
+    "openactivity-lib-1788127160971-17mlv1": "Side-Lying Clamshell",
+    "openactivity-lib-1788127161510-woss4z": "Overhead Cable Press",
+    "openactivity-lib-1788127162061-v1svxb": "Squat with Cable Resistance",
+    "openactivity-lib-1788127162318-gqwv9a": "Kettlebell Clean to Goblet Hold",
+    "openactivity-lib-1788127162678-0e15ua": "Kettlebell Press with Leg Drive",
+    "openactivity-lib-1788127162812-vnbnfj": "Clean and Press with One Kettlebell",
+    "openactivity-lib-1788127163191-q140y0": "Kettlebell Halo Around the Head",
+    "openactivity-lib-1788127163311-gtnv5n": "One-Hand Kettlebell Swing",
+    "openactivity-lib-1788127163443-z6xe58": "Kettlebell Figure-Eight Pass",
+    "openactivity-lib-1788127165687-b1ojip": "Two-Leg Pogo Hops",
+    "openactivity-lib-1788127166080-glmap4": "Medicine Ball Wall Throw with Rotation",
+    "openactivity-lib-1788127166196-ulubco": "Backward Drag with a Weighted Sled",
+    "openactivity-lib-1788127166329-bd2myb": "Heel-to-Toe Balance Hold",
+    "openactivity-lib-1788127166459-a4z4uh": "Eyes-Closed Single-Leg Balance",
+    "openactivity-lib-1788127166587-ahh6u0": "Single-Leg Balance Reach",
+    "openactivity-lib-1788127166714-8vk1yc": "Single-Leg Balance on Foam",
+    "openactivity-lib-1788127166970-bgo1ls": "Heel-to-Toe Balance Walk",
+    "openactivity-lib-1788127167097-lpp3i3": "Single-Leg Hop with a Held Landing",
+    "openactivity-lib-1788127167886-rbo5np": "Trail Running Session",
+    "openactivity-lib-1788127170136-kdqj9l": "Calf Stretch with Forefoot Elevated",
+    "openactivity-lib-1788127171004-1u3kvm": "Hanging Lat Stretch on a Bar",
+    "openactivity-lib-1788127171241-a6n3by": "Forward and Sideways Leg Swings",
+    "openactivity-lib-1788127171488-id3bkn": "Walking Knee-to-Chest Hug",
+    "openactivity-lib-1788127171609-943j0q": "Walking Quadriceps Stretch",
+    "openactivity-lib-1788127171978-mpee9q": "Femur Circle at the Hip",
+    "openactivity-lib-1788127172096-3ih9za": "Ankle Dorsiflexion Rocks at a Wall",
+    "openactivity-lib-1788127173160-e0sqk1": "Upper-Back Foam Rolling",
+    "openactivity-lib-1788127173292-s62df5": "Lat Foam Rolling",
+    "openactivity-lib-1788127173413-qk8o6k": "Foot Massage with a Lacrosse Ball",
+    "openactivity-lib-1788127173536-rusbqp": "Burpee without Push-Up or Jump",
+    "openactivity-lib-1788127173661-eer4hy": "Burpee with an Overhead Target Touch",
+    "openactivity-lib-1788127173914-uj2guz": "Double-Under Rope Skipping",
+    "openactivity-lib-1788127174179-bb6gq0": "Reverse-Support Crab Walk",
+    "openactivity-lib-1788127174307-k1y0oj": "Shuttle Running Drill",
+    "openactivity-lib-1788127174688-ghdii4": "Partial Turkish Get-Up with a Kettlebell",
+    "openactivity-lib-1788131479625-fldfd0": "Unloaded V-Up",
+    "openactivity-lib-1788131480690-0niuda": "Dive-Bomber Push-Up",
+    "openactivity-lib-1788213140641-47gvmk": "Standing Knee Extension with a Cable",
+    "openactivity-lib-1788215815152-hudgso": "Overhead Kettlebell Press",
+    "openactivity-lib-1788215816728-n2pf1u": "Quadruped Bent-Knee Hip Abduction",
+    "openactivity-lib-1788215817034-05aulq": "Underhand Chin-Over-Bar Hold",
+    "openactivity-lib-1788215817328-fnad49": "Lateral Shuffle Drill",
+    "openactivity-lib-1788215817646-ee2qfp": "Shadowboxing Practice",
+    "openactivity-lib-1788215818282-pn2rqw": "Alternating Toe Taps on a Box",
+    "openactivity-lib-1788215819211-6aywbf": "Squat-to-Stand Mobility",
+    "openactivity-lib-1788215819359-z24r94": "Wrist Flexor Stretch from Kneeling",
+    "openactivity-lib-1788215819523-uef2jx": "Hamstring Curl on a Stability Ball",
+    "openactivity-lib-1788215819678-iw9r3o": "Chest Press with Suspension Straps",
+    "openactivity-lib-1788215820023-aw066u": "Stability-Ball Plank Circles",
+    "openactivity-lib-1788215820183-73hzc9": "Pike on a Stability Ball",
+    "openactivity-lib-1788278975053-3ihvgs": "Two-Arm Standing Low-to-High Cable Chest Press",
+    "openactivity-lib-1788380793729-9lkq8o": "Glute-Focused Step-Up",
+    "openactivity-lib-1788389639483-53whru": "Forward Drag with a Weighted Sled"
+  },
+  "schema_version": 1,
+  "tracking": {
+    "openactivity-lib-1772519902674-jdjkxi": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "openactivity-lib-1774910663899-yw2hnq": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591936138-we2udo": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591937519-upjsef": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591938822-jcugjh": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591940105-5zek5o": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591941437-d9plhc": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1775591944094-8ulgb3": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1776657681638-kwmljk": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1787797556396-9ichtq": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1787911238545-gjd0sp": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1787950346772-a64vuv": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "openactivity-lib-1788127147797-k8eiol": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127149515-6uxo07": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127150995-t90fsj": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127151433-lcvxul": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127151858-8cqje7": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127154215-sobko1": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127154926-vordma": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127155783-43uep5": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127156072-mfsftb": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127156480-scccp9": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    },
+    "openactivity-lib-1788127156608-zr0m90": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    },
+    "openactivity-lib-1788127156747-11hou9": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    },
+    "openactivity-lib-1788127158112-bf1lf9": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127158956-db9s5d": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127160971-17mlv1": {
+      "load_mode": "variable",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127161510-woss4z": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127162061-v1svxb": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127162318-gqwv9a": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127162678-0e15ua": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127162812-vnbnfj": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127163191-q140y0": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127163311-gtnv5n": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127163443-z6xe58": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    },
+    "openactivity-lib-1788127165687-b1ojip": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127166080-glmap4": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788127166196-ulubco": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    },
+    "openactivity-lib-1788127166329-bd2myb": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127166459-a4z4uh": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127166587-ahh6u0": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127166714-8vk1yc": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127166970-bgo1ls": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127167097-lpp3i3": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127167886-rbo5np": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "openactivity-lib-1788127170136-kdqj9l": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127171004-1u3kvm": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127171241-a6n3by": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127171488-id3bkn": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127171609-943j0q": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127171978-mpee9q": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127172096-3ih9za": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127173160-e0sqk1": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127173292-s62df5": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127173413-qk8o6k": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127173536-rusbqp": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127173661-eer4hy": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127173914-uj2guz": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788127174179-bb6gq0": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127174307-k1y0oj": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788127174688-ghdii4": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788131479625-fldfd0": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788131480690-0niuda": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788213140641-47gvmk": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788215815152-hudgso": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788215816728-n2pf1u": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788215817034-05aulq": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788215817328-fnad49": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "openactivity-lib-1788215817646-ee2qfp": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788215818282-pn2rqw": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788215819211-6aywbf": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788215819359-z24r94": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openactivity-lib-1788215819523-uef2jx": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788215819678-iw9r3o": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788215820023-aw066u": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788215820183-73hzc9": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788278975053-3ihvgs": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openactivity-lib-1788380793729-9lkq8o": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openactivity-lib-1788389639483-53whru": {
+      "load_mode": "external",
+      "tracking_type": "time_weight"
+    }
+  }
+}

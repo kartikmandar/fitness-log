@@ -1,0 +1,5 @@
+services:
+  app:
+    volumes:
+      - ./app:/app:ro
+    command: ["gunicorn", "--bind", "0.0.0.0:8080", "--worker-class", "gthread", "--workers", "1", "--threads", "4", "--timeout", "30", "--graceful-timeout", "20", "--worker-tmp-dir", "/tmp", "--no-control-socket", "--reload", "portable:application"]

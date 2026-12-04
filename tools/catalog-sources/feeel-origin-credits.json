@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "feeel_revision": "1b939a57f6e1dc05b0f8e38f166e18107ada4b16",
+  "verified_sha256": {
+    "feeel_license": "fdef3c3f57fa6096c6a562656e80e917bf50c5cd1d3d31f1789b5615c5d39847",
+    "feeel_bundle": "1c4e19e75f37c625efc09d601e298a1a662de667bf90fd80f5d889178aaa626d",
+    "feeel_mapping": "4073067b8bb597b017ce05503147849872d773b0da40454d1607b81eb54857f8",
+    "wger_snapshot": "01829dce280837646b953a00349ddf6580521a3444c7d616807474bd8c54bc90"
+  },
+  "rows": [
+    {
+      "exercise_id": "oedb-981",
+      "feeel_key": "stepUps",
+      "translation_id": 1499,
+      "bundle_line": 529,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-983",
+      "feeel_key": "highKnees",
+      "translation_id": 1529,
+      "bundle_line": 3989,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-986",
+      "feeel_key": "sideSplitSquatsL",
+      "translation_id": 1574,
+      "bundle_line": 5393,
+      "contributors": [
+        "paolo.dev",
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-988",
+      "feeel_key": "bulgarianSplitSquatsL",
+      "translation_id": 1602,
+      "bundle_line": 6191,
+      "contributors": [
+        "paolo.dev",
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-990",
+      "feeel_key": "kneelingKickbacks",
+      "translation_id": 1630,
+      "bundle_line": 7056,
+      "contributors": [
+        "paolo.dev",
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-994",
+      "feeel_key": "armCirclesFW",
+      "translation_id": 1687,
+      "bundle_line": 8991,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-995",
+      "feeel_key": "armCirclesBW",
+      "translation_id": 1702,
+      "bundle_line": 9292,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-997",
+      "feeel_key": "fourCountBurpees",
+      "translation_id": 1731,
+      "bundle_line": 10010,
+      "contributors": [
+        "mondstern",
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-998",
+      "feeel_key": "noPushUpBurpees",
+      "translation_id": 1742,
+      "bundle_line": 10454,
+      "contributors": [
+        "mondstern",
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1000",
+      "feeel_key": "floorDips",
+      "translation_id": 1767,
+      "bundle_line": 11115,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1004",
+      "feeel_key": "shoulderRotationFW",
+      "translation_id": 1814,
+      "bundle_line": 14601,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1005",
+      "feeel_key": "shoulderRotationBW",
+      "translation_id": 1826,
+      "bundle_line": 14948,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1007",
+      "feeel_key": "headTurns",
+      "translation_id": 1847,
+      "bundle_line": 15521,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1008",
+      "feeel_key": "lateralNeckStretchL",
+      "translation_id": 1860,
+      "bundle_line": 15893,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1010",
+      "feeel_key": "backNeckStretch",
+      "translation_id": 1884,
+      "bundle_line": 16538,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1011",
+      "feeel_key": "frontNeckStretch",
+      "translation_id": 1896,
+      "bundle_line": 16886,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1013",
+      "feeel_key": "levatorScapulaeStretchL",
+      "translation_id": 1909,
+      "bundle_line": 17294,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1015",
+      "feeel_key": "neckCirclesCW",
+      "translation_id": 1913,
+      "bundle_line": 17427,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1016",
+      "feeel_key": "neckCirclesCCW",
+      "translation_id": 1915,
+      "bundle_line": 17504,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1017",
+      "feeel_key": "neckHalfCircles",
+      "translation_id": 1917,
+      "bundle_line": 17602,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1018",
+      "feeel_key": "headTilts",
+      "translation_id": 1919,
+      "bundle_line": 17658,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1019",
+      "feeel_key": "sidePlankR",
+      "translation_id": 1923,
+      "bundle_line": 17940,
+      "contributors": [
+        "Miroslav Mazel"
+      ]
+    },
+    {
+      "exercise_id": "oedb-1020",
+      "feeel_key": "pistolSquatsR",
+      "translation_id": 1938,
+      "bundle_line": 18263,
+      "contributors": [
+        "paolo.dev",
+        "Miroslav Mazel"
+      ]
+    }
+  ]
+}

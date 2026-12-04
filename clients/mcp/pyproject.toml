@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fitness-log-mcp"
+version = "0.1.0"
+description = "Model Context Protocol adapter for a private Fitness Log instance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["anyio==4.16.0", "mcp==2.3.0", "pydantic>=2.12,<3", "starlette==1.10.0", "uvicorn==0.55.0"]
+
+[project.scripts]
+fitness-log-mcp = "fitness_log_mcp.server:main"
+fitness-log-mcp-http = "fitness_log_mcp.remote:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fitness_log_mcp"]

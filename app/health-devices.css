@@ -1,0 +1,269 @@
+.health-device-pair,
+.health-device-code-controls,
+.health-device-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 7px 10px;
+}
+
+.health-device-pair,
+.health-device-list-head,
+.health-device-code-panel,
+#health-device-https-note {
+  margin-top: 12px;
+}
+
+.health-device-pair label {
+  flex: 1 1 9rem;
+  min-width: 0;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.health-device-pair select {
+  margin-top: 4px;
+}
+
+.health-device-code-panel {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7faf6;
+}
+
+.health-device-code-panel > p,
+.health-device-code-panel > label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+
+.health-device-code-controls input {
+  flex: 1 1 14rem;
+  font-family: ui-monospace, monospace;
+}
+
+.health-device-code-controls + p,
+.health-device-status:not(:empty) {
+  margin-top: 6px;
+}
+
+.health-device-status.error {
+  color: var(--error);
+}
+
+.health-device-list-head {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.health-device-list-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.health-device-list li {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.health-device-list .hint {
+  margin-top: 1px;
+}
+
+.health-trends-dialog {
+  width: min(100% - 24px, 540px);
+  max-height: calc(100dvh - 24px);
+  padding: 0 15px 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: var(--ink);
+  background: var(--card);
+}
+
+.health-trends-dialog::backdrop {
+  background: rgb(16 38 29 / 56%);
+}
+
+.health-trends-heading {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px 4px;
+  background: var(--card);
+}
+
+.health-coverage-actions {
+  margin-top: 8px;
+}
+
+.health-device-remove-dialog {
+  width: min(100% - 24px, 430px);
+}
+
+.health-device-remove-dialog .health-trends-heading h2 {
+  margin: 0;
+}
+
+.health-device-remove-dialog > p:not(:empty) {
+  margin-block: 8px;
+}
+
+.health-device-remove-source {
+  font-weight: 650;
+}
+
+.health-device-remove-form:not([hidden]) {
+  display: grid;
+  gap: 4px;
+  margin-block: 12px;
+}
+
+.health-device-remove-form input {
+  max-width: 13rem;
+  font-family: ui-monospace, monospace;
+}
+
+.health-device-remove-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#health-device-remove-confirm {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.health-coverage-source {
+  display: grid;
+  gap: 4px;
+  margin-block: 8px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.health-coverage-period {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.health-coverage-period h3 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.health-coverage-period > p {
+  margin-top: 4px;
+}
+
+.health-coverage-period table {
+  width: 100%;
+  margin-top: 7px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .84rem;
+}
+
+.health-coverage-period :is(th, td) {
+  padding: 5px 3px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.health-coverage-period thead th {
+  color: var(--deep);
+}
+
+.health-coverage-period tbody th {
+  padding-block: 0;
+}
+
+.health-coverage-metric {
+  width: 100%;
+  padding: 5px 2px;
+  font-size: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.health-coverage-period :is(th, td):nth-child(2) {
+  width: 3.35em;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.health-coverage-period :is(th, td):last-child {
+  width: 44%;
+  padding-inline-start: 9px;
+}
+
+.health-coverage-detail {
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.health-coverage-back {
+  padding-inline-start: 0;
+}
+
+.health-coverage-detail h3 {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.health-coverage-detail h3,
+.health-coverage-metric {
+  scroll-margin-block-start: 65px;
+}
+
+.health-coverage-jump {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 7px;
+  margin-block: 10px;
+}
+
+.health-coverage-jump :is(label, p) {
+  grid-column: 1 / -1;
+}
+
+.health-coverage-jump label {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.health-coverage-jump button {
+  min-width: 44px;
+}
+
+.health-coverage-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.health-coverage-pages button {
+  padding-inline: 5px;
+}
+
+.health-coverage-readings td:last-child {
+  font-weight: 650;
+}

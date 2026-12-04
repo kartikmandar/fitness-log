@@ -1,0 +1,179 @@
+{
+  "groups": [
+    "abdominals",
+    "biceps",
+    "calves",
+    "chest",
+    "core",
+    "deltoids",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "hip_adductors",
+    "hip_flexors",
+    "lats",
+    "lower_back",
+    "neck",
+    "obliques",
+    "quadriceps",
+    "rotator_cuff",
+    "serratus_anterior",
+    "teres_major",
+    "tibialis",
+    "triceps",
+    "upper_back"
+  ],
+  "aliasesByGroup": {
+    "abdominals": [
+      "rectus_abdominis",
+      "transverse_abdominis",
+      "transversus_abdominis"
+    ],
+    "biceps": [
+      "biceps_brachii",
+      "biceps_long_head",
+      "biceps_short_head",
+      "brachialis"
+    ],
+    "calves": [
+      "gastrocnemius",
+      "soleus"
+    ],
+    "chest": [
+      "pectorals",
+      "pectoralis_major",
+      "pecs_clavicular",
+      "pecs_sternocostal"
+    ],
+    "deltoids": [
+      "deltoid",
+      "anterior_deltoid",
+      "lateral_deltoid",
+      "posterior_deltoid",
+      "delt_anterior",
+      "delt_lateral",
+      "delt_posterior"
+    ],
+    "forearms": [
+      "brachioradialis",
+      "wrist_flexors",
+      "wrist_extensors"
+    ],
+    "glutes": [
+      "gluteus_maximus",
+      "gluteus_medius",
+      "gluteus_minimus"
+    ],
+    "hamstrings": [
+      "hamstring_complex"
+    ],
+    "hip_adductors": [
+      "adductors"
+    ],
+    "lats": [
+      "latissimus_dorsi"
+    ],
+    "lower_back": [
+      "erector_spinae",
+      "spinal_erectors",
+      "quadratus_lumborum"
+    ],
+    "neck": [
+      "neck_extensors",
+      "neck_flexors"
+    ],
+    "obliques": [
+      "obliques_external"
+    ],
+    "quadriceps": [
+      "rectus_femoris"
+    ],
+    "tibialis": [
+      "tibialis_anterior",
+      "tibialis_posterior"
+    ],
+    "triceps": [
+      "triceps_brachii",
+      "triceps_long_head",
+      "triceps_lateral_head"
+    ],
+    "upper_back": [
+      "rhomboids",
+      "trapezius",
+      "traps_upper",
+      "traps_middle",
+      "traps_lower",
+      "upper_trapezius",
+      "middle_trapezius",
+      "lower_trapezius"
+    ]
+  },
+  "seedPrimary": {
+    "arms-down-dead-bug": [
+      "abdominals"
+    ],
+    "chair-sit-to-stand": [
+      "quadriceps",
+      "gluteus_maximus"
+    ],
+    "double-leg-calf-raise": [
+      "gastrocnemius",
+      "soleus"
+    ],
+    "floor-push-up": [
+      "pectoralis_major",
+      "triceps"
+    ],
+    "glute-bridge": [
+      "gluteus_maximus",
+      "hamstrings"
+    ],
+    "glute-bridge-band": [
+      "gluteus_maximus",
+      "hamstrings"
+    ],
+    "hip-hinge": [
+      "gluteus_maximus",
+      "hamstrings"
+    ],
+    "kickstand-hip-hinge": [
+      "gluteus_maximus",
+      "hamstrings"
+    ],
+    "knee-warmup-slide": [],
+    "low-band-row": [
+      "latissimus_dorsi",
+      "middle_trapezius",
+      "lower_trapezius"
+    ],
+    "quad-set": [
+      "quadriceps"
+    ],
+    "shallow-wall-push-up": [
+      "pectoralis_major",
+      "triceps"
+    ],
+    "short-curl-up": [
+      "rectus_abdominis"
+    ],
+    "shoulder-blade-set": [],
+    "shoulder-internal-rotation-hold": [],
+    "single-arm-band-row": [
+      "latissimus_dorsi",
+      "middle_trapezius",
+      "lower_trapezius"
+    ],
+    "supine-heel-slide": [
+      "abdominals"
+    ],
+    "supine-march": [
+      "abdominals"
+    ],
+    "supported-hip-abduction": [
+      "gluteus_medius"
+    ],
+    "supported-hip-abduction-band": [
+      "gluteus_medius"
+    ]
+  }
+}

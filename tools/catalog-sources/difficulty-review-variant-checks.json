@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "ratings": [
+    {
+      "id": "openbody-ankle-circles",
+      "name": "Ankle Circles",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Ankle_Circles.json",
+      "note": "The pinned source grades the unloaded ankle circle in which the moving foot is lifted from the floor."
+    },
+    {
+      "id": "openbody-bench-press-smith-machine-4192de6040",
+      "name": "Smith Machine Bench Press",
+      "equipment": [
+        "flat_bench",
+        "smith_machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Muscle & Strength",
+      "url": "https://www.muscleandstrength.com/exercises/smith-machine-bench-press.html",
+      "note": "The Beginner card shows a flat-bench press with a bilateral overhand grip in a Smith machine."
+    },
+    {
+      "id": "openbody-campus-board-ladder-af69d1932f",
+      "name": "Campus Ladders",
+      "equipment": [
+        "campus_board"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/assets/contentfiles/pdf/Climbing-Wall-Facilities-Position-Statement-%5B2015-2021%5D-as-updated-0516-KH-cover.pdf#page=25",
+      "note": "This editorial grade applies to footless rung-by-rung ladders. The climbing body treats dynamic unsupported campus-board work as an advanced training method."
+    },
+    {
+      "id": "openbody-clean-and-jerk-kettlebell-ec7669878f",
+      "name": "Kettlebell Clean and Jerk",
+      "equipment": [
+        "kettlebell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/One-Arm_Kettlebell_Clean_and_Jerk.json",
+      "note": "The pinned source grades the one-bell clean and jerk with a second dip to receive the bell overhead."
+    },
+    {
+      "id": "openbody-clean-barbell-split-d9ec64a41e",
+      "name": "Split Clean",
+      "equipment": [
+        "barbell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Split_Clean.json",
+      "note": "The pinned source grades the barbell clean that starts on the floor and receives the load in a split stance."
+    },
+    {
+      "id": "openbody-curl-machine-preacher-ccfa4b1dd0",
+      "name": "Machine Preacher Curl",
+      "equipment": [
+        "machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/machine-preacher-curl",
+      "note": "The Beginner card shows the dedicated seated preacher curl machine with its built-in upper-arm support."
+    },
+    {
+      "id": "openbody-deadlift-barbell-stiff-leg-w-582fd0f005",
+      "name": "Wide-Stance Stiff-Leg Deadlift",
+      "equipment": [
+        "barbell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Wide_Stance_Stiff_Legs.json",
+      "note": "The pinned source grades the floor-start barbell hinge with a wide stance and near-straight knees."
+    },
+    {
+      "id": "openbody-deadlift-stiff-leg-smith-mac-5275ea32bc",
+      "name": "Smith Machine Stiff-Legged Deadlift",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/smith-machine-stiff-legged-deadlift",
+      "note": "The Beginner card shows a bilateral stiff-legged hinge using the Smith machine bar."
+    },
+    {
+      "id": "openbody-dip-machine-40c5f05701",
+      "name": "Dip Machine",
+      "equipment": [
+        "machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Hewn",
+      "url": "https://hewnbody.com/exercises/triceps-dip-machine",
+      "note": "The publisher gives the seated press-down machine its easiest learning grade. The machine supports the user's weight throughout."
+    },
+    {
+      "id": "openbody-fallout-suspension-d4fe676a0b",
+      "name": "Suspended Fallout",
+      "equipment": [
+        "suspension_trainer"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/trx-fallout",
+      "note": "The Intermediate card shows the standing suspension fallout with both feet grounded and both arms reaching overhead."
+    },
+    {
+      "id": "openbody-front-raise-plate-5c64d23b2a",
+      "name": "Front Plate Raise",
+      "equipment": [
+        "weight_plate"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/front-plate-raise",
+      "note": "The Intermediate card shows both hands holding a plate during the straight-arm raise to shoulder height."
+    },
+    {
+      "id": "openbody-hack-squat-machine-narrow-st-45c20dddc8",
+      "name": "Narrow Stance Hack Squat",
+      "equipment": [
+        "machine"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Muscle & Strength",
+      "url": "https://www.muscleandstrength.com/exercises/narrow-hack-squat.html",
+      "note": "The Intermediate card specifies a sled-style hack squat machine and a close foot stance."
+    },
+    {
+      "id": "openbody-inverted-row-rings-4a4a6ec893",
+      "name": "Ring Row",
+      "equipment": [
+        "suspension_trainer"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/ring-row",
+      "note": "The Intermediate card uses gymnastics rings with feet planted and legs extended for the horizontal bodyweight row."
+    },
+    {
+      "id": "openbody-jerk-balance-barbell-4e5ce3b4a6",
+      "name": "Jerk Balance",
+      "equipment": [
+        "barbell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Jerk_Balance.json",
+      "note": "The pinned source grades the front-racked jerk drill that steps into a full split while the rear foot stays planted."
+    },
+    {
+      "id": "openbody-landmine-rotation",
+      "name": "Landmine 180's",
+      "equipment": [
+        "landmine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Landmine_180s.json",
+      "note": "The pinned source shows the landmine-anchored barbell moving in an arc between both sides without an extra handle."
+    },
+    {
+      "id": "openbody-lunge-dumbbell-4e5d637104",
+      "name": "Dumbbell Lunges",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/dumbbell-lunge",
+      "note": "The Beginner card shows the forward lunge and return with a dumbbell at each side."
+    },
+    {
+      "id": "openbody-medicine-ball-throw-backward-f10322d3a7",
+      "name": "Backward Medicine Ball Throw",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Backward_Medicine_Ball_Throw.json",
+      "note": "The pinned source distinguishes the standing backward overhead throw from the forward throw."
+    },
+    {
+      "id": "openbody-medicine-ball-throw-chest-su-e166b43695",
+      "name": "Supine Chest Throw",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Supine_Chest_Throw.json",
+      "note": "The pinned source grades the supine chest pass with a vertical release and catch."
+    },
+    {
+      "id": "openbody-medicine-ball-throw-overhead-31cf804b95",
+      "name": "Supine Two-Arm Overhead Throw",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Supine_Two-Arm_Overhead_Throw.json",
+      "note": "The pinned source grades the supine sit-up throw started behind the head with two arms."
+    },
+    {
+      "id": "openbody-medicine-ball-throw-overhead-4f75c19837",
+      "name": "Supine One-Arm Overhead Throw",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Supine_One-Arm_Overhead_Throw.json",
+      "note": "The pinned source grades the supine sit-up throw started behind the head with one arm."
+    },
+    {
+      "id": "openbody-medicine-ball-throw-scoop-33957f6a11",
+      "name": "Medicine Ball Scoop Throw",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Medicine_Ball_Scoop_Throw.json",
+      "note": "The pinned source grades the distance throw initiated low and released behind the thrower over the head."
+    },
+    {
+      "id": "openbody-muscle-up-rings-c21a705eaa",
+      "name": "Ring Muscle-Up",
+      "equipment": [
+        "suspension_trainer"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/essentials/threshold-training-part-2-muscle-ups",
+      "note": "This editorial grade reflects the strict high-ring pull-through and dip. The coaching progression builds the hanging pull and ring support before joining them."
+    },
+    {
+      "id": "openbody-pistol-squat-box-76e754ec7e",
+      "name": "Box Pistol Squat",
+      "equipment": [
+        "plyo_box"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Caliverse",
+      "url": "https://www.caliverse.app/exercises/box-pistol-squat-1072",
+      "note": "The publisher labels the unsupported box pistol squat Medium. The hips touch the platform with the other leg forward."
+    },
+    {
+      "id": "openbody-pistol-squat-smith-machine-8b51744dc6",
+      "name": "Smith Machine Pistol Squat",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/smith-machine-pistol-squat",
+      "note": "The Intermediate card shows a loaded Smith machine single-leg squat with the free leg held in front."
+    },
+    {
+      "id": "openbody-power-clean-smith-machine-ha-57c5e23d81",
+      "name": "Smith Machine Hang Power Clean",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/smith-machine-hang-power-clean",
+      "note": "The Intermediate card shows a knee-height hang and a high catch in the front rack on guided rails."
+    },
+    {
+      "id": "openbody-pull-up-frenchies-de74908a44",
+      "name": "Frenchies",
+      "equipment": [
+        "pullup_bar"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "Training for Climbing",
+      "url": "https://trainingforclimbing.com/4-pull-up-variations-to-amp-up-your-workouts/",
+      "note": "This editorial grade reflects the linked full pull-ups and held lock-off positions described by the exercise creator."
+    },
+    {
+      "id": "openbody-pull-up-kipping-4d329c70ab",
+      "name": "Kipping Pull-Up",
+      "equipment": [
+        "pullup_bar"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "CrossFit",
+      "url": "https://www.crossfit.com/pro-coach/ask-a-coach-strict-pull-up-before-kipping",
+      "note": "This editorial grade reflects the prerequisite strict pull-up strength and the coordinated swing and pull described by the coach."
+    },
+    {
+      "id": "openbody-push-up-planche-072a556aac",
+      "name": "Planche Push-Up",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "Federazione Italiana Fitness",
+      "url": "https://www.fif.it/images/2023/codice-punteggi.pdf#page=1",
+      "note": "This editorial grade reflects the scored full floor planche push-up with both legs extended together. The competition rubric lists the tuck and straddle variations separately."
+    },
+    {
+      "id": "openbody-reverse-fly-band-82b43c3916",
+      "name": "Band Reverse Fly",
+      "equipment": [
+        "resistance_band"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "JEFIT",
+      "url": "https://www.jefit.com/exercises/53/band-reverse-fly",
+      "note": "The Beginner card shows a standing reverse fly using band handles and the fixed chest-height anchor."
+    },
+    {
+      "id": "openbody-row-smith-machine-bent-over-c78fdbd3f5",
+      "name": "Smith Machine Bent Over Row",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Muscle & Strength",
+      "url": "https://www.muscleandstrength.com/node/3575",
+      "note": "The Beginner card shows the standing hinge and two-arm overhand row in a Smith machine."
+    },
+    {
+      "id": "openbody-shoulder-press-kettlebell-d9032cd186",
+      "name": "Kettlebell Shoulder Press",
+      "equipment": [
+        "kettlebell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Muscle & Strength",
+      "url": "https://www.muscleandstrength.com/exercises/standing-kettlebell-press",
+      "note": "The Intermediate card shows two bells pressed overhead from the front rack without leg drive."
+    },
+    {
+      "id": "openbody-shrug-smith-machine-behind-t-43ea4fb67b",
+      "name": "Smith Machine Behind the Back Shrug",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/smith-machine-behind-the-back-shrug",
+      "note": "The Beginner card places the guided bar behind the standing lifter for the shrug."
+    },
+    {
+      "id": "openbody-side-bend-cable-cb2620e21c",
+      "name": "One-Arm High-Pulley Cable Side Bend",
+      "equipment": [
+        "cable"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/One-Arm_High-Pulley_Cable_Side_Bends.json",
+      "note": "The pinned source shows the one-arm side bend with a single handle attached to a high pulley."
+    },
+    {
+      "id": "openbody-step-up-knee-raise-325d594a8e",
+      "name": "Step-Up with Knee Raise",
+      "equipment": [
+        "plyo_box"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Men's Health",
+      "url": "https://www.menshealth.com/uk/fitness/a753677/step-up-with-knee-raise/",
+      "note": "The source rates the unloaded exercise Easy. This is the platform step-up with the free knee lifted."
+    },
+    {
+      "id": "openbody-svend-press",
+      "name": "Svend Press",
+      "equipment": [
+        "weight_plate"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/svend-press",
+      "note": "The Beginner card shows the standing horizontal press while pinching weight plates between the palms."
+    },
+    {
+      "id": "openbody-triceps-extension-band-overh-8174648d5c",
+      "name": "Overhead Band Triceps Extension",
+      "equipment": [
+        "resistance_band"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/loop-band-standing-tricep-extension",
+      "note": "The Beginner card shows the standing overhead extension with the loop stabilized under the feet."
+    },
+    {
+      "id": "openbody-triceps-stretch-overhead-5ce4453198",
+      "name": "Triceps Stretch",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "American Council on Exercise",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/",
+      "note": "The Beginner card shows the standing overhead elbow bend assisted by the free hand."
+    },
+    {
+      "id": "openbody-upright-row-smith-machine-on-91537e4662",
+      "name": "Smith Machine One-Arm Upright Row",
+      "equipment": [
+        "smith_machine"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/smith-machine-one-arm-upright-row",
+      "note": "The Beginner card shows the single-arm upright row in a Smith machine, ending around upper-arm horizontal."
+    },
+    {
+      "id": "openbody-v-sit",
+      "name": "V-Sit",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "advanced",
+      "basis": "published-rating",
+      "publisher": "Calisthenics.com",
+      "url": "https://calisthenics.com/exercise/v-sit/",
+      "note": "The Advanced card shows a hand-supported hold with both legs above horizontal and both feet off the floor."
+    },
+    {
+      "id": "openbody-wall-ball",
+      "name": "Wall Ball Shot",
+      "equipment": [
+        "medicine_ball"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Fitbod",
+      "url": "https://fitbod.me/exercises/wall-ball",
+      "note": "The Intermediate card shows the squat and overhead throw to a wall target followed by the catch."
+    },
+    {
+      "id": "openbody-windmill-kettlebell-51c7d4bbe4",
+      "name": "Kettlebell Windmill",
+      "equipment": [
+        "kettlebell"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Muscle & Strength",
+      "url": "https://www.muscleandstrength.com/exercises/kettlebell-windmill",
+      "note": "The Intermediate card uses one kettlebell held overhead during the sideward hip hinge."
+    },
+    {
+      "id": "openbody-yoke-carry",
+      "name": "Yoke Carry",
+      "equipment": [
+        "yoke"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Yoke_Walk.json",
+      "note": "The pinned source grades the walk with a yoke-frame crossbar supported on the upper back."
+    },
+    {
+      "id": "openyoga-bharadvajasana-1",
+      "name": "Bharadvaja's Twist",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Yoga.org",
+      "url": "https://yoga.org/poses/bharadvajasana",
+      "note": "The Beginner form turns from a seat with both folded legs to the same side. It matches Bharadvajasana I."
+    },
+    {
+      "id": "openyoga-cow-face",
+      "name": "Cow Face Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "documented-demands",
+      "publisher": "Iyengar Yoga UK",
+      "url": "https://iyengaryoga.org.uk/gomukhasana/",
+      "note": "The full floor pose stacks the thighs and joins the hands behind the back. The two shoulders work in different ranges while the seated base stays asymmetrical."
+    },
+    {
+      "id": "openyoga-eka-pada-utkatasana-1",
+      "name": "Standing Figure Four",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "documented-demands",
+      "publisher": "Yoga Journal, Yoga With Kassandra",
+      "url": "https://www.yogajournal.com/practice/10-minute-yoga-poses-for-beginners/?scope=anon",
+      "note": "The teacher progresses from an upright one-leg balance to a single-leg squat with the free ankle across the thigh and hands in prayer."
+    },
+    {
+      "id": "openyoga-eka-padangushta-vasishtasana",
+      "name": "One Big Toe Pose Dedicated to Sage Vasishta",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "advanced",
+      "basis": "specialist-skill",
+      "publisher": "Ramamani Iyengar Memorial Yoga Institute",
+      "url": "https://www.iyengar-yoga-austria.at/wp-content/uploads/2022/06/Certification-and-Assessment-Guidlines-Juli-2020.pdf#page=41",
+      "note": "The Level 3 syllabus specifies plate 398, with the bottom palm and outer foot supporting a side balance while the top hand holds the raised big toe."
+    },
+    {
+      "id": "openyoga-gate",
+      "name": "Gate Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Yoga.org",
+      "url": "https://yoga.org/poses/parighasana",
+      "note": "The Beginner card shows the kneeling version of Parighasana with the opposite leg extended to the side."
+    },
+    {
+      "id": "openyoga-gorilla",
+      "name": "Gorilla Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "documented-demands",
+      "publisher": "Ashtanga Yoga Denver",
+      "url": "https://ayd.yoga/primary-series/padahastasana",
+      "note": "The deep standing fold places the palms completely under the feet with the legs extending long. The fold depth and wrist position inform the intermediate assessment."
+    },
+    {
+      "id": "openyoga-hindolasana",
+      "name": "Baby Cradle Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Siddhi Yoga",
+      "url": "https://www.siddhiyoga.com/yoga/poses/hindolasana-cradle-pose",
+      "note": "The Beginner card names Hindolasana and shows the seated shin cradle."
+    },
+    {
+      "id": "openyoga-mat-eagle-arms",
+      "name": "Mat Eagle Arms",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Tummee",
+      "url": "https://www.tummee.com/yoga-poses/easy-pose-eagle-arms",
+      "note": "The Beginner card uses the Eagle arm wrap from a seated Easy Pose base."
+    },
+    {
+      "id": "openyoga-paripurna-navasana",
+      "name": "Complete Boat Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Yoga.org",
+      "url": "https://yoga.org/poses/paripurna-navasana",
+      "note": "The Intermediate card refers to Full Boat, balanced on the seat with both legs raised and straight."
+    },
+    {
+      "id": "openyoga-parshva-sukhasana",
+      "name": "Sideways Easy Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Tummee",
+      "url": "https://www.tummee.com/yoga-poses/easy-pose-variation-side-bend-i",
+      "note": "The Beginner card shows the side bend from a cross-legged Easy Pose seat."
+    },
+    {
+      "id": "openyoga-parshva-vrikshasana",
+      "name": "Sideways Tree Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Tummee",
+      "url": "https://www.tummee.com/yoga-poses/vrksasana-side-bend",
+      "note": "The Intermediate card shows a lateral bend in the standing Tree balance."
+    },
+    {
+      "id": "openyoga-pyramid",
+      "name": "Pyramid Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Yoga.org",
+      "url": "https://yoga.org/poses/parsvottanasana",
+      "note": "The Intermediate Parsvottanasana card shows the staggered-stance fold over the forward leg."
+    },
+    {
+      "id": "openyoga-seated-three-limbed-forward-bend",
+      "name": "Seated Three Limbed Forward Bend Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "documented-demands",
+      "publisher": "Ashtanga Yoga Dubai",
+      "url": "https://ashtangayoga.ae/asana/primary/triang-mukha-eka-pada-paschimottanasana/",
+      "note": "One foot folds back beside the hip while the other leg reaches forward into the fold. The grade reflects maintaining both sitting bones on the floor with the asymmetric leg position."
+    },
+    {
+      "id": "openyoga-standing-back-bend",
+      "name": "Standing Back Bend",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Yoga Basics",
+      "url": "https://www.yogabasics.com/asana/standing-backbend/",
+      "note": "The Beginner Anuvittasana card matches the standing backbend."
+    },
+    {
+      "id": "openyoga-tadasana-urdhva-baddha-hastasana",
+      "name": "Mountain Pose—Raised Bound Hands",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Iyengar Yoga UK",
+      "url": "https://iyengaryoga.org.uk/wp-content/uploads/2023/01/IYAGNY-L1-Iyengar-Yoga-Home-Practice-Sequence.pdf#page=1",
+      "note": "The Level I practice sheet includes this interlaced-finger standing arm raise, Urdhva Baddhanguliyasana."
+    },
+    {
+      "id": "openyoga-wide-legged-forward-bend-iii",
+      "name": "Wide Legged Forward Bend III Pose",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "documented-demands",
+      "publisher": "Ashtanga Yoga Denver",
+      "url": "https://ayd.yoga/primary-series/prasarita-padottanasana-d",
+      "note": "Prasarita Padottanasana D folds between the feet while the fingers hold both big toes. Reaching that grip and controlling the forward fold define this intermediate variation."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+include:
+  - project.yml
+
+targets:
+  FitnessLogHealth:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.fitnesslog.health.simulator
+    entitlements:
+      properties:
+        application-identifier: '0000000000.org.example.fitnesslog.health.simulator'
+    scheme:
+      testTargets:
+        - FitnessLogHealthUITests
+  FitnessLogHealthUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests/Simulator/FitnessLogSetupTests.swift
+      - Tests/Simulator/PendingCorrectionPairingTests.swift
+      - path: TestFixture.json
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - target: FitnessLogHealth
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.fitnesslog.health.uitests
+        TEST_TARGET_NAME: FitnessLogHealth

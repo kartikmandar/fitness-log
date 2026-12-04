@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="A simple personal log for training, food habits and recovery.">
+  <meta name="fitness-log-web-release" content="">
+  <title>Fitness Log</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./daily.css">
+  <link rel="stylesheet" href="./progress.css">
+  <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="./programs.css">
+  <link rel="stylesheet" href="./rotation-editor.css">
+  <link rel="stylesheet" href="./starter-plans.css">
+  <link rel="stylesheet" href="./workout-csv.css">
+  <link rel="stylesheet" href="./getting-started.css">
+  <link rel="stylesheet" href="./quick-exercise-picker.css">
+  <link rel="stylesheet" href="./equipment-profiles.css">
+  <link rel="stylesheet" href="./health-devices.css">
+  <link rel="stylesheet" href="./agent-credentials.css">
+  <script defer src="./core.js"></script>
+  <script defer src="./motion-3d.js"></script>
+  <script defer src="./motion-standing.js"></script>
+  <script defer src="./motion-floor.js"></script>
+  <script defer src="./motion-upper.js"></script>
+  <script defer src="./motion-quality.js"></script>
+  <script defer src="./narration.js"></script>
+  <script defer src="./interval-audio.js"></script>
+  <script defer src="./programs.js"></script>
+  <script defer src="./rotation-editor.js"></script>
+  <script defer src="./rotation.js"></script>
+  <script defer src="./progression.js"></script>
+  <script defer src="./starter-plans.js"></script>
+  <script defer src="./exercise-relations.js"></script>
+  <script defer src="./exercise-guides.js"></script>
+  <script defer src="./library.js"></script>
+  <script defer src="./workouts.js"></script>
+  <script defer src="./plate-calculator.js"></script>
+  <script defer src="./training-log.js"></script>
+  <script defer src="./active-workout.js"></script>
+  <script defer src="./workout-duration-editor.js"></script>
+  <script defer src="./workout-screen-awake.js"></script>
+  <script defer src="./apple-health.js"></script>
+  <script defer src="./health-view.js"></script>
+  <script defer src="./health-devices.js"></script>
+  <script defer src="./agent-credentials.js"></script>
+  <script defer src="./install-app.js"></script>
+  <script defer src="./progress-muscles.js"></script>
+  <script defer src="./preferences.js"></script>
+  <script defer src="./getting-started.js"></script>
+  <script defer src="./quick-exercise-picker.js"></script>
+  <script defer src="./equipment-profiles.js"></script>
+  <script defer src="./progress-training.js"></script>
+  <script defer src="./progress.js"></script>
+  <script defer src="./workout-draft.js"></script>
+  <script defer src="./workout-csv.js"></script>
+  <script defer src="./workout-csv-merge.js"></script>
+  <script defer src="./workout-csv-review.js"></script>
+  <script defer src="./supplemental.js"></script>
+  <script defer src="./web-updates.js"></script>
+  <script defer src="./app.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <header class="top">
+    <div class="shell masthead">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand">Fitness Log</span>
+      <span class="storage-label" id="storage-label">Connecting…</span>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <aside id="web-update" class="status web-update" aria-label="Fitness Log update" hidden>
+      <div id="web-update-status" role="status"></div>
+      <button type="button" class="button" id="web-update-reload">Reload app</button>
+    </aside>
+    <section id="daily-view" aria-labelledby="daily-title">
+      <div class="page-title daily-page-title">
+        <div>
+          <h1 id="daily-title" tabindex="-1">Workouts</h1>
+          <p class="hint" id="day-label">Today</p>
+        </div>
+        <button type="button" class="button quiet" id="today">Today</button>
+      </div>
+      <section id="getting-started" hidden></section>
+      <div class="daily-calendar" aria-label="Workout calendar">
+        <div id="daily-week" class="daily-week" aria-label="Weekly schedule"></div>
+        <div class="daily-date-controls">
+          <button type="button" class="button" id="prev-day" aria-label="Previous day">‹</button>
+          <label class="daily-date-label"><span>Choose date</span><input id="day" type="date" aria-label="Workout date" required></label>
+          <button type="button" class="button" id="next-day" aria-label="Next day">›</button>
+        </div>
+      </div>
+      <p class="hint daily-preview" id="future-day-preview" role="status" hidden></p>
+      <div class="workout-calendar-actions">
+        <button type="button" class="button" id="workouts-new-routine" aria-controls="library-view" disabled>New routine</button>
+        <button type="button" class="button quiet" id="open-workout-calendar" aria-haspopup="dialog" disabled>Calendar</button>
+        <button type="button" class="button quiet" id="workout-adjust-schedule" aria-haspopup="dialog" hidden>Adjust schedule</button>
+        <a class="button quiet" href="./offline.html" id="open-offline-workouts">Offline workouts</a>
+      </div>
+      <dialog class="workout-history-dialog workout-month-dialog" id="workout-calendar" aria-labelledby="workout-calendar-title">
+        <div class="workout-history-header">
+          <h2 id="workout-calendar-title">Workout calendar</h2>
+          <form method="dialog"><button type="submit" class="button quiet">Close</button></form>
+        </div>
+        <div class="workout-month-navigation">
+          <button type="button" class="button" id="workout-calendar-prev" aria-label="Previous month">‹</button>
+          <h3 id="workout-calendar-month" aria-live="polite"></h3>
+          <button type="button" class="button" id="workout-calendar-next" aria-label="Next month">›</button>
+        </div>
+        <table class="workout-month" role="grid" aria-labelledby="workout-calendar-month">
+          <thead><tr>
+            <th scope="col" aria-label="Monday">Mon</th><th scope="col" aria-label="Tuesday">Tue</th>
+            <th scope="col" aria-label="Wednesday">Wed</th><th scope="col" aria-label="Thursday">Thu</th>
+            <th scope="col" aria-label="Friday">Fri</th><th scope="col" aria-label="Saturday">Sat</th>
+            <th scope="col" aria-label="Sunday">Sun</th>
+          </tr></thead>
+          <tbody id="workout-calendar-dates"></tbody>
+        </table>
+        <p class="hint workout-month-plan" id="workout-calendar-plan" hidden></p>
+        <div class="workout-month-footer">
+          <ul class="workout-month-legend" aria-label="Calendar markers">
+            <li><span class="workout-month-marker" aria-hidden="true"></span> Workout</li>
+            <li><span class="workout-month-marker workout-month-ride" aria-hidden="true"></span> Bike ride</li>
+            <li><span class="workout-month-marker workout-month-planned" aria-hidden="true"></span> Planned</li>
+          </ul>
+          <button type="button" class="button quiet" id="workout-calendar-latest" hidden>Latest logged</button>
+        </div>
+      </dialog>
+      <div class="status web-update" id="set-save-recovery" hidden>
+        <p id="set-save-recovery-status" role="status"></p>
+        <button type="button" class="button" id="retry-workout-set">Retry set</button>
+      </div>
+      <section class="card content-card" id="workout-recovery" aria-labelledby="workout-recovery-title" hidden>
+        <h2 id="workout-recovery-title" tabindex="-1">Workout draft in this tab</h2>
+        <p class="hint" id="workout-recovery-status" role="status"></p>
+        <div class="backup-actions">
+          <button type="button" class="button" id="resume-workout-draft">Resume draft</button>
+          <button type="button" class="button quiet" id="discard-workout-draft">Discard draft</button>
+        </div>
+        <details id="workout-draft-details">
+          <summary>Review workout draft</summary>
+          <ul id="workout-draft-values"></ul>
+        </details>
+      </section>
+      <section class="card supplemental-card" id="supplemental-workout" aria-labelledby="supplemental-workout-title" hidden>
+        <div class="daily-card-head">
+          <div>
+            <h2 id="supplemental-workout-title">Supplemental routine</h2>
+            <p class="hint" id="supplemental-count"></p>
+            <a class="daily-workout-jump" id="jump-to-workout" href="#daily-session-title" hidden>Jump to workout ↓</a>
+          </div>
+          <button type="button" class="button quiet" id="edit-supplemental-schedule">Edit schedule</button>
+        </div>
+        <form id="supplemental-workout-form">
+          <div class="supplemental-items" id="supplemental-checklist"></div>
+          <div class="supplemental-actions">
+            <button type="submit" class="button primary" id="save-supplemental-workout" disabled>Save checklist</button>
+            <button type="button" class="button" id="reload-supplemental-workout" hidden>Reload checklist</button>
+            <p class="hint" id="supplemental-workout-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+      <form id="daily-form" inert>
+        <input type="hidden" name="rehab">
+        <input type="hidden" name="strength">
+        <input type="hidden" name="chairReps">
+        <input type="hidden" name="steps">
+        <input type="hidden" name="sleepMinutes">
+        <section class="card daily-session" aria-labelledby="daily-session-title">
+          <div class="daily-card-head">
+            <div>
+              <h2 id="daily-session-title" tabindex="-1">Today’s workout</h2>
+              <p class="hint" id="daily-session-note"></p>
+              <p class="hint" id="workout-screen-awake-status" role="status" hidden></p>
+            </div>
+            <button type="button" class="button" id="strength-done" aria-pressed="false" hidden>Mark done</button>
+          </div>
+          <label class="daily-session-picker" hidden>Workout session
+            <select id="daily-workout-session" class="touch-select" data-ignore-edit></select>
+          </label>
+          <div class="workout-clock" id="active-workout-clock" hidden>
+            <div class="workout-clock-display" hidden>
+              <span class="hint" data-clock-label>Workout timer</span>
+              <time data-clock-time hidden></time>
+            </div>
+            <div class="workout-clock-actions">
+              <button type="button" class="button" data-clock-primary>Start workout timer</button>
+              <button type="button" class="button quiet" data-clock-finish hidden>End timer</button>
+            </div>
+            <p class="hint" data-clock-feedback role="status" hidden></p>
+          </div>
+          <button type="button" class="button quiet" id="manage-workout-duration" aria-haspopup="dialog" hidden>Workout time</button>
+          <div class="rotation-completion" id="workout-rotation" hidden>
+            <button type="button" class="button" id="mark-rotation" aria-pressed="false" aria-describedby="rotation-completion-status" hidden>Mark rotation complete</button>
+            <button type="button" class="button quiet" id="show-rotation-workout" hidden>Show rotation workout</button>
+            <p class="hint" id="rotation-completion-status" role="status" hidden></p>
+          </div>
+          <div class="fields daily-ride" id="training" hidden>
+            <label>Cycling <small>minutes</small><input inputmode="numeric" type="number" min="0" max="1440" step="1" name="rideMinutes" placeholder="—"></label>
+          </div>
+          <button type="button" class="button" id="add-session-exercise" aria-haspopup="dialog" hidden>Add exercise</button>
+          <button type="button" class="button" id="quick-workout-action" aria-haspopup="dialog" hidden>Start quick workout</button>
+          <button type="button" class="button" id="repeat-workout-today" hidden>Repeat today</button>
+          <button type="button" class="button quiet" id="workout-to-routine" hidden>Use workout as routine</button>
+          <div id="strength-sets">
+            <div id="workout-set-editor" hidden></div>
+          </div>
+          <button type="button" class="button" id="open-routine-library" hidden>Open exercise library</button>
+        </section>
+        <section class="card daily-food" id="food-weight" aria-labelledby="daily-food-title">
+          <h2 id="daily-food-title">Daily check-in</h2>
+          <div class="fields">
+            <label data-tracking-section="nutrition">Meals with protein<select name="proteinMeals"><option value="">Unlogged</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label data-tracking-section="nutrition">Meals with fruit or veg<select name="produceMeals"><option value="">Unlogged</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label data-tracking-section="measurements">Weight <small id="weight-unit">kg</small><input inputmode="decimal" type="number" min="0.1" max="1000" step="0.1" name="weight" placeholder="—"></label>
+            <label data-tracking-section="measurements">Waist <small id="waist-unit">cm</small><input inputmode="decimal" type="number" min="0.1" max="2000" step="0.1" name="waist" placeholder="—"></label>
+            <label class="wide">Daily notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+          </div>
+        </section>
+        <section class="card daily-response" id="joint-response" aria-label="Joint response" hidden>
+          <button type="button" class="button quiet" id="yesterday">Log yesterday’s response</button>
+          <details id="next-morning">
+            <summary>Next-morning joint check</summary>
+            <p class="hint" id="response-date"></p>
+            <div class="fields details-fields">
+              <label>Knee pain <small>0–10</small><input inputmode="numeric" type="number" min="0" max="10" step="1" name="kneeNext" placeholder="—"></label>
+              <label>Shoulder pain <small>0–10</small><input inputmode="numeric" type="number" min="0" max="10" step="1" name="shoulderNext" placeholder="—"></label>
+              <label class="wide">Ordinary stairs<select name="stairs"><option value="">Unlogged</option><option value="usual">Usual</option><option value="worse">Worse</option><option value="better">Better</option></select></label>
+            </div>
+          </details>
+          <details>
+            <summary>During activity</summary>
+            <div class="fields details-fields">
+              <label>Knee pain <small>0–10</small><input inputmode="numeric" type="number" min="0" max="10" step="1" name="kneeDuring" placeholder="—"></label>
+              <label>Shoulder pain <small>0–10</small><input inputmode="numeric" type="number" min="0" max="10" step="1" name="shoulderDuring" placeholder="—"></label>
+              <label>Knee swelling<select name="swelling"><option value="">Unlogged</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+              <label>Knee gave way<select name="givingWay"><option value="">Unlogged</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+              <label class="wide">Shoulder felt like it might slip<select name="slipping"><option value="">Unlogged</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+            </div>
+          </details>
+        </section>
+        <p class="hint" id="tracking-draft-note" role="status" hidden>Tracking sections with unsaved edits stay visible until you save or discard this entry.</p>
+        <div class="save-row" id="daily-save"><p class="hint" id="entry-state" role="status"></p><button class="button primary" type="submit" id="save-entry">Save day</button></div>
+      </form>
+      <dialog class="workout-history-dialog workout-duration-dialog" id="workout-duration-dialog" aria-labelledby="workout-duration-title">
+        <div class="daily-card-head">
+          <div>
+            <h2 id="workout-duration-title" tabindex="-1">Workout time</h2>
+            <p class="hint" data-duration-date></p>
+          </div>
+          <button type="button" class="button quiet" data-duration-close>Close</button>
+        </div>
+        <p class="hint" data-duration-feedback role="status" hidden></p>
+        <div data-duration-history>
+          <ul class="workout-duration-entries" data-duration-entries aria-label="Saved workout times"></ul>
+          <div class="workout-duration-actions">
+            <button type="button" class="button primary" data-duration-add>Add duration</button>
+            <button type="button" class="button quiet" data-duration-more hidden>Show older entries</button>
+            <button type="button" class="button" data-duration-reload hidden>Reload entries</button>
+          </div>
+        </div>
+        <form data-duration-form hidden>
+          <h3 data-duration-form-title></h3>
+          <label data-duration-session>Session
+            <select name="slot">
+              <option value="monday">Monday</option><option value="tuesday">Tuesday</option><option value="wednesday">Wednesday</option>
+              <option value="thursday">Thursday</option><option value="friday">Friday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option>
+            </select>
+          </label>
+          <p class="hint" data-duration-original hidden></p>
+          <div class="workout-duration-fields">
+            <label>Minutes<input type="number" name="minutes" min="0" max="1440" step="1" inputmode="numeric" required></label>
+            <label>Seconds<input type="number" name="seconds" min="0" max="59" step="1" inputmode="numeric" required></label>
+          </div>
+          <label class="workout-duration-include" data-duration-inclusion hidden><input type="checkbox" name="include" checked> Include in workout time</label>
+          <div class="workout-duration-actions">
+            <button type="submit" class="button primary" data-duration-save>Save duration</button>
+            <button type="button" class="button quiet" data-duration-original-action hidden>Use original time</button>
+            <button type="button" class="button quiet" data-duration-back>Back to entries</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+    <section id="library-view" aria-labelledby="library-title" hidden>
+      <div class="page-title"><h1 id="library-title" tabindex="-1">Library</h1></div>
+      <section id="workout-library" class="card content-card"></section>
+    </section>
+    <section id="week-view" aria-labelledby="week-title" hidden>
+      <div class="page-title"><h1 id="week-title" tabindex="-1">Weekly progress</h1></div>
+      <div class="date-nav week-nav">
+        <button type="button" class="button" id="prev-week" aria-label="Previous week">‹</button>
+        <div class="week-range"><strong id="week-label"></strong><span id="week-coverage" class="hint"></span></div>
+        <button type="button" class="button" id="next-week" aria-label="Next week">›</button>
+        <button type="button" class="button quiet" id="this-week">This week</button>
+      </div>
+      <div class="week-filters">
+        <div>
+          <label for="week-date">Jump to week</label>
+          <input type="date" id="week-date">
+        </div>
+        <div>
+          <label for="week-trend-range">Trend range</label>
+          <select id="week-trend-range">
+            <option value="4">4 weeks</option>
+            <option value="8" selected>8 weeks</option>
+            <option value="12">12 weeks</option>
+            <option value="26">26 weeks</option>
+          </select>
+        </div>
+      </div>
+      <div class="week-health-source" id="week-health-source-control" hidden>
+        <label for="week-health-source">Synced health source</label>
+        <select id="week-health-source" aria-describedby="week-health-source-hint">
+          <option value="">Most recent</option>
+          <option value="healthkit">Apple Health first</option>
+          <option value="health-connect">Health Connect first</option>
+          <optgroup id="week-health-device-options" label="Paired connections" hidden></optgroup>
+        </select>
+        <p class="hint" id="week-health-source-hint">Saved entries come first. Another synced source can fill gaps.</p>
+      </div>
+      <p class="hint" id="week-device-health" role="status" hidden></p>
+      <div id="week-content"></div>
+      <dialog id="week-health-details" class="health-trends-dialog" aria-labelledby="week-health-details-title">
+        <div class="health-trends-heading">
+          <h2 id="week-health-details-title">Health metrics</h2>
+          <form method="dialog"><button type="submit" class="button quiet" autofocus>Close</button></form>
+        </div>
+        <div id="week-health-details-content"></div>
+      </dialog>
+    </section>
+    <section id="settings-view" aria-labelledby="settings-title" hidden>
+      <div class="page-title"><h1 id="settings-title" tabindex="-1">Settings</h1></div>
+      <section id="install-app-settings" class="card content-card" aria-labelledby="install-app-title" hidden>
+        <h2 id="install-app-title">Install Fitness Log</h2>
+        <p id="install-app-instructions" class="hint" tabindex="-1"></p>
+        <button id="install-app-button" class="button primary" type="button" hidden>Install app</button>
+        <div class="backup-actions" hidden>
+          <a id="install-app-open-browser" class="button primary" aria-describedby="install-app-instructions">Open in browser</a>
+        </div>
+        <p id="install-app-status" class="hint" role="status" hidden></p>
+      </section>
+      <div class="card content-card">
+        <h2>Preferences</h2>
+        <p id="profile-settings" class="hint" hidden></p>
+        <form id="display-units-form">
+          <div class="fields">
+            <label for="display-units">Body measurements
+              <select id="display-units" disabled>
+                <option value="">Use server default</option>
+                <option value="metric">Metric (kg, cm)</option>
+                <option value="imperial">Imperial (lb, in)</option>
+              </select>
+            </label>
+          </div>
+          <div class="backup-actions">
+            <button type="submit" class="button" id="save-display-units" disabled>Save display units</button>
+          </div>
+          <p class="hint" role="status" id="display-units-status"></p>
+        </form>
+        <label class="checkbox-label">
+          <input type="checkbox" id="workout-screen-awake" aria-describedby="workout-screen-awake-help"> Keep screen awake
+        </label>
+        <p class="hint" id="workout-screen-awake-help">Applies to today’s visible workout in this browser.</p>
+      </div>
+      <section class="card content-card" aria-labelledby="tracking-title">
+        <h2 id="tracking-title">Tracking sections</h2>
+        <p class="hint" id="tracking-help">Choose what appears in Workouts and Progress. Saved entries and health sync are kept.</p>
+        <form id="tracking-form" aria-describedby="tracking-help">
+          <div class="tracking-options">
+            <label class="checkbox-label"><input name="nutrition" type="checkbox" checked disabled> Food habits</label>
+            <label class="checkbox-label"><input name="measurements" type="checkbox" checked disabled> Weight and waist</label>
+            <label class="checkbox-label"><input name="health" type="checkbox" checked disabled> Steps, sleep and device activity</label>
+            <label for="tracking-recovery">Joint check-ins
+              <select id="tracking-recovery" name="recovery" disabled>
+                <option value="">Use this browser’s default</option>
+                <option value="true">Always show</option>
+                <option value="false">Hide</option>
+              </select>
+            </label>
+          </div>
+          <div class="backup-actions">
+            <button type="submit" class="button primary" id="save-tracking" disabled>Save tracking sections</button>
+            <button type="button" class="button quiet" id="reset-tracking" disabled>Reset to defaults</button>
+          </div>
+          <p class="hint" role="status" id="tracking-status"></p>
+        </form>
+      </section>
+      <section class="card content-card" id="supplemental-settings" aria-labelledby="supplemental-settings-title" hidden>
+        <h2 id="supplemental-settings-title" tabindex="-1">Supplemental routine</h2>
+        <p class="hint" id="supplemental-schedule-help">Choose a saved routine to show as a checklist above your workout on selected days.</p>
+        <form id="supplemental-schedule-form" aria-describedby="supplemental-schedule-help">
+          <label class="supplemental-routine-label" for="supplemental-routine">Routine</label>
+          <select class="touch-select" id="supplemental-routine" disabled><option value="">Off</option></select>
+          <fieldset id="supplemental-weekdays" class="supplemental-weekdays" hidden>
+            <legend>Days</legend>
+            <label class="checkbox-label"><input type="checkbox" id="supplemental-every-day"> Every day</label>
+            <div class="supplemental-day-options">
+              <label class="checkbox-label"><input type="checkbox" value="monday"> Monday</label>
+              <label class="checkbox-label"><input type="checkbox" value="tuesday"> Tuesday</label>
+              <label class="checkbox-label"><input type="checkbox" value="wednesday"> Wednesday</label>
+              <label class="checkbox-label"><input type="checkbox" value="thursday"> Thursday</label>
+              <label class="checkbox-label"><input type="checkbox" value="friday"> Friday</label>
+              <label class="checkbox-label"><input type="checkbox" value="saturday"> Saturday</label>
+              <label class="checkbox-label"><input type="checkbox" value="sunday"> Sunday</label>
+            </div>
+          </fieldset>
+          <div class="supplemental-actions">
+            <button type="submit" class="button primary" id="save-supplemental-schedule" disabled>Save schedule</button>
+            <button type="button" class="button" id="reload-supplemental-schedule" hidden>Reload schedule</button>
+            <p class="hint" id="supplemental-schedule-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+      <div class="card content-card">
+        <h2>Progress targets</h2>
+        <p class="hint" id="progress-target-help">Leave a field blank to turn off that target.</p>
+        <form id="progress-target-form" aria-describedby="progress-target-help">
+          <div class="fields">
+            <label>Workout days per week<input type="number" name="trainingDaysPerWeek" inputmode="numeric" min="1" max="7" step="1" disabled></label>
+            <label>Steps per day<input type="number" name="dailySteps" inputmode="numeric" min="1" max="200000" step="1" disabled></label>
+            <label>Sleep per night <small>minutes</small><input type="number" name="nightlySleepMinutes" inputmode="numeric" min="1" max="1440" step="1" disabled></label>
+            <label>Protein meals per day<input type="number" name="proteinMealsPerDay" inputmode="numeric" min="1" max="3" step="1" disabled></label>
+            <label>Fruit or veg meals per day<input type="number" name="produceMealsPerDay" inputmode="numeric" min="1" max="3" step="1" disabled></label>
+            <label>Weight target <small id="target-weight-unit">kg</small><input type="number" name="weightGrams" inputmode="decimal" min="0.001" max="1000" step="any" disabled></label>
+          </div>
+          <details class="muscle-target-editor" id="muscle-set-target-editor">
+            <summary id="muscle-set-target-summary">Weekly targets by muscle</summary>
+            <div class="fields">
+              <label>Muscle group<select id="muscle-set-target-group" class="touch-select" disabled></select></label>
+              <label>Work sets per week<input type="number" id="muscle-set-target-value" inputmode="numeric" min="1" max="999" step="1" disabled></label>
+            </div>
+            <ul id="muscle-set-target-list" class="row-list" aria-label="Weekly muscle targets" hidden></ul>
+          </details>
+          <div class="backup-actions">
+            <button type="submit" class="button primary" id="save-progress-targets" disabled>Save targets</button>
+            <button type="button" class="button quiet" id="reload-progress-targets" hidden>Reload saved targets</button>
+          </div>
+          <p class="hint" role="status" id="progress-target-status"></p>
+        </form>
+      </div>
+      <section id="equipment-profiles" class="card content-card equipment-profiles" aria-labelledby="equipment-profiles-title">
+        <h2 id="equipment-profiles-title" tabindex="-1">Equipment profiles</h2>
+        <p class="hint">Save the equipment you have at each location to filter exercises in Library.</p>
+        <div id="equipment-profiles-content"></div>
+        <p id="equipment-profiles-status" class="hint" role="status" aria-live="polite"></p>
+        <button id="reload-equipment-profiles" type="button" class="button quiet" hidden>Reload saved profiles</button>
+      </section>
+      <div class="card content-card" id="apple-health-import">
+        <h2>Health devices</h2>
+        <p>Pair the Fitness Log companion on iPhone or Android to sync permitted readings automatically.</p>
+        <form id="health-device-pair" class="health-device-pair" hidden>
+          <label for="health-device-provider">Health source
+            <select id="health-device-provider" name="provider">
+              <option value="healthkit">Apple Health</option>
+              <option value="health-connect">Health Connect</option>
+            </select>
+          </label>
+          <button type="submit" class="button primary" id="health-device-generate">Generate pairing code</button>
+        </form>
+        <p id="health-device-https-note" class="hint" hidden>Pairing is available when the server has a configured HTTPS address.</p>
+        <div id="health-device-code-panel" class="health-device-code-panel" hidden>
+          <p>Open the Fitness Log companion and enter <strong id="health-device-origin"></strong> as the server address.</p>
+          <label for="health-device-code" id="health-device-code-label">Pairing code</label>
+          <div class="health-device-code-controls">
+            <input id="health-device-code" type="text" readonly autocomplete="off" autocapitalize="off" spellcheck="false"
+              aria-describedby="health-device-code-expiry">
+            <button type="button" class="button" id="health-device-copy">Copy code</button>
+          </div>
+          <p id="health-device-code-expiry" class="hint"></p>
+        </div>
+        <div class="health-device-list-head">
+          <h3>Paired devices</h3>
+          <button type="button" class="button quiet" id="health-device-refresh">Refresh devices</button>
+        </div>
+        <ul class="row-list health-device-list" id="health-device-list" hidden></ul>
+        <p id="health-device-empty" class="hint" hidden>No health devices have been paired.</p>
+        <p class="hint health-device-status" id="health-device-manager-status" role="status" aria-live="polite"></p>
+        <dialog id="health-device-remove-dialog" class="health-trends-dialog health-device-remove-dialog"
+          aria-labelledby="health-device-remove-title" aria-describedby="health-device-remove-note">
+          <div class="health-trends-heading">
+            <h2 id="health-device-remove-title" tabindex="-1">Remove synced readings</h2>
+          </div>
+          <p id="health-device-remove-source" class="health-device-remove-source"></p>
+          <p id="health-device-remove-preview" class="hint"></p>
+          <p id="health-device-remove-note">This permanently removes this device’s synced readings from this Fitness Log installation. The original data stays on your phone. Existing backups may still contain these readings.</p>
+          <p id="health-device-remove-status" class="hint health-device-status" role="status"></p>
+          <form id="health-device-remove-form" class="health-device-remove-form" hidden>
+            <label for="health-device-remove-suffix">Type <strong id="health-device-remove-code"></strong> to confirm</label>
+            <input id="health-device-remove-suffix" type="text" inputmode="text" maxlength="6" required
+              autocomplete="off" autocapitalize="none" spellcheck="false">
+          </form>
+          <div class="health-device-remove-actions">
+            <button type="button" class="button quiet" id="health-device-remove-cancel">Cancel</button>
+            <button type="button" class="button quiet" id="health-device-remove-retry" hidden>Check readings again</button>
+            <button type="submit" form="health-device-remove-form" class="button" id="health-device-remove-confirm" hidden disabled>Remove synced readings</button>
+          </div>
+        </dialog>
+        <div class="health-coverage-actions">
+          <button type="button" class="button quiet" id="health-coverage-open" aria-haspopup="dialog">Review health history</button>
+        </div>
+        <dialog id="health-coverage-dialog" class="health-trends-dialog health-coverage-dialog" aria-labelledby="health-coverage-title">
+          <div class="health-trends-heading">
+            <h2 id="health-coverage-title">Health history</h2>
+            <form method="dialog"><button type="submit" class="button quiet">Close</button></form>
+          </div>
+          <label class="health-coverage-source" for="health-coverage-source">Data source
+            <select id="health-coverage-source" aria-describedby="health-coverage-help" autofocus>
+              <option value="">Journal</option>
+            </select>
+          </label>
+          <p id="health-coverage-help" class="hint"></p>
+          <p id="health-coverage-status" class="hint health-device-status" role="status"></p>
+          <div id="health-coverage-results"></div>
+          <section id="health-coverage-detail" class="health-coverage-detail" aria-labelledby="health-coverage-detail-title" hidden>
+            <button type="button" class="button quiet health-coverage-back" id="health-coverage-back">Back to Health history</button>
+            <h3 id="health-coverage-detail-title" tabindex="-1"></h3>
+            <p id="health-coverage-detail-source" class="hint"></p>
+            <form id="health-coverage-jump" class="health-coverage-jump">
+              <label for="health-coverage-jump-date">Jump to date</label>
+              <input id="health-coverage-jump-date" type="date" required aria-describedby="health-coverage-date-range">
+              <button type="submit" class="button">Go</button>
+              <p id="health-coverage-date-range" class="hint"></p>
+            </form>
+            <div class="health-coverage-pages" role="group" aria-label="Browse readings">
+              <button type="button" class="button" id="health-coverage-newer" disabled>Newer readings</button>
+              <button type="button" class="button" id="health-coverage-older" disabled>Older readings</button>
+            </div>
+            <p id="health-coverage-reading-status" class="hint health-device-status" role="status"></p>
+            <button type="button" class="button quiet" id="health-coverage-retry" hidden>Try again</button>
+            <table id="health-coverage-readings" class="history health-coverage-readings" aria-labelledby="health-coverage-detail-title" hidden>
+              <thead><tr><th scope="col">Date</th><th scope="col">Reading</th></tr></thead>
+              <tbody id="health-coverage-reading-rows"></tbody>
+            </table>
+          </section>
+        </dialog>
+        <div id="health-auto" hidden>
+          <p>Manage Health permissions and available history in your connected device’s Health settings.</p>
+          <p class="hint" id="health-auto-status" role="status" aria-live="polite">Checking automatic sync…</p>
+        </div>
+        <details class="health-import-fallback">
+          <summary>Import a Health export</summary>
+          <p>On iPhone, open Health, tap your profile picture, then choose Export All Health Data. Save the ZIP to Files and select it here.</p>
+          <p class="hint">The export is read on this device. Fitness Log can fill missing metrics across all dates included in the file while keeping existing readings.</p>
+          <div class="backup-actions">
+            <button type="button" class="button" id="import-health">Import Apple Health</button>
+            <input type="file" id="health-file" accept=".zip,.xml,application/zip,application/xml,text/xml" hidden>
+          </div>
+          <p class="hint" id="health-import-status" role="status" aria-live="polite"></p>
+        </details>
+      </div>
+      <details id="health-details" class="card content-card">
+        <summary>Health metrics</summary>
+        <p class="hint" id="health-device-status" role="status" hidden></p>
+        <div id="health-details-content"></div>
+        <h2>Manual steps and sleep</h2>
+        <p class="hint" id="manual-health-date"></p>
+        <form id="manual-health-form">
+          <div class="fields">
+            <label>Steps<input id="manual-steps" inputmode="numeric" type="number" min="0" max="200000" step="1" placeholder="—"></label>
+            <label>Sleep <small>minutes</small><input id="manual-sleep" inputmode="numeric" type="number" min="0" max="1440" step="1" placeholder="—"></label>
+          </div>
+          <button type="submit" class="button" id="manual-health-save">Save steps and sleep</button>
+        </form>
+        <div id="health-day-values"></div>
+      </details>
+      <details class="card content-card agent-credentials" id="agent-credentials">
+        <summary>Agent access</summary>
+        <p>Give an assistant such as Codex or Claude Code a credential with only the permissions it needs.</p>
+        <p class="hint" id="agent-credential-connection-status"></p>
+        <div id="agent-credential-connection" hidden>
+          <label for="agent-credential-endpoint">MCP endpoint<input type="text" id="agent-credential-endpoint" readonly spellcheck="false" autocomplete="off"></label>
+          <div class="agent-credential-secret-actions" role="group" aria-label="Copy assistant setup">
+            <button type="button" class="button quiet" id="agent-credential-copy-endpoint">Copy endpoint</button>
+            <button type="button" class="button quiet" id="agent-credential-copy-codex">Copy Codex config</button>
+            <button type="button" class="button quiet" id="agent-credential-copy-claude">Copy Claude Code config</button>
+          </div>
+          <label id="agent-credential-config-fallback" for="agent-credential-config" hidden>
+            Client configuration<textarea id="agent-credential-config" rows="6" readonly spellcheck="false"></textarea>
+          </label>
+        </div>
+        <div class="agent-credential-list-heading">
+          <h3 id="agent-credential-list-title">Issued credentials</h3>
+          <button type="button" class="button quiet" id="agent-credential-refresh">Refresh credentials</button>
+        </div>
+        <ul class="row-list agent-credential-list" id="agent-credential-list" aria-labelledby="agent-credential-list-title" hidden></ul>
+        <p class="hint" id="agent-credential-empty" hidden>No agent credentials have been issued.</p>
+        <p class="hint" id="agent-credential-server-creation" hidden>
+          On the Fitness Log host, set <code>FITNESSLOG_DB</code> to the running app’s database. Run <code>python3 app/agent_tokens.py create --help</code> for the scope and output-file options. For local stdio, set <code>FITNESSLOG_TOKEN_FILE</code> to the private token file. You can review and revoke credentials here.
+        </p>
+        <details id="agent-credential-new" class="agent-credential-new">
+          <summary>Create a credential</summary>
+          <form id="agent-credential-form" method="post" autocomplete="off" aria-describedby="agent-credential-help">
+            <p class="hint" id="agent-credential-help">Choose the permissions, then enter your owner password. The credential is shown once.</p>
+            <div class="fields">
+              <label for="agent-credential-label">Credential label<input id="agent-credential-label" type="text" maxlength="80" required></label>
+              <label for="agent-credential-days">Expires after <small>days</small><input id="agent-credential-days" type="number" inputmode="numeric" min="1" max="365" value="30" required></label>
+            </div>
+            <div id="agent-credential-scopes" class="agent-credential-scopes" role="group" aria-labelledby="agent-credential-scopes-label">
+              <p id="agent-credential-scopes-label">Permissions</p>
+              <div id="agent-credential-choices"></div>
+            </div>
+            <label for="agent-credential-password">Owner password
+              <input id="agent-credential-password" type="password" maxlength="1024" autocomplete="off" spellcheck="false" required>
+            </label>
+            <button type="submit" class="button primary" id="agent-credential-issue" disabled>Create credential</button>
+          </form>
+          <div class="agent-credential-secret" id="agent-credential-secret" hidden>
+            <label for="agent-credential-token">Credential token</label>
+            <input id="agent-credential-token" type="text" readonly autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="agent-credential-secret-help">
+            <p class="hint" id="agent-credential-secret-help">
+              For the local adapter, save the token as the only line of an owner-only file outside the repository. Set <code>FITNESSLOG_TOKEN_FILE</code> to the file’s absolute path.
+              <span id="agent-credential-http-secret-help" hidden>For the HTTP bridge, set <code>FITNESSLOG_AGENT_TOKEN</code> in your assistant’s environment using your secret manager or launcher.</span>
+            </p>
+            <div class="agent-credential-secret-actions">
+              <button type="button" class="button primary" id="agent-credential-copy">Copy credential</button>
+              <button type="button" class="button quiet" id="agent-credential-dismiss">Done</button>
+            </div>
+          </div>
+        </details>
+        <p class="hint agent-credential-status" id="agent-credential-status" role="status" aria-live="polite"></p>
+        <details class="agent-activity" id="agent-activity">
+          <summary id="agent-activity-title">Recent agent changes</summary>
+          <p class="hint agent-credential-status" id="agent-activity-status" role="status"></p>
+          <ol class="row-list agent-credential-list" id="agent-activity-list" aria-labelledby="agent-activity-title" hidden></ol>
+          <button type="button" class="button quiet" id="agent-activity-more" hidden>Load older</button>
+        </details>
+      </details>
+      <details class="card content-card daily-change-session" id="change-workout">
+        <summary>Workout logging</summary>
+        <p class="hint">Choose a different logging session for the selected date, or log cycling.</p>
+        <label for="workout-session">Strength session</label>
+        <select id="workout-session" data-ignore-edit><option value="">No strength session</option></select>
+        <button type="button" class="button" id="log-extra-ride">Log cycling</button>
+      </details>
+      <div class="card content-card">
+        <h2>Back up your log</h2>
+        <p>Download your daily log as JSON or fill missing values from an earlier Fitness Log backup. Existing values and sets stay as saved.</p>
+        <p class="hint" id="supplemental-backup-note" hidden>Use a full server snapshot to back up your supplemental schedule and checked exercises.</p>
+        <label class="checkbox-label">
+          <input type="checkbox" id="restore-matching-quick-workouts" autocomplete="off"> Restore Quick Workout names and order when all saved sets match
+        </label>
+        <div class="backup-actions"><button class="button" type="button" id="export">Export backup</button><button class="button" type="button" id="import">Import backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
+        <div id="workout-csv-tools"></div>
+      </div>
+      <details class="card content-card">
+        <summary>Diagnostics</summary>
+        <p><a href="./motion-benchmark.html">Check 3D playback</a></p>
+      </details>
+      <form method="post" action="./logout" id="sign-out" hidden><button type="submit" class="button">Sign out</button></form>
+    </section>
+  </main>
+  <nav class="bottom" aria-label="Fitness Log">
+    <div class="shell nav-inner">
+      <button type="button" data-view="daily" aria-current="page">Workouts</button>
+      <button type="button" data-view="library">Library</button>
+      <button type="button" data-view="week">Progress</button>
+      <button type="button" data-view="settings">Settings</button>
+    </div>
+  </nav>
+</body>
+</html>

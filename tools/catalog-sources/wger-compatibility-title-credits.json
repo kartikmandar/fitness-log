@@ -1,0 +1,83 @@
+{
+  "wger_fixture_revision": "dd225d82d2da618f22787ce1861270523fe82317",
+  "credits": [
+    {
+      "id": "oedb-188",
+      "translation_id": 260,
+      "author": "aszc",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "id": "oedb-827",
+      "translation_id": 1079,
+      "author": "cshep442",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-901",
+      "translation_id": 1156,
+      "author": "enros7500",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-924",
+      "translation_id": 1203,
+      "author": "novadani",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1277",
+      "translation_id": 2245,
+      "author": "erikocobra",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1488",
+      "translation_id": 2451,
+      "author": "Moffi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1500",
+      "translation_id": 2462,
+      "author": "JohnPreston",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1655",
+      "translation_id": 2776,
+      "author": "roneydya",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1692",
+      "translation_id": 2811,
+      "author": "daiben",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1871",
+      "translation_id": 3013,
+      "author": "Davidgj32",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1883",
+      "translation_id": 3027,
+      "author": "Deflation",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1897",
+      "translation_id": 3044,
+      "author": "nishant0712",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1903",
+      "translation_id": 3050,
+      "author": "nishant0712",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

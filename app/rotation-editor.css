@@ -1,0 +1,104 @@
+.rotation-editor {
+  min-width: 0;
+  margin-block-start: 16px;
+  padding-block-start: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.rotation-editor-content {
+  display: grid;
+  gap: 8px;
+  padding-block-end: 8px;
+  min-width: 0;
+}
+
+.rotation-editor-content p {
+  margin: 0;
+}
+
+.rotation-editor-status {
+  color: var(--deep);
+  font-size: .9rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.rotation-editor-order {
+  border-block: 1px solid var(--line);
+  padding-inline-start: 1.65rem;
+  margin-block: 0;
+}
+
+.rotation-editor-order li {
+  min-width: 0;
+  padding-block: 2px;
+}
+
+.rotation-editor-order li + li {
+  border-block-start: 1px solid var(--line);
+}
+
+.rotation-editor-entry {
+  display: grid;
+  align-items: center;
+  gap: 4px 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.rotation-editor-entry > span {
+  overflow-wrap: anywhere;
+}
+
+.rotation-editor-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+}
+
+.rotation-editor-item-actions button {
+  min-width: 44px;
+  padding-inline: 5px;
+}
+
+.rotation-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.rotation-editor-toolbar label {
+  display: grid;
+  flex: 1 1 9rem;
+  gap: 3px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.rotation-editor-feedback:empty {
+  display: none;
+}
+
+.rotation-editor-save-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--deep);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+@media (max-width: 380px) {
+  .rotation-editor-entry {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .rotation-editor-item-actions {
+    justify-content: start;
+  }
+}

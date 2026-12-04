@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "ratings": [
+    {
+      "id": "openbody-standing-long-jump",
+      "name": "Standing Long Jump",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "documented-demands",
+      "publisher": "Oak National Academy",
+      "url": "https://www.thenational.academy/teachers/programmes/physical-education-primary-ks2/units/athletics-athletic-challenges/lessons/jumping-for-distance-standing-long-jump",
+      "note": "The introductory lesson teaches a stationary two-foot takeoff and two-foot landing. The grade applies to learning that unloaded movement at a controlled distance."
+    },
+    {
+      "id": "openbody-deadlift-trap-bar-1eaa69f973",
+      "name": "Trap Bar Deadlift",
+      "equipment": [
+        "trap_bar"
+      ],
+      "difficulty": "beginner",
+      "basis": "documented-demands",
+      "publisher": "National Strength and Conditioning Association",
+      "url": "https://www.nsca.com/globalassets/education/nsca-coach/nscacoach3.2.pdf#page=10",
+      "note": "The sample program for people new to lifting starts this bilateral deadlift with an unloaded trap bar. The beginner grade refers to learning the lift with a manageable load."
+    },
+    {
+      "id": "openbody-bench-press-barbell-incline-0e820dd91a",
+      "name": "Incline Barbell Bench Press",
+      "equipment": [
+        "barbell",
+        "incline_bench"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "National Academy of Sports Medicine",
+      "url": "https://www.nasm.org/documents/exercises.json",
+      "note": "The recorded NASM form uses a 45-degree bench and a controlled bar path above the upper chest. The exercise index grades that named movement intermediate. The lifter controls the loaded bar during lowering and pressing from the incline."
+    },
+    {
+      "id": "openbody-reverse-fly-dumbbell-seated-d3faedead5",
+      "name": "Seated Bent-Over Rear Delt Raise",
+      "equipment": [
+        "dumbbell",
+        "flat_bench"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Free Exercise DB",
+      "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Seated_Bent-Over_Rear_Delt_Raise.json",
+      "note": "The pinned one-to-one OpenBody crosswalk identifies the intermediate seated form. The lifter sits at the end of a flat bench, leans forward, and raises both dumbbells to the sides."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fitness-log-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 tools/build_exercise_guides.py --check
+      - run: python3 tests/run-python-suite.py application
+      - run: for script in app/*.js; do node --check "$script" || exit; done
+      - run: node --test
+
+  motion-geometry:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        shard: [0, 1, 2, 3]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 tests/run-python-suite.py motion --shard ${{ matrix.shard }} --shards 4
+
+  motion-artifacts:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: npm --prefix tools/motion ci
+      - run: npm --prefix tools/motion run build -- --check
+      - run: npm --prefix tools/motion run validate
+
+  compose:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Verify source and prebuilt Compose installs
+        run: |
+          context="$(docker context show)"
+          export DOCKER_CONTEXT="$context"
+          case "$(docker context inspect "$context" --format '{{.Endpoints.docker.Host}}')" in
+            unix:///*) ;;
+            *) printf 'The Compose check requires a local Docker Engine Unix socket.\n' >&2; exit 1 ;;
+          esac
+          host_arch="$(uname -m)"
+          engine_platform="$(docker info --format '{{.OSType}}/{{.Architecture}}')"
+          case "$host_arch:$engine_platform" in
+            x86_64:linux/x86_64|x86_64:linux/amd64) architecture=amd64 ;;
+            aarch64:linux/aarch64|aarch64:linux/arm64) architecture=arm64 ;;
+            *) printf 'Docker Engine platform %s does not match the Linux runner architecture %s.\n' "$engine_platform" "$host_arch" >&2; exit 1 ;;
+          esac
+          docker compose config --quiet
+          checkout="$(mktemp -d)"
+          trap 'rm -rf -- "$checkout"' EXIT
+          umask 077
+          python3 tools/prepare_public_release.py "$checkout" --ref HEAD --image "linux/$architecture" --with-mcp
+          packages=("$checkout"/fitness-log-release-*)
+          package=${packages[0]}
+          (cd "$package" && sha256sum --check SHA256SUMS)
+          python3 tools/audit_release.py "$package/fitness-log-source.tar.gz" \
+            --image-tar "$package/fitness-log-image-$architecture.tar.gz" \
+            --debian-inventory "$package/debian-packages.$architecture.json" \
+            --app-sbom "$package/fitness-log-sbom.$architecture.cdx.json" \
+            --mcp-image-tar "$package/fitness-log-mcp-image-$architecture.tar.gz" \
+            --mcp-inventory "$package/mcp-packages.$architecture.json" \
+            --mcp-sbom "$package/fitness-log-mcp-sbom.$architecture.cdx.json"
+          mkdir "$checkout/source"
+          tar --no-same-permissions -xf "$package/fitness-log-source.tar.gz" -C "$checkout/source"
+          test "$(stat -c %a "$checkout/source/app/data")" = 700
+          cd "$checkout/source"
+          python3 tests/compose_smoke.py
+          docker image load --input "$package/fitness-log-image-$architecture.tar.gz"
+          python3 tests/compose_smoke.py --image-override "$package/compose.$architecture.yaml" \
+            --require-image-platform "linux/$architecture"
+          docker image load --input "$package/fitness-log-mcp-image-$architecture.tar.gz"
+          python3 tests/compose_mcp.py --app-override "$package/compose.$architecture.yaml" \
+            --mcp-override "$package/compose.mcp.$architecture.yaml" \
+            --require-image-platform "linux/$architecture"
+
+  windows-source-package:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python -m unittest discover -s tests -p test_release_audit.py
+      - run: ./tests/test_windows_release_architecture.ps1
+      - name: Build and verify the source package
+        run: ./tests/check-windows-release-package.ps1
+      - name: Verify the source package and Git checkout under long Windows paths
+        run: |
+          $originalTemp = $env:TEMP
+          $originalTmp = $env:TMP
+          $originalSystemTemp = $env:SystemTemp
+          $fixture = Join-Path ([IO.Path]::GetTempPath()) "Fitness package $([guid]::NewGuid().ToString('N'))"
+          $output = Join-Path $fixture 'Prepared package'
+          $longParent = Join-Path $fixture ('x' * [Math]::Max(1, 235 - $fixture.Length - 1))
+          $package = Join-Path $longParent "R[$([char]0x65e5)$([char]0x672c)]"
+          $packageTemp = Join-Path $longParent "T[$([char]0x65e5)$([char]0x672c)]"
+          $otherWorktree = Join-Path $fixture 'Unused worktree'
+          [IO.Directory]::CreateDirectory($output) | Out-Null
+          try {
+            python tools/prepare_public_release.py $output --ref HEAD
+            if ($LASTEXITCODE -ne 0) { throw 'Audited source package creation failed.' }
+            $candidate = @(Get-ChildItem -LiteralPath $output -Directory)
+            if ($candidate.Count -ne 1) { throw 'Expected one source package.' }
+            [IO.Directory]::CreateDirectory(('\\?\' + $packageTemp)) | Out-Null
+            [IO.Directory]::Move(('\\?\' + $candidate[0].FullName), ('\\?\' + $package))
+            if ("$package\fitness-log-source.tar.gz".Length -lt 260) { throw 'Artifact path does not exercise the legacy limit.' }
+            $env:GIT_WORK_TREE = $otherWorktree
+            $env:TEMP = $packageTemp
+            $env:TMP = $packageTemp
+            $env:SystemTemp = $packageTemp
+            if ([IO.Path]::GetTempPath().TrimEnd([char]92) -cne $packageTemp) { throw 'Windows did not select the package test directory.' }
+            ./tests/check-windows-release-package.ps1 -PackageDirectory $package
+            if ($env:GIT_WORK_TREE -cne $otherWorktree) { throw 'Package check changed the calling Git environment.' }
+            if (Test-Path -LiteralPath $otherWorktree) { throw 'Package checkout wrote to an inherited Git worktree.' }
+            if (@([IO.Directory]::GetFileSystemEntries(('\\?\' + $packageTemp))).Count) { throw 'Package verification left temporary files.' }
+          } finally {
+            Remove-Item Env:GIT_WORK_TREE -ErrorAction SilentlyContinue
+            $env:TEMP = $originalTemp
+            $env:TMP = $originalTmp
+            $env:SystemTemp = $originalSystemTemp
+            [IO.Directory]::Delete(('\\?\' + $fixture), $true)
+          }
+      - name: Verify Windows MCP token file permissions
+        run: |
+          $env:PYTHONPATH = Join-Path (Get-Location) 'clients/mcp/src'
+          python -m unittest discover -s tests/agent -p test_windows_token_file.py
+
+  agent-package:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.13']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.9"
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+          cache-dependency-glob: "clients/mcp/uv.lock"
+      - run: bash tests/agent/check-release-wheel.sh "${{ matrix.python }}"
+
+  agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Exercise the opt-in Compose MCP service
+        run: python3 tests/compose_mcp.py
+      - name: Build the pinned Codex and Claude Code fixtures
+        run: docker build -f tests/agent/named-clients.Dockerfile -t fitness-log-named-client-smoke:ci .
+      - name: Exercise authenticated MCP through both clients
+        run: >-
+          docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges
+          fitness-log-named-client-smoke:ci
+      - name: Verify scoped muscle progress through both clients
+        run: >-
+          docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges
+          fitness-log-named-client-smoke:ci clients/mcp/.venv/bin/python tests/agent/named_muscle_progress.py

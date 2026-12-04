@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      FITNESSLOG_HEALTH_TOKEN_FILE: /data/health-token

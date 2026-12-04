@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="fitness-log-offline-shell" content="1">
+  <title>Offline workouts · Fitness Log</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./daily.css">
+  <link rel="stylesheet" href="./quick-exercise-picker.css">
+  <script defer src="./core.js"></script>
+  <script defer src="./motion-3d.js"></script>
+  <script defer src="./motion-standing.js"></script>
+  <script defer src="./motion-floor.js"></script>
+  <script defer src="./motion-upper.js"></script>
+  <script defer src="./motion-quality.js"></script>
+  <script defer src="./narration.js"></script>
+  <script defer src="./interval-audio.js"></script>
+  <script defer src="./rotation.js"></script>
+  <script defer src="./progression.js"></script>
+  <script defer src="./progress-muscles.js"></script>
+  <script defer src="./exercise-relations.js"></script>
+  <script defer src="./exercise-guides.js"></script>
+  <script defer src="./library.js"></script>
+  <script defer src="./workouts.js"></script>
+  <script defer src="./plate-calculator.js"></script>
+  <script defer src="./training-log.js"></script>
+  <script defer src="./workout-screen-awake.js"></script>
+  <script defer src="./quick-exercise-picker.js"></script>
+  <script defer src="./offline-vault.js"></script>
+  <script defer src="./offline-quick.js"></script>
+  <script defer src="./offline-swaps.js"></script>
+  <script defer src="./offline-workouts.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell masthead">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand">Fitness Log</span>
+      <a href="./">Online log</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-title"><h1>Offline workouts</h1></div>
+    <p id="offline-status" class="status" role="status" aria-live="polite" hidden></p>
+    <div class="backup-actions" hidden>
+      <a id="offline-open-browser" class="button primary" aria-describedby="offline-status">Open in browser</a>
+    </div>
+    <section class="card content-card" id="offline-access" hidden>
+      <h2 id="offline-access-title">Prepare this device</h2>
+      <p class="hint" id="offline-access-hint"></p>
+      <div class="fields">
+        <label>Offline passphrase<input id="offline-passphrase" type="password" maxlength="256" autocomplete="off"></label>
+      </div>
+      <div class="backup-actions">
+        <button type="button" class="button primary" id="offline-open"></button>
+        <button type="button" class="button quiet" id="offline-remove" hidden>Remove offline copy</button>
+      </div>
+    </section>
+    <section id="offline-workspace" hidden>
+      <div class="card content-card">
+        <h2 id="offline-pending-title">Saved on this device</h2>
+        <p class="hint" id="offline-queue-summary"></p>
+        <ul class="row-list" id="offline-queue"></ul>
+        <div class="backup-actions">
+          <button type="button" class="button" id="offline-sync" disabled>Sync saved workouts</button>
+          <button type="button" class="button" id="offline-refresh">Refresh saved plan</button>
+          <button type="button" class="button quiet" id="offline-lock">Lock</button>
+        </div>
+        <details>
+          <summary>Workout display</summary>
+          <label class="checkbox-label">
+            <input type="checkbox" id="workout-screen-awake" aria-describedby="workout-screen-awake-help"> Keep screen awake
+          </label>
+          <p class="hint" id="workout-screen-awake-help">Applies to today’s visible workout in this browser.</p>
+        </details>
+        <p class="hint" id="workout-screen-awake-status" role="status" hidden></p>
+        <details id="offline-demo-pack">
+          <summary>3D demos on this device</summary>
+          <div class="fields details-fields" id="offline-demo-selection" hidden>
+            <label class="wide">Demos to download<select id="offline-demo-scope" aria-describedby="offline-demo-size"></select></label>
+          </div>
+          <p class="hint" id="offline-demo-size" hidden></p>
+          <p class="hint" id="offline-demo-saved" hidden></p>
+          <p id="offline-demo-status" class="status" role="status" aria-live="polite" hidden></p>
+          <div class="backup-actions">
+            <button type="button" class="button" id="offline-demo-save" aria-describedby="offline-demo-size" hidden>Save 3D demos</button>
+            <button type="button" class="button quiet" id="offline-demo-remove" hidden>Remove downloaded demos</button>
+          </div>
+        </details>
+      </div>
+      <section id="offline-draft-review" class="card content-card" aria-labelledby="offline-draft-title" hidden>
+        <h2 id="offline-draft-title">Unfinished workouts</h2>
+        <ul class="row-list" id="offline-draft-list"></ul>
+      </section>
+      <section id="offline-conflict" class="card content-card" aria-labelledby="offline-conflict-title" hidden>
+        <h2 id="offline-conflict-title" tabindex="-1">Review overlapping changes</h2>
+        <ul id="offline-conflict-sets"></ul>
+        <ul id="offline-conflict-quick" hidden></ul>
+        <ul id="offline-conflict-swaps" hidden></ul>
+        <p id="offline-conflict-rotation-choice" class="hint" hidden>Both tabs marked a different rotation completion.</p>
+        <div class="backup-actions">
+          <button type="button" class="button" id="offline-keep-server">Keep server changes for conflicts</button>
+          <button type="button" class="button" id="offline-keep-device">Keep device changes for conflicts</button>
+          <button type="button" class="button quiet" id="offline-review-return" hidden>Return to workout</button>
+        </div>
+      </section>
+      <section id="offline-rotation-conflict" class="card content-card" aria-labelledby="offline-rotation-conflict-title" hidden>
+        <h2 id="offline-rotation-conflict-title">Review rotation completion</h2>
+        <p class="hint">The server could not apply this completion to the current rotation. You can discard the completion and then sync your saved set changes.</p>
+        <div class="backup-actions">
+          <button type="button" class="button" id="offline-discard-rotation">Discard rotation completion</button>
+        </div>
+      </section>
+      <section id="offline-swap-conflict" class="card content-card" aria-labelledby="offline-swap-conflict-title" hidden>
+        <h2 id="offline-swap-conflict-title">Review exercise replacements</h2>
+        <p class="hint">The saved plan changed. You can discard the replacement edits and sync the sets under the exercises you performed.</p>
+        <div class="backup-actions">
+          <button type="button" class="button" id="offline-discard-swaps">Discard replacement edits</button>
+        </div>
+      </section>
+      <form method="post" id="offline-editor">
+        <section class="card daily-session" aria-labelledby="daily-session-title">
+          <div class="page-title"><h2 id="daily-session-title" tabindex="-1">Workout</h2></div>
+          <p class="hint" id="daily-session-note"></p>
+          <p class="hint" id="offline-quick-help" hidden>Connect and refresh the saved plan once to start Quick Workouts on this device.</p>
+          <p class="hint" id="offline-swap-help" hidden>Connect and refresh the saved plan to edit exercise replacements on this device.</p>
+          <div class="fields">
+            <label>Date<input id="offline-date" type="date" required></label>
+            <label>Routine<select id="offline-routine"></select></label>
+            <button type="button" class="button wide" id="offline-add-exercise" aria-haspopup="dialog" hidden>Add exercise to this workout</button>
+            <button type="button" class="button wide" id="offline-quick-action" aria-haspopup="dialog" hidden>Start quick workout</button>
+            <button type="button" class="button wide" id="offline-repeat-today" hidden>Repeat today</button>
+          </div>
+          <span id="strength-done" hidden></span><span id="jump-to-workout" hidden></span>
+          <div id="offline-sets" hidden></div>
+          <div id="offline-rotation" hidden>
+            <p class="hint" id="offline-rotation-status"></p>
+            <button type="button" class="button" id="offline-show-rotation" hidden>Show rotation workout</button>
+            <button type="button" class="button" id="offline-mark-rotation" aria-describedby="offline-rotation-status" hidden>Save and mark rotation complete</button>
+          </div>
+        </section>
+        <div class="save-row">
+          <div class="offline-save-feedback">
+            <p class="hint">Saved changes sync only when you choose Sync saved workouts.</p>
+            <p id="offline-draft-status" class="hint" role="status" hidden></p>
+          </div>
+          <button type="button" class="button quiet" id="offline-discard-edits" hidden>Discard edits</button>
+          <button type="submit" class="button primary" id="offline-save">Save on this device</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

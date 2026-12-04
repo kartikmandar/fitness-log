@@ -1,0 +1,42 @@
+Fitness Log Sync
+================
+
+Fitness Log is distributed under the MIT license. See Fitness-Log-MIT.txt.
+
+Apache License 2.0
+------------------
+
+This Android application includes AndroidX libraries (including Health Connect
+and WorkManager), Kotlin and kotlinx.coroutines, Guava, Error Prone annotations,
+JSR-305 annotations, J2ObjC annotations, JetBrains annotations, and the JSpecify
+annotations. See Apache-2.0.txt.
+
+AndroidX and Health Connect: The Android Open Source Project contributors
+https://android.googlesource.com/platform/frameworks/support/
+
+Kotlin, kotlinx.coroutines, and JetBrains annotations: JetBrains and contributors
+https://github.com/JetBrains/kotlin/tree/v2.2.10/license
+https://github.com/Kotlin/kotlinx.coroutines/tree/1.10.2
+https://github.com/JetBrains/java-annotations
+
+https://github.com/google/guava
+https://github.com/google/error-prone
+https://central.sonatype.com/artifact/com.google.code.findbugs/jsr305/3.0.2
+https://github.com/google/j2objc
+https://github.com/jspecify/jspecify
+
+BSD 3-Clause
+------------
+
+AndroidX Health Connect's connect-client-external-protobuf 1.1.0 repackages
+Protocol Buffers Java Lite 4.28.2, copyright 2008 Google Inc. See
+Protocol-Buffers-BSD-3-Clause.txt for the original copyright and terms.
+https://github.com/protocolbuffers/protobuf/tree/v28.2
+
+MIT
+---
+
+The Checker Framework qualifiers 3.12.0, copyright 2004-present by the Checker
+Framework developers. See Checker-Framework-Qualifiers-MIT.txt for the original
+copyright and terms from the upstream artifact.
+https://central.sonatype.com/artifact/org.checkerframework/checker-qual/3.12.0

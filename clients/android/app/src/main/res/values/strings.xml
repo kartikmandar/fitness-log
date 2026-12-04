@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fitness Log Sync</string>
+    <string name="app_name_qa">Fitness Log Sync QA</string>
+    <string name="share_sleep_stages">Share sleep stages</string>
+    <string name="share_sleep_stages_description">Include available light, deep, REM and awake minutes in new reports to a compatible server.</string>
+    <string name="hrv_history_server_unavailable">This server did not advertise support for Health Connect HRV (RMSSD).</string>
+    <string name="hrv_history_resume_server_unavailable">History import paused at the saved date. Check the connection and server support for Health Connect HRV (RMSSD), then resume.</string>
+    <string name="hrv_report_server_unavailable">Sharing Health Connect HRV (RMSSD) requires a device key and a compatible server.</string>
+    <string name="health_metric_server_unavailable">Sharing the selected Health Connect measurements requires a device key and a compatible server.</string>
+    <string name="total_energy_history_resume_server_unavailable">History import paused at the saved date. Check the connection and server support for Health Connect total energy, then resume.</string>
+</resources>

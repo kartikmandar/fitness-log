@@ -1,0 +1,26 @@
+.motion-benchmark > p { margin-bottom: 14px; }
+.motion-benchmark a { color: var(--deep); display: inline-flex; align-items: center; min-height: 44px; }
+.benchmark-fields { margin-top: 9px; }
+.benchmark-stage { margin-top: 14px; }
+/* Leave room to center the canvas even if the mobile toolbar changes height. */
+.motion-benchmark.benchmark-running {
+  padding-bottom: calc(max(89px, 50vh) + env(safe-area-inset-bottom));
+  padding-bottom: calc(max(89px, 50lvh) + env(safe-area-inset-bottom));
+}
+.benchmark-stage img, .benchmark-stage canvas {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 640 / 410;
+  background: #f4f8f3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.benchmark-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.benchmark-controls [aria-pressed="true"] { background: var(--accent); }
+.benchmark-position { display: block; margin-top: 8px; font-size: .9rem; font-weight: 650; }
+.benchmark-position input, .benchmark-position select, .benchmark-position textarea { margin-top: 4px; }
+#benchmark-status { margin-top: 10px; min-height: 2.6em; }
+#benchmark-result { font-family: ui-monospace, monospace; font-size: .82rem; }
+@media (max-width: 440px) { .benchmark-fields { grid-template-columns: minmax(0, 1fr); } }

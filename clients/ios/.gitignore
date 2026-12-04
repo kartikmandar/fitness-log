@@ -1,0 +1,8 @@
+*.xcodeproj/
+DerivedData/
+Info.plist
+*.xcuserstate
+*.xcarchive/
+*.xcconfig.local
+*.ipa
+*.mobileprovision

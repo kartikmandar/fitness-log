@@ -1,0 +1,52 @@
+{
+  "linux/amd64": {
+    "cffi": {
+      "version": "2.1.1",
+      "sboms": {}
+    },
+    "cryptography": {
+      "version": "50.0.2",
+      "sboms": {
+        "cryptography-rust.cyclonedx.json": "8fa299053f3da6ff2c5b85ce2b34bfc2870e2ea17c5a8629dea5b8285cd1d654",
+        "sbom.json": "90a9c8d03d95672422f4e7c611fb6d35d1a7c5fed98d032d9dc57d8965e239e6"
+      }
+    },
+    "pydantic-core": {
+      "version": "2.50.5",
+      "sboms": {
+        "pydantic-core.cyclonedx.json": "12ef350f5dee0f63907f02cef84f60bc867d87a404835d37a1d60c352ce12a91"
+      }
+    },
+    "rpds-py": {
+      "version": "2026.9.1",
+      "sboms": {
+        "rpds-py.cyclonedx.json": "0c8885a9d45f3c9280aeb1e06701077036748b22bd6e3a4201fe09e6b73f99b5"
+      }
+    }
+  },
+  "linux/arm64": {
+    "cffi": {
+      "version": "2.1.1",
+      "sboms": {}
+    },
+    "cryptography": {
+      "version": "50.0.2",
+      "sboms": {
+        "cryptography-rust.cyclonedx.json": "fee819a6ce3cffc8a3f152acf6e0933c9bc719f8ccf76766d799f844f8b22772",
+        "sbom.json": "b0bf7d97f711a6abea7658c0e84ad5954226663559cba3ae14321e70adb72184"
+      }
+    },
+    "pydantic-core": {
+      "version": "2.50.5",
+      "sboms": {
+        "pydantic-core.cyclonedx.json": "5086b990eae5f1369bfa7335d8854fac35d5443a185c791eeda0f4e431d8c099"
+      }
+    },
+    "rpds-py": {
+      "version": "2026.9.1",
+      "sboms": {
+        "rpds-py.cyclonedx.json": "f62bb2b0f51e4e479f7c34e2160c526e12d1a44f0b58c5b0d4ec7e37fb9918c3"
+      }
+    }
+  }
+}

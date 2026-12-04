@@ -1,0 +1,9 @@
+clients/android/gradlew text eol=lf
+clients/android/gradlew.bat text eol=crlf
+app/animations/viewer.js -whitespace linguist-generated=true
+app/data/CATALOG-LICENSES.txt text eol=lf
+docs/catalog/openexercisedb-attribution.md text eol=lf
+tools/catalog-sources/wger-compatibility-title-credits.json text eol=lf
+tools/catalog-sources/wger-renamed-title-credits.json text eol=lf
+clients/mcp/notices/*.txt -text -whitespace
+clients/mcp/notices/OpenSSL-4.0.3-AUTHORS.md -text -whitespace conflict-marker-size=32

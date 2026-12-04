@@ -1,0 +1,89 @@
+.programs {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-block-start: 20px;
+  padding-block-start: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.programs-header,
+.programs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.programs-header {
+  align-items: center;
+  justify-content: space-between;
+}
+
+#workout-library .programs-header h3 {
+  margin: 0;
+}
+
+.programs label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.programs-toolbar > label {
+  flex: 1 1 10.25rem;
+}
+
+.programs-assignments,
+.programs-scheduling {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.programs-assignments legend {
+  font-size: .91rem;
+}
+
+.programs-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.programs-assignments > .hint {
+  margin-top: 6px;
+}
+
+.programs-scheduling {
+  display: grid;
+  gap: 6px;
+  background: var(--paper);
+}
+
+.programs-scheduling .hint {
+  margin: 0;
+}
+
+.programs-start-hint:empty {
+  display: none;
+}
+
+.programs-active-status {
+  color: var(--deep);
+  font-size: .9rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .programs-days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

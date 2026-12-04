@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-02",
+  "ratings": [
+    {"id": "openbody-chest-stretch-behind-head-1258651810", "name": "Behind Head Chest Stretch", "equipment": ["partner"], "difficulty": "advanced", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Behind_Head_Chest_Stretch.json", "note": "The pinned Expert grade applies to the seated partner-assisted stretch with an isometric effort against the partner's hands at the elbows."},
+    {"id": "openbody-hamstring-stretch-leg-up-5ad6f83fda", "name": "Leg-Up Hamstring Stretch", "equipment": ["bodyweight"], "difficulty": "beginner", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Leg-Up_Hamstring_Stretch.json", "note": "The beginner form is supine with one foot planted. The other leg rises and straightens as it moves closer to the torso."},
+    {"id": "openbody-quad-stretch-supine-1961452cae", "name": "On-Your-Back Quad Stretch", "equipment": ["flat_bench"], "difficulty": "beginner", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/On-Your-Back_Quad_Stretch.json", "note": "The beginner form supports the torso on a flat bench with one leg hanging from the side and the same-side hand holding the foot."},
+    {"id": "openbody-lock-off-one-arm-72d54b3d87", "name": "One-Arm Lock-Off", "equipment": ["pullup_bar"], "difficulty": "advanced", "basis": "specialist-skill", "publisher": "International Rock Climbing Research Association", "url": "https://fliphtml5.com/dukmw/zhlr/IRCRA_Test_Manual_-_Version_1.6/#p=17", "note": "IRCRA test seven documents holding the chin above the bar with one elbow bent and both feet clear of support. The advanced grade reflects the sustained load through one arm."},
+    {"id": "openbody-otis-up", "name": "Otis-Up", "equipment": ["medicine_ball"], "difficulty": "beginner", "basis": "published-rating", "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Otis-Up.json", "note": "The beginner weighted sit-up starts with the feet secured and the weight at the chest. This listing uses a medicine ball and presses it overhead as the torso rises."},
+    {"id": "openbody-front-lever-straddle-6c7c2dcc04", "name": "Straddle Front Lever", "equipment": ["pullup_bar"], "difficulty": "advanced", "basis": "specialist-skill", "publisher": "World Street Workout and Calisthenics Federation", "url": "https://wswcf.org/world-records/rules/", "note": "The competition hold keeps the trunk horizontal and face up, with straight arms and spread, straight legs. The advanced grade applies to the fixed-bar form."},
+    {"id": "openbody-lateral-raise-dumbbell-incli-771b3cc033", "name": "Dumbbell Incline Shoulder Raise", "equipment": ["dumbbell", "incline_bench"], "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Dumbbell_Incline_Shoulder_Raise.json", "note": "The source describes a short reach by protracting the shoulder blades. The torso rests on an incline bench, with two dumbbells already above the shoulders and elbows straight.", "difficulty": "beginner", "basis": "published-rating"},
+    {"id": "openbody-row-barbell-cambered-7bd8c9b730", "name": "Lying Cambered Barbell Row", "equipment": ["cambered_barbell", "flat_bench"], "publisher": "Free Exercise DB", "url": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/exercises/Lying_Cambered_Barbell_Row.json", "note": "The lifter lies prone on a flat bench and rows a cambered bar. The bend clears the bench to permit a longer pull.", "difficulty": "beginner", "basis": "published-rating"},
+    {
+      "id": "openyoga-seated-twist",
+      "name": "Seated Twist",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "beginner",
+      "basis": "published-rating",
+      "publisher": "Yogasena · Vaithialingam",
+      "url": "https://yogasena.com/asanas/ardha-matsyendrasana",
+      "note": "The Beginner version keeps the lower leg straight. The other foot crosses the thigh while one hand supports the twist behind the body."
+    },
+    {
+      "id": "openyoga-wide-seated-fold",
+      "name": "Wide-Angle Seated Fold",
+      "equipment": [
+        "bodyweight"
+      ],
+      "difficulty": "intermediate",
+      "basis": "published-rating",
+      "publisher": "Yogi Athletics",
+      "url": "https://yogiathletics.com/library/wide-angle-seated-forward-fold",
+      "note": "The Intermediate wide seated fold keeps both legs straight and rests the forearms on the ground between them as the torso hinges forward."
+    }
+  ]
+}

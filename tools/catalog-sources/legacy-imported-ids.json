@@ -1,0 +1,773 @@
+{
+  "redirects": {
+    "workoutdb-ab-wheel-crawls-0415ac2cfb": "fitnesslog-foot-strapped-ab-wheel-hand-walk",
+    "workoutdb-ab-wheel-inchworm-6b3387911e": "fitnesslog-handheld-ab-wheel-inchworm",
+    "workoutdb-ab-wheel-knee-tucks-0511c9cc43": "fitnesslog-foot-strapped-ab-wheel-knee-tuck",
+    "workoutdb-ab-wheel-oblique-rollout-4d39806a51": "fitnesslog-kneeling-diagonal-ab-wheel-rollout",
+    "workoutdb-ab-wheel-pikes-0592c8255b": "fitnesslog-foot-strapped-ab-wheel-pike",
+    "workoutdb-ab-wheel-standing-rollout-9696bd5892": "fitnesslog-standing-ab-wheel-full-rollout",
+    "workoutdb-ab-wheel-wall-rollout-723fdb116f": "fitnesslog-kneeling-wall-stop-ab-wheel-rollout",
+    "workoutdb-agility-ladder-ali-shuffle-01ede07841": "fitnesslog-ladder-ali-scissor-shuffle",
+    "workoutdb-agility-ladder-backward-run-78ccb47588": "fitnesslog-ladder-backward-two-in-run",
+    "workoutdb-agility-ladder-hop-scotch-6f7dd895ed": "fitnesslog-ladder-single-leg-hopscotch",
+    "workoutdb-agility-ladder-ick-shuffle-568f0ecf91": "fitnesslog-ladder-ickey-shuffle",
+    "workoutdb-agility-ladder-in-out-b5403b9d7a": "fitnesslog-ladder-straddle-hops",
+    "workoutdb-agility-ladder-lateral-in-o-a64be87241": "fitnesslog-ladder-lateral-in-in-out-out",
+    "workoutdb-agility-ladder-scissors-d9115052b0": "fitnesslog-ladder-ali-scissor-shuffle",
+    "workoutdb-agility-ladder-skiers-4dfe11b431": "fitnesslog-ladder-two-foot-skier-hops",
+    "workoutdb-agility-ladder-two-ins-8b366653f0": "fitnesslog-ladder-forward-two-in-run",
+    "workoutdb-barbell-bulgarian-split-squ-5e37cc2d05": "fitnesslog-back-rack-bulgarian-split-squat",
+    "workoutdb-barbell-landmine-clean-and-d0d87bab55": "fitnesslog-single-arm-landmine-clean-and-press",
+    "workoutdb-barbell-landmine-floor-pres-fd8c7f7d6e": "fitnesslog-single-arm-landmine-floor-press",
+    "workoutdb-barbell-landmine-hack-squat-2904f740c1": "fitnesslog-landmine-hack-squat",
+    "workoutdb-barbell-landmine-lateral-lu-edec088660": "fitnesslog-chest-loaded-landmine-lateral-lunge",
+    "workoutdb-barbell-landmine-reverse-lu-dc10f31118": "fitnesslog-landmine-reverse-lunge",
+    "workoutdb-barbell-landmine-shoulder-t-aa09bbb804": "fitnesslog-landmine-shoulder-to-shoulder-press",
+    "workoutdb-barbell-landmine-single-leg-1fd0f63f3a": "fitnesslog-single-leg-landmine-rdl",
+    "workoutdb-barbell-landmine-thruster-eaf2aaaa71": "oedb-1829",
+    "workoutdb-battle-rope-burpee-slams-dad438b823": "fitnesslog-battle-rope-plank-burpee-slams",
+    "workoutdb-battle-rope-claps-6e02ce1548": "fitnesslog-battle-rope-claps",
+    "workoutdb-battle-rope-hip-toss-9e125c68b1": "fitnesslog-battle-rope-hip-to-hip-toss",
+    "workoutdb-battle-rope-jumping-jacks-30f4c60071": "fitnesslog-battle-rope-jacks",
+    "workoutdb-battle-rope-plank-waves-da1bbdc7b9": "fitnesslog-single-arm-battle-rope-plank-waves",
+    "workoutdb-battle-rope-reverse-lunge-w-eac7450522": "fitnesslog-rope-waves-with-reverse-lunges",
+    "workoutdb-battle-rope-rope-slams-b60f1c11a3": "fitnesslog-simultaneous-battle-rope-slams",
+    "workoutdb-battle-rope-russian-twist-0eb2868341": "fitnesslog-battle-rope-russian-twist-slam",
+    "workoutdb-battle-rope-seated-rainbows-63e3c5ac0d": "fitnesslog-seated-battle-rope-rainbows",
+    "workoutdb-battle-rope-side-to-side-wa-5570f8227b": "fitnesslog-battle-rope-side-to-side-waves",
+    "workoutdb-battle-rope-squat-waves-eeb322ccf0": "fitnesslog-battle-rope-alternating-squat-waves",
+    "workoutdb-battle-rope-uppercuts-0b3cb8371c": "fitnesslog-alternating-battle-rope-uppercuts",
+    "workoutdb-bodyweight-frog-jumps-3265df91f9": "fitnesslog-vertical-frog-jump-floor-touch",
+    "workoutdb-bodyweight-frog-pumps-3695720a78": "fitnesslog-floor-frog-pump",
+    "workoutdb-bodyweight-glute-bridge-mar-6c966dea00": "fitnesslog-bent-knee-glute-bridge-march",
+    "workoutdb-bodyweight-hand-release-pus-53cec54e20": "fitnesslog-floor-push-up-with-hand-release",
+    "workoutdb-bodyweight-hollow-rock-889280e958": "fitnesslog-floor-hollow-body-rock",
+    "workoutdb-bodyweight-plank-hip-dips-d4ee477fa6": "fitnesslog-forearm-front-plank-hip-dips",
+    "workoutdb-bodyweight-spiderman-push-u-3e883f9831": "fitnesslog-side-knee-to-elbow-push-up",
+    "workoutdb-bodyweight-superman-plank-fc99a81bc2": "fitnesslog-long-lever-straight-arm-plank",
+    "workoutdb-bodyweight-t-push-ups-165684e614": "openbody-push-up-side-plank-9abc13d450",
+    "workoutdb-bodyweight-walkout-to-push-a1cc091564": "fitnesslog-floor-walkout-with-push-up",
+    "workoutdb-bodyweight-windshield-wiper-5cc38bd5b8": "fitnesslog-supine-straight-leg-windshield-wiper",
+    "workoutdb-bosu-ball-bosu-bird-dog-c9e74e65a2": "fitnesslog-balance-trainer-dome-bird-dog",
+    "workoutdb-bosu-ball-bosu-burpee-press-1475350187": "fitnesslog-balance-trainer-burpee-press",
+    "workoutdb-bosu-ball-bosu-glute-bridge-c82bb25319": "fitnesslog-balance-trainer-dome-hip-bridge",
+    "workoutdb-bosu-ball-bosu-lateral-hops-222dbdf959": "fitnesslog-balance-trainer-dome-lateral-hop",
+    "workoutdb-bosu-ball-bosu-mountain-cli-64a6e426ec": "fitnesslog-balance-trainer-platform-climber",
+    "workoutdb-bosu-ball-bosu-platform-pus-f5782578bd": "fitnesslog-balance-trainer-platform-push-up",
+    "workoutdb-bosu-ball-bosu-russian-twis-8e2dc9cbb1": "fitnesslog-balance-trainer-dome-seated-twist",
+    "workoutdb-bosu-ball-bosu-side-lunge-513221c3bf": "fitnesslog-balance-trainer-dome-lateral-lunge",
+    "workoutdb-bosu-ball-bosu-side-plank-f4492d7d1e": "fitnesslog-balance-trainer-dome-side-plank",
+    "workoutdb-bosu-ball-bosu-single-leg-b-1a0c769b94": "fitnesslog-balance-trainer-dome-one-leg-hold",
+    "workoutdb-bosu-ball-bosu-single-leg-b-751ae83d9f": "fitnesslog-dome-single-foot-hip-bridge",
+    "workoutdb-bosu-ball-bosu-single-leg-d-af8bcb1325": "fitnesslog-balance-trainer-dome-hip-hinge",
+    "workoutdb-bosu-ball-bosu-squat-e3c3cbe8d5": "fitnesslog-balance-trainer-dome-squat",
+    "workoutdb-bosu-ball-bosu-squat-jump-15de50edca": "fitnesslog-on-dome-squat-jump",
+    "workoutdb-bosu-ball-bosu-superman-768de0a305": "fitnesslog-balance-trainer-dome-prone-lift",
+    "workoutdb-bosu-ball-bosu-toe-taps-1546ae9326": "fitnesslog-balance-trainer-dome-toe-taps",
+    "workoutdb-cardio-equipment-airbike-ar-1595dc67b0": "fitnesslog-arms-only-air-bike",
+    "workoutdb-cardio-equipment-airbike-le-2f1f5727f8": "fitnesslog-legs-only-air-bike",
+    "workoutdb-cardio-equipment-skierg-alt-06ef708bfc": "fitnesslog-standing-alternating-ski-erg",
+    "workoutdb-cones-box-drill-45fedff74e": "fitnesslog-cone-box-sprint-shuffle",
+    "workoutdb-cones-figure-8-127bbec599": "fitnesslog-two-cone-figure-eight-run",
+    "workoutdb-cones-front-cone-hops-d376f3166d": "fitnesslog-forward-two-foot-cone-hops",
+    "workoutdb-cones-l-drill-90b94a4fce": "fitnesslog-metric-three-cone-l-drill",
+    "workoutdb-cones-lateral-cone-hops-d767644a62": "fitnesslog-single-cone-lateral-hops",
+    "workoutdb-cones-m-drill-66d9524f3c": "fitnesslog-cone-m-sprint-backpedal",
+    "workoutdb-cones-pro-agility-shuttle-2fa7e167b9": "fitnesslog-metric-pro-agility-shuttle",
+    "workoutdb-cones-reactive-box-645777b492": "fitnesslog-reactive-four-corner-cone-touch",
+    "workoutdb-cones-slalom-run-48704b96d8": "fitnesslog-straight-cone-slalom-run",
+    "workoutdb-cones-suicide-runs-0bcf53b103": "fitnesslog-metric-5-10-15-cone-shuttles",
+    "workoutdb-cones-t-drill-850a328e9f": "fitnesslog-metric-cone-agility-t-drill",
+    "workoutdb-cones-w-drill-178701c056": "fitnesslog-cone-w-sprint-backpedal",
+    "workoutdb-cones-x-drill-1cd2c7e447": "fitnesslog-cone-x-sprint-shuffle",
+    "workoutdb-cones-y-drill-fef63230c5": "fitnesslog-y-branch-cone-sprint",
+    "workoutdb-core-sliders-slider-alligat-c0bee6da88": "fitnesslog-hand-walk-with-sliding-feet",
+    "workoutdb-core-sliders-slider-archer-d3ad9eee2a": "fitnesslog-side-reach-slider-push-up",
+    "workoutdb-core-sliders-slider-arm-cir-4ce59981cc": "fitnesslog-plank-slider-hand-circles",
+    "workoutdb-core-sliders-slider-arm-fly-c84b80cbe1": "fitnesslog-kneeling-bilateral-slider-fly",
+    "workoutdb-core-sliders-slider-body-sa-f1d9b40349": "fitnesslog-feet-on-sliders-forearm-body-saw",
+    "workoutdb-core-sliders-slider-burpee-f85c944fcc": "fitnesslog-slider-squat-thrust-to-stand",
+    "workoutdb-core-sliders-slider-corkscr-7a1b802c6e": "fitnesslog-slider-diagonal-double-knee-tuck",
+    "workoutdb-core-sliders-slider-curtsy-569bb7bbff": "fitnesslog-bodyweight-slider-curtsy-lunge",
+    "workoutdb-core-sliders-slider-hamstri-921b473cb6": "fitnesslog-hips-up-bilateral-slider-curl",
+    "workoutdb-core-sliders-slider-knee-tu-524b4998d6": "fitnesslog-feet-on-sliders-knee-tuck",
+    "workoutdb-core-sliders-slider-lateral-1db1ac6854": "fitnesslog-unloaded-one-slider-lateral-lunge",
+    "workoutdb-core-sliders-slider-mountai-4c566cd13e": "fitnesslog-feet-on-sliders-mountain-climber",
+    "workoutdb-core-sliders-slider-pikes-ef4c9e9ab4": "fitnesslog-feet-on-sliders-straight-leg-pike",
+    "workoutdb-core-sliders-slider-plank-j-363d15dd34": "fitnesslog-feet-on-sliders-plank-jack",
+    "workoutdb-core-sliders-slider-push-up-a3b5e75120": "fitnesslog-forward-reach-slider-push-up",
+    "workoutdb-core-sliders-slider-reverse-b59b277e7c": "fitnesslog-unweighted-slider-backward-lunge",
+    "workoutdb-core-sliders-slider-single-c5e85c1d77": "fitnesslog-hips-up-single-slider-curl",
+    "workoutdb-deadball-dead-ball-burpee-s-dffef533b9": "fitnesslog-slam-ball-plank-burpee-slam",
+    "workoutdb-deadball-dead-ball-clean-3993b19ba1": "fitnesslog-slam-ball-clean",
+    "workoutdb-deadball-dead-ball-jump-sla-d8b9bef8ce": "fitnesslog-slam-ball-overhead-jump-slam",
+    "workoutdb-deadball-dead-ball-plank-pu-2547674e20": "fitnesslog-slam-ball-plank-pull-through",
+    "workoutdb-deadball-dead-ball-rainbow-acd008a4ed": "fitnesslog-slam-ball-rainbow-slam",
+    "workoutdb-deadball-dead-ball-shoulder-9af20bc906": "fitnesslog-slam-ball-over-shoulder-drop",
+    "workoutdb-deadball-dead-ball-slams-331b4fd556": "fitnesslog-two-arm-overhead-slam-ball-slam",
+    "workoutdb-dumbbells-db-single-arm-sna-45a7e68dfa": "oedb-1947",
+    "workoutdb-dumbbells-man-makers-c2daee0b60": "fitnesslog-dumbbell-man-maker",
+    "workoutdb-jump-rope-backward-jumping-61d1bbe3f6": "fitnesslog-backward-turn-jump-rope",
+    "workoutdb-jump-rope-bell-jumps-540a48c102": "fitnesslog-jump-rope-bell-hops",
+    "workoutdb-jump-rope-boxer-step-4d1f5da3c3": "fitnesslog-jump-rope-boxer-weight-shift",
+    "workoutdb-jump-rope-criss-cross-7bd677d49d": "fitnesslog-jump-rope-cross-open",
+    "workoutdb-jump-rope-double-side-swing-ba6f6058ed": "fitnesslog-jump-rope-double-swing-and-jump",
+    "workoutdb-jump-rope-heel-taps-bde4935bb7": "fitnesslog-jump-rope-forward-heel-taps",
+    "workoutdb-jump-rope-high-knees-218e21d864": "fitnesslog-jump-rope-high-knees",
+    "workoutdb-jump-rope-jumping-jacks-197e84db5f": "fitnesslog-jump-rope-jack-hops",
+    "workoutdb-jump-rope-scissors-13a39b0338": "fitnesslog-jump-rope-scissor-hops",
+    "workoutdb-jump-rope-side-swings-68e7432891": "fitnesslog-jump-rope-alternating-side-swings",
+    "workoutdb-jump-rope-skier-jumps-523a004c00": "fitnesslog-jump-rope-skier-hops",
+    "workoutdb-kettlebell-around-the-body-71656941ea": "fitnesslog-kettlebell-around-waist-pass",
+    "workoutdb-kettlebell-bear-crawl-drag-07f064e18d": "fitnesslog-forward-kettlebell-bear-crawl-drag",
+    "workoutdb-kettlebell-bottom-up-press-63fd96f281": "fitnesslog-single-arm-bottoms-up-kb-press",
+    "workoutdb-kettlebell-bottom-up-squat-236e4d6423": "fitnesslog-single-arm-bottoms-up-kb-squat",
+    "workoutdb-kettlebell-cossack-squat-83ece0f42e": "fitnesslog-goblet-kettlebell-cossack-squat",
+    "workoutdb-kettlebell-deck-squat-b4b1406f7d": "fitnesslog-kettlebell-deck-squat",
+    "workoutdb-kettlebell-farmers-carry-d3ef59f601": "fitnesslog-double-kettlebell-farmers-carry",
+    "workoutdb-kettlebell-gorilla-row-1e585baaf2": "fitnesslog-alternating-kettlebell-gorilla-row",
+    "workoutdb-kettlebell-h2h-swing-14b8af1cf6": "fitnesslog-kettlebell-hand-to-hand-swing",
+    "workoutdb-kettlebell-high-pull-6c57af18c8": "fitnesslog-one-arm-kettlebell-swing-high-pull",
+    "workoutdb-kettlebell-overhead-carry-ea824b8b9c": "fitnesslog-single-arm-kettlebell-overhead-carry",
+    "workoutdb-kettlebell-pullover-2f523354a2": "fitnesslog-lying-kettlebell-pullover",
+    "workoutdb-kettlebell-renegade-row-f34220a055": "fitnesslog-alternating-kb-renegade-row",
+    "workoutdb-kettlebell-russian-twist-2d9b5979c2": "fitnesslog-feet-raised-kettlebell-russian-twist",
+    "workoutdb-kettlebell-situp-press-d5cf08d79d": "fitnesslog-kettlebell-sit-up-and-press",
+    "workoutdb-kettlebell-staggered-stance-6d5e5a68b3": "fitnesslog-kickstand-kettlebell-rdl",
+    "workoutdb-kettlebell-suitcase-deadlif-e4a084ee93": "fitnesslog-single-arm-kb-suitcase-deadlift",
+    "workoutdb-kettlebell-sumo-deadlift-hi-481b594c50": "oedb-1970",
+    "workoutdb-kettlebell-tricep-extension-799b193f93": "fitnesslog-standing-kb-overhead-triceps",
+    "workoutdb-kettlebell-z-press-d7289abc5b": "fitnesslog-kettlebell-z-press",
+    "workoutdb-medicine-ball-ball-lunges-61dd697ea0": "fitnesslog-medicine-ball-walking-lunge",
+    "workoutdb-medicine-ball-ball-push-ups-bf806eba92": "fitnesslog-medicine-ball-push-up",
+    "workoutdb-medicine-ball-ball-squat-pr-bbccfc2d68": "fitnesslog-medicine-ball-squat-to-press",
+    "workoutdb-medicine-ball-floor-press-98c7a372ce": "fitnesslog-medicine-ball-floor-press",
+    "workoutdb-medicine-ball-mountain-clim-1fb3d94bd7": "fitnesslog-medicine-ball-mountain-climber",
+    "workoutdb-medicine-ball-overhead-lung-c5f175dc5c": "fitnesslog-medicine-ball-lunge-overhead-throw",
+    "workoutdb-medicine-ball-plank-6be69c0307": "fitnesslog-medicine-ball-high-plank",
+    "workoutdb-medicine-ball-single-leg-rd-0a0bf63fca": "fitnesslog-medicine-ball-single-leg-rdl",
+    "workoutdb-medicine-ball-toe-taps-3b1bbae19f": "fitnesslog-medicine-ball-toe-tap",
+    "workoutdb-medicine-ball-woodchops-0a46f2061b": "fitnesslog-medicine-ball-high-to-low-chop",
+    "workoutdb-monkey-bars-around-the-worl-76f32495b8": "fitnesslog-hanging-full-circle-leg-raise",
+    "workoutdb-monkey-bars-hanging-bicycle-2cf504d4c7": "fitnesslog-hanging-alternating-bicycle",
+    "workoutdb-monkey-bars-oblique-knee-ra-a52fae5080": "fitnesslog-hanging-side-knee-raise",
+    "workoutdb-monkey-bars-straight-bar-di-9f03e9020f": "fitnesslog-front-support-straight-bar-dip",
+    "workoutdb-parallettes-bodyweight-tric-2a0526ed0f": "fitnesslog-toe-supported-parallette-extension",
+    "workoutdb-parallettes-burpee-over-par-3c7a0a1903": "fitnesslog-lateral-burpee-over-parallette",
+    "workoutdb-parallettes-handstand-hold-33242d3f82": "fitnesslog-parallette-handstand-hold",
+    "workoutdb-parallettes-handstand-push-eb379220dd": "fitnesslog-inverted-parallette-push-up",
+    "workoutdb-parallettes-parallette-pass-c660e03818": "fitnesslog-parallette-plank-to-l-sit",
+    "workoutdb-parallettes-pike-push-up-3cb51d0190": "fitnesslog-floor-feet-parallette-pike-press",
+    "workoutdb-parallettes-planche-lean-fa5c117956": "fitnesslog-parallette-planche-lean-reps",
+    "workoutdb-parallettes-single-leg-l-si-f1edfe6897": "fitnesslog-parallette-one-leg-l-sit-switch",
+    "workoutdb-parallettes-tuck-planche-e261ba6af6": "fitnesslog-parallette-tuck-planche",
+    "workoutdb-parallettes-v-sit-169da5f6ac": "fitnesslog-parallette-l-to-v-leg-lift",
+    "workoutdb-partner-assisted-pistol-squ-0e03683a19": "fitnesslog-partner-linked-hand-pistol-squat",
+    "workoutdb-partner-back-squat-bf072602ec": "fitnesslog-partner-back-to-back-squat",
+    "workoutdb-partner-bear-crawl-resist-9048dae426": "fitnesslog-partner-hip-banded-bear-crawl",
+    "workoutdb-partner-decline-pushup-0b845e57b7": "fitnesslog-partner-backed-decline-pushup",
+    "workoutdb-partner-medball-chest-pass-860eaa3101": "fitnesslog-partner-medicine-ball-chest-pass",
+    "workoutdb-partner-medball-overhead-213e8fad26": "fitnesslog-partner-medicine-ball-overhead-throw",
+    "workoutdb-partner-medball-rotational-78ecf458fb": "fitnesslog-partner-medicine-ball-side-toss",
+    "workoutdb-partner-piggyback-squat-43a6a09313": "fitnesslog-partner-piggyback-squat",
+    "workoutdb-partner-plank-claps-b3fcfa6259": "fitnesslog-partner-high-plank-hand-taps",
+    "workoutdb-partner-resistance-sprint-1c31fdab32": "fitnesslog-partner-manually-resisted-sprint",
+    "workoutdb-partner-situp-pass-f08efa3766": "fitnesslog-partner-medicine-ball-sit-up-pass",
+    "workoutdb-partner-towel-row-9eebd1a11a": "fitnesslog-partner-standing-towel-row",
+    "workoutdb-partner-wall-sit-pass-e1dcc191f5": "fitnesslog-partner-wall-sit-ball-pass",
+    "workoutdb-partner-wheelbarrow-pushup-1a1cae7b14": "fitnesslog-partner-wheelbarrow-push-up",
+    "workoutdb-partner-wheelbarrow-walk-650801b6c2": "fitnesslog-partner-wheelbarrow-walk",
+    "workoutdb-plyo-box-box-plank-b97d4e496e": "fitnesslog-box-supported-forearm-plank",
+    "workoutdb-plyo-box-box-step-overs-c5890e4444": "fitnesslog-unloaded-box-step-over",
+    "workoutdb-plyo-box-decline-mountain-c-23f437493e": "fitnesslog-feet-on-box-mountain-climber",
+    "workoutdb-plyo-box-elevated-glute-bri-bfbd2a9685": "fitnesslog-feet-on-box-hip-bridge",
+    "workoutdb-plyo-box-elevated-pistol-sq-82ba5c2ba7": "fitnesslog-box-edge-single-leg-squat",
+    "workoutdb-plyo-box-single-leg-box-jum-efe8fd59af": "fitnesslog-single-leg-launch-box-jump",
+    "workoutdb-resistance-band-band-bicep-09ba01fed7": "fitnesslog-standing-band-biceps-curl",
+    "workoutdb-resistance-band-band-push-p-67199f53e8": "fitnesslog-foot-anchored-band-push-press",
+    "workoutdb-resistance-band-overhead-sq-208dcf42ea": "fitnesslog-resistance-band-overhead-squat",
+    "workoutdb-resistance-band-resisted-pu-94ef23898b": "fitnesslog-band-resisted-push-up",
+    "workoutdb-resistance-band-single-arm-a5d8535143": "fitnesslog-single-arm-foot-anchored-band-row",
+    "workoutdb-resistance-band-x-band-walk-0289724bd7": "fitnesslog-x-band-lateral-walk",
+    "workoutdb-sandbag-bear-hug-carry-8baa325c2b": "fitnesslog-sandbag-bear-hug-carry",
+    "workoutdb-sandbag-bent-over-row-01c861c76b": "fitnesslog-sandbag-bent-over-row",
+    "workoutdb-sandbag-clean-27bc00a54b": "fitnesslog-sandbag-clean",
+    "workoutdb-sandbag-clean-and-press-f8d0a1233d": "fitnesslog-sandbag-clean-and-push-press",
+    "workoutdb-sandbag-deadlift-6f24dd57fb": "fitnesslog-sandbag-deadlift",
+    "workoutdb-sandbag-floor-press-4e6e7f4bf2": "fitnesslog-sandbag-floor-press",
+    "workoutdb-sandbag-good-morning-e1a28b6ade": "fitnesslog-sandbag-good-morning",
+    "workoutdb-sandbag-high-pull-8168b13869": "fitnesslog-sandbag-high-pull",
+    "workoutdb-sandbag-overhead-press-64382f43e7": "fitnesslog-sandbag-overhead-press",
+    "workoutdb-sandbag-plank-drag-d8dc0ac931": "fitnesslog-sandbag-high-plank-drag",
+    "workoutdb-sandbag-run-4301cae1c2": "fitnesslog-sandbag-run",
+    "workoutdb-sandbag-shouldering-5b59695ac4": "fitnesslog-sandbag-floor-to-shoulder",
+    "workoutdb-sandbag-squat-5204e32a0c": "fitnesslog-sandbag-squat",
+    "workoutdb-sandbag-step-up-a3d5cc371c": "fitnesslog-shoulder-loaded-sandbag-box-step-up",
+    "workoutdb-sprint-track-plate-push-6c2e894a91": "fitnesslog-floor-weight-plate-push",
+    "workoutdb-sprint-track-sled-pull-back-34fa08cfa2": "fitnesslog-hand-strap-backward-sled-drag",
+    "workoutdb-sprint-track-sled-push-7dfe7947b1": "oedb-1523",
+    "workoutdb-tractor-tire-bear-hug-squat-a128073d83": "fitnesslog-tractor-tire-bear-hug-squat",
+    "workoutdb-tractor-tire-flips-a1a5511acb": "fitnesslog-tractor-tire-flip",
+    "workoutdb-tractor-tire-sledgehammer-e32cf0290d": "fitnesslog-alternating-sledgehammer-tire-strike",
+    "workoutdb-trx-suspension-atomic-push-822fe6fec1": "fitnesslog-suspended-push-up-to-knee-tuck",
+    "workoutdb-trx-suspension-hamstring-cu-c70c03dd2a": "fitnesslog-hips-up-suspension-hamstring-curl",
+    "workoutdb-trx-suspension-hip-press-d4d5ae1fd2": "fitnesslog-bent-knee-suspension-hip-press",
+    "workoutdb-trx-suspension-lunge-4e2fc97bfc": "openbody-split-squat-suspension-afed7f84fe",
+    "workoutdb-trx-suspension-mountain-cli-870e89af0e": "fitnesslog-feet-suspended-mountain-climber",
+    "workoutdb-trx-suspension-pike-46ca22ce28": "fitnesslog-straight-leg-suspension-pike",
+    "workoutdb-trx-suspension-pistol-squat-cd45181e37": "fitnesslog-suspension-assisted-pistol-squat",
+    "workoutdb-trx-suspension-power-pull-62c1100dcf": "fitnesslog-suspension-power-pull",
+    "workoutdb-trx-suspension-side-plank-67c6713b92": "fitnesslog-feet-suspended-forearm-side-plank",
+    "workoutdb-trx-suspension-sprinter-sta-0f6d59a765": "fitnesslog-suspension-sprinter-start",
+    "workoutdb-trx-suspension-squat-4a9b7c7e8f": "fitnesslog-suspension-balance-assisted-squat",
+    "workoutdb-trx-suspension-standing-rol-a484359fdd": "openbody-fallout-suspension-d4fe676a0b",
+    "workoutdb-trx-suspension-t-fly-f9cea8c9a9": "fitnesslog-suspension-trainer-t-raise",
+    "workoutdb-trx-suspension-tricep-exten-e242fa258c": "oedb-1266",
+    "workoutdb-trx-suspension-y-fly-5bee11185b": "fitnesslog-suspension-trainer-y-raise"
+  },
+  "retired": {
+    "openbody-childs-pose": "Child’s Pose",
+    "openbody-side-bend-dumbbell-4ad49557b0": "Dumbbell Side Bend",
+    "openyoga-bird-dog": "Bird Dog",
+    "openyoga-both-feet-behind-the-head-ii": "Both Feet Behind the Head II Pose",
+    "openyoga-childs": "Child’s Pose",
+    "openyoga-dancer": "Dancer Pose",
+    "openyoga-foot-behind-the-head-ii": "Foot Behind the Head II Pose",
+    "openyoga-head-to-knee-ii": "Head to Knee II Pose",
+    "openyoga-paripurna-bhujangasana": "Complete Cobra Pose",
+    "openyoga-pigeon": "Pigeon Pose",
+    "openyoga-side-lunge": "Side Lunge",
+    "openyoga-standing-half-bound-lotus-forward-bend": "Standing Half Bound Lotus Forward Bend Pose",
+    "openyoga-standing-hinge": "Standing Hinge",
+    "openyoga-supine-hand-to-big-toe": "Supine Hand to Big Toe Pose",
+    "openyoga-supported-shoulder-stand": "Supported Shoulder Stand Pose",
+    "openyoga-vishama-setu-bandha-sarvangasana": "Uneven Bridge Pose",
+    "openyoga-vrikshasana-namaskar": "Tree Pose with Hands in Prayer",
+    "openyoga-wide-legged-forward-bend-ii": "Wide Legged Forward Bend II Pose",
+    "openyoga-wide-legged-forward-bend-iv": "Wide Legged Forward Bend IV Pose",
+    "openyoga-wind-removing": "Knees to Chest",
+    "workoutdb-ab-wheel-kneeling-rollout-2e993470ef": "Kneeling Ab Rollout",
+    "workoutdb-ab-wheel-plank-hold-c89ff362b9": "Archived ab wheel exercise",
+    "workoutdb-ab-wheel-single-arm-rollout-6ee86ed85c": "Archived ab wheel exercise",
+    "workoutdb-agility-ladder-centipede-b271c48eaa": "Archived agility ladder exercise",
+    "workoutdb-agility-ladder-hip-twist-9313a1d324": "Archived agility ladder exercise",
+    "workoutdb-agility-ladder-lateral-high-02c6c336f8": "Archived agility ladder exercise",
+    "workoutdb-agility-ladder-snake-03113ce3c4": "Archived agility ladder exercise",
+    "workoutdb-barbell-landmine-twist-56981b8abe": "Archived barbell exercise",
+    "workoutdb-battle-rope-alternating-wav-e84d251737": "Battle Rope Alternating Waves",
+    "workoutdb-battle-rope-in-and-out-wave-ae9d1ef29a": "Archived battle rope exercise",
+    "workoutdb-battle-rope-outside-circles-83e72453a5": "Battle Rope Outward Circles",
+    "workoutdb-battle-rope-seated-slams-851604ecee": "Archived battle rope exercise",
+    "workoutdb-battle-rope-snakes-b7e3be572e": "Archived battle rope exercise",
+    "workoutdb-bodyweight-mountain-climber-8eded34183": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-plank-clocks-066367e276": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-plank-leg-lifts-f8a496f61d": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-plank-with-later-150afd3e63": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-power-skip-9d65ac1267": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-shoulder-taps-7d7d421b2d": "Timed Plank Shoulder Taps",
+    "workoutdb-bodyweight-squat-hold-3d17add82a": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-squat-kicks-6e4bb7aea5": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-suicide-plank-7b0251f480": "Timed High-to-Forearm Plank",
+    "workoutdb-bodyweight-swing-lunges-07c6e19712": "Archived bodyweight exercise",
+    "workoutdb-bodyweight-warrior-lunges-10a90136d9": "Archived bodyweight exercise",
+    "workoutdb-bosu-ball-bosu-plank-tilt-3cf74efeb1": "Archived balance trainer exercise",
+    "workoutdb-bosu-ball-bosu-tricep-dips-4717b9b774": "Archived balance trainer exercise",
+    "workoutdb-bosu-ball-bosu-v-sit-b4db827686": "Archived balance trainer exercise",
+    "workoutdb-bosu-ball-bosu-weighted-cru-770fb2e4a1": "Archived balance trainer exercise",
+    "workoutdb-cardio-equipment-skierg-dou-e3759f10ca": "Archived ski ergometer exercise",
+    "workoutdb-cones-arrow-drill-31605d93d7": "Archived cones exercise",
+    "workoutdb-cones-four-corner-drill-4a4229a12d": "Archived cones exercise",
+    "workoutdb-cones-hourglass-drill-d82fe408be": "Archived cones exercise",
+    "workoutdb-cones-nebraska-drill-98cee51ed3": "Archived cones exercise",
+    "workoutdb-core-sliders-slider-side-pl-fd77d77c06": "Archived sliders exercise",
+    "workoutdb-core-sliders-slider-spider-f2d472b73e": "Archived sliders exercise",
+    "workoutdb-core-sliders-slider-v-sit-t-096e52d59f": "Archived sliders exercise",
+    "workoutdb-deadball-dead-ball-thruster-5bb0ea5fe1": "Archived slam ball exercise",
+    "workoutdb-jump-rope-180-turn-2acb70c30a": "Archived jump rope exercise",
+    "workoutdb-jump-rope-alternate-foot-st-ac04f977a2": "Archived jump rope exercise",
+    "workoutdb-jump-rope-butt-kicks-12f4862a07": "Archived jump rope exercise",
+    "workoutdb-jump-rope-mummy-kicks-9c151b1321": "Archived jump rope exercise",
+    "workoutdb-jump-rope-single-leg-jumps-7e85220d7d": "Archived jump rope exercise",
+    "workoutdb-jump-rope-squat-3e5c0ab370": "Archived jump rope exercise",
+    "workoutdb-kettlebell-floor-press-60b43029ab": "Archived kettlebell exercise",
+    "workoutdb-kettlebell-lunge-pass-throu-fb1472da9c": "Archived kettlebell exercise",
+    "workoutdb-kettlebell-single-leg-rdl-97408eebf0": "Archived kettlebell exercise",
+    "workoutdb-kettlebell-tactical-lunge-d1b6365a7a": "Archived kettlebell exercise",
+    "workoutdb-medicine-ball-lateral-slam-2765350b89": "Archived medicine ball exercise",
+    "workoutdb-medicine-ball-overhead-thro-cc41984128": "Archived medicine ball exercise",
+    "workoutdb-medicine-ball-v-up-5b00b07ed9": "Archived medicine ball exercise",
+    "workoutdb-monkey-bars-backward-traver-780166d755": "Archived monkey bar exercise",
+    "workoutdb-monkey-bars-l-sit-hang-c45e0317ea": "Archived pull-up bar exercise",
+    "workoutdb-monkey-bars-monkey-bar-trav-f12713f619": "Archived monkey bar exercise",
+    "workoutdb-parallettes-deep-push-up-3c0e4b203f": "Archived parallette exercise",
+    "workoutdb-parallettes-knee-tucks-f737591409": "Archived parallette exercise",
+    "workoutdb-partner-band-pallof-328748fd31": "Archived partner exercise",
+    "workoutdb-partner-band-reverse-fly-386f59ea7e": "Archived partner exercise",
+    "workoutdb-partner-dragon-flag-assist-37f8581311": "Archived partner exercise",
+    "workoutdb-partner-leg-press-2bfdf994ad": "Archived partner exercise",
+    "workoutdb-partner-leg-throws-9faf1d894a": "Archived partner exercise",
+    "workoutdb-partner-manual-hamstring-99ec05c5fa": "Archived partner exercise",
+    "workoutdb-partner-manual-shoulder-pre-1de018dcf8": "Archived partner exercise",
+    "workoutdb-partner-mirror-drill-55038f6e8b": "Archived cones exercise",
+    "workoutdb-partner-single-leg-rdl-5f78caf20f": "Archived partner exercise",
+    "workoutdb-partner-standing-row-6f357e09d0": "Archived partner exercise",
+    "workoutdb-partner-towel-bicep-curl-019e298405": "Archived partner exercise",
+    "workoutdb-plyo-box-burpee-box-jump-9dbdd097bc": "Archived box exercise",
+    "workoutdb-plyo-box-seated-box-jump-7d1303cde8": "Archived box exercise",
+    "workoutdb-resistance-band-band-chest-762f52bea1": "Archived resistance band exercise",
+    "workoutdb-resistance-band-band-glute-7794fd6fcb": "Archived resistance band exercise",
+    "workoutdb-resistance-band-band-latera-4d26428662": "Archived resistance band exercise",
+    "workoutdb-resistance-band-half-kneeli-063f40e035": "Archived resistance band exercise",
+    "workoutdb-resistance-band-half-kneeli-60ba71ca02": "Archived resistance band exercise",
+    "workoutdb-resistance-band-half-kneeli-725254a535": "Archived resistance band exercise",
+    "workoutdb-resistance-band-half-kneeli-f5ed5a730c": "Archived resistance band exercise",
+    "workoutdb-resistance-band-no-money-655d78be65": "Archived resistance band exercise",
+    "workoutdb-resistance-band-standing-an-fe6fc7dc0d": "Standing Anti Rotation Hold",
+    "workoutdb-sandbag-burpee-df5f1dee08": "Archived sandbag exercise",
+    "workoutdb-sandbag-get-up-6139a3ab8b": "Archived sandbag exercise",
+    "workoutdb-sandbag-rotational-lunge-4c4b635af6": "Archived sandbag exercise",
+    "workoutdb-sandbag-russian-twist-4d765edfd1": "Archived sandbag exercise",
+    "workoutdb-sprint-track-a-skips-bd6d79d94b": "Archived bodyweight exercise",
+    "workoutdb-sprint-track-b-skips-0f4712789f": "Archived bodyweight exercise",
+    "workoutdb-sprint-track-duck-walk-140826ef6e": "Archived bodyweight exercise",
+    "workoutdb-tractor-tire-military-press-3869ad7f2a": "Archived tire exercise",
+    "workoutdb-tractor-tire-squat-press-a57dc0a32e": "Archived tire exercise",
+    "workoutdb-trx-suspension-knee-tuck-51b2bade6f": "Feet-Suspended Knee Tuck (Timed)",
+    "workoutdb-trx-suspension-push-up-0674d5f942": "Hands-Suspended Push-Up (Timed)"
+  },
+  "schema_version": 1,
+  "tracking": {
+    "openbody-childs-pose": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openbody-side-bend-dumbbell-4ad49557b0": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "openyoga-bird-dog": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openyoga-both-feet-behind-the-head-ii": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-childs": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-dancer": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-foot-behind-the-head-ii": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-head-to-knee-ii": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-paripurna-bhujangasana": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-pigeon": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-side-lunge": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openyoga-standing-half-bound-lotus-forward-bend": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-standing-hinge": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "openyoga-supine-hand-to-big-toe": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-supported-shoulder-stand": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-vishama-setu-bandha-sarvangasana": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-vrikshasana-namaskar": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-wide-legged-forward-bend-ii": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-wide-legged-forward-bend-iv": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "openyoga-wind-removing": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-ab-wheel-kneeling-rollout-2e993470ef": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-ab-wheel-plank-hold-c89ff362b9": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-ab-wheel-single-arm-rollout-6ee86ed85c": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-agility-ladder-centipede-b271c48eaa": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-agility-ladder-hip-twist-9313a1d324": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-agility-ladder-lateral-high-02c6c336f8": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-agility-ladder-snake-03113ce3c4": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-barbell-landmine-twist-56981b8abe": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-battle-rope-alternating-wav-e84d251737": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-battle-rope-in-and-out-wave-ae9d1ef29a": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-battle-rope-outside-circles-83e72453a5": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-battle-rope-seated-slams-851604ecee": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-battle-rope-snakes-b7e3be572e": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bodyweight-mountain-climber-8eded34183": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bodyweight-plank-clocks-066367e276": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-plank-leg-lifts-f8a496f61d": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-plank-with-later-150afd3e63": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-power-skip-9d65ac1267": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bodyweight-shoulder-taps-7d7d421b2d": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-squat-hold-3d17add82a": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-squat-kicks-6e4bb7aea5": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bodyweight-suicide-plank-7b0251f480": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bodyweight-swing-lunges-07c6e19712": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bodyweight-warrior-lunges-10a90136d9": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bosu-ball-bosu-plank-tilt-3cf74efeb1": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-bosu-ball-bosu-tricep-dips-4717b9b774": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bosu-ball-bosu-v-sit-b4db827686": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-bosu-ball-bosu-weighted-cru-770fb2e4a1": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-cardio-equipment-skierg-dou-e3759f10ca": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-cones-arrow-drill-31605d93d7": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-cones-four-corner-drill-4a4229a12d": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-cones-hourglass-drill-d82fe408be": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-cones-nebraska-drill-98cee51ed3": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-core-sliders-slider-side-pl-fd77d77c06": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-core-sliders-slider-spider-f2d472b73e": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-core-sliders-slider-v-sit-t-096e52d59f": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-deadball-dead-ball-thruster-5bb0ea5fe1": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-jump-rope-180-turn-2acb70c30a": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-jump-rope-alternate-foot-st-ac04f977a2": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-jump-rope-butt-kicks-12f4862a07": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-jump-rope-mummy-kicks-9c151b1321": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-jump-rope-single-leg-jumps-7e85220d7d": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-jump-rope-squat-3e5c0ab370": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-kettlebell-floor-press-60b43029ab": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-kettlebell-lunge-pass-throu-fb1472da9c": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-kettlebell-single-leg-rdl-97408eebf0": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-kettlebell-tactical-lunge-d1b6365a7a": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-medicine-ball-lateral-slam-2765350b89": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-medicine-ball-overhead-thro-cc41984128": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-medicine-ball-v-up-5b00b07ed9": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-monkey-bars-backward-traver-780166d755": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-monkey-bars-l-sit-hang-c45e0317ea": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-monkey-bars-monkey-bar-trav-f12713f619": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-parallettes-deep-push-up-3c0e4b203f": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-parallettes-knee-tucks-f737591409": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-band-pallof-328748fd31": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-band-reverse-fly-386f59ea7e": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-dragon-flag-assist-37f8581311": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-leg-press-2bfdf994ad": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-leg-throws-9faf1d894a": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-manual-hamstring-99ec05c5fa": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-manual-shoulder-pre-1de018dcf8": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-mirror-drill-55038f6e8b": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-partner-single-leg-rdl-5f78caf20f": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-standing-row-6f357e09d0": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-partner-towel-bicep-curl-019e298405": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-plyo-box-burpee-box-jump-9dbdd097bc": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-plyo-box-seated-box-jump-7d1303cde8": {
+      "load_mode": "bodyweight",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-band-chest-762f52bea1": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-band-glute-7794fd6fcb": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-band-latera-4d26428662": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-half-kneeli-063f40e035": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-half-kneeli-60ba71ca02": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-half-kneeli-725254a535": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-half-kneeli-f5ed5a730c": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-no-money-655d78be65": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-resistance-band-standing-an-fe6fc7dc0d": {
+      "load_mode": "external",
+      "tracking_type": "time"
+    },
+    "workoutdb-sandbag-burpee-df5f1dee08": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-sandbag-get-up-6139a3ab8b": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-sandbag-rotational-lunge-4c4b635af6": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-sandbag-russian-twist-4d765edfd1": {
+      "load_mode": "external",
+      "tracking_type": "weight_reps"
+    },
+    "workoutdb-sprint-track-a-skips-bd6d79d94b": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-sprint-track-b-skips-0f4712789f": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-sprint-track-duck-walk-140826ef6e": {
+      "load_mode": "bodyweight",
+      "tracking_type": "distance_time"
+    },
+    "workoutdb-tractor-tire-military-press-3869ad7f2a": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-tractor-tire-squat-press-a57dc0a32e": {
+      "load_mode": "external",
+      "tracking_type": "bodyweight_reps"
+    },
+    "workoutdb-trx-suspension-knee-tuck-51b2bade6f": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    },
+    "workoutdb-trx-suspension-push-up-0674d5f942": {
+      "load_mode": "bodyweight",
+      "tracking_type": "time"
+    }
+  }
+}

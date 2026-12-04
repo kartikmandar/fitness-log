@@ -1,0 +1,188 @@
+:root {
+  color-scheme: light;
+  --ink: #172e28;
+  --muted: #4e675f;
+  --deep: #173d35;
+  --accent: #c9ef9d;
+  --line: #d3ded6;
+  --paper: #f3f6f1;
+  --card: #fff;
+  --error: #8d291f;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; opacity: .43; }
+:focus-visible { outline: 3px solid #477f68; outline-offset: 3px; }
+.shell { width: min(100% - 32px, 680px); margin-inline: auto; }
+.top { background: var(--deep); color: #fff; padding-top: env(safe-area-inset-top); }
+.masthead { min-height: 64px; display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 31px; height: 31px; border-radius: 9px; background: var(--accent); display: inline-flex; gap: 3px; align-items: flex-end; justify-content: center; padding-bottom: 8px; flex: none; }
+.brand-mark i { width: 3px; border-radius: 2px; background: var(--deep); height: 8px; }
+.brand-mark i:nth-child(2) { height: 12px; }
+.brand-mark i:nth-child(3) { height: 16px; }
+.brand { font-size: 1.13rem; font-weight: 720; letter-spacing: -.025em; }
+.storage-label { margin-left: auto; color: #d4e5db; font-size: .82rem; }
+main { padding-top: 21px; padding-bottom: calc(89px + env(safe-area-inset-bottom)); }
+.page-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 12px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 6.5vw, 2.45rem); letter-spacing: -.045em; line-height: 1.12; }
+h2, legend, summary { font-size: 1.06rem; letter-spacing: -.015em; font-weight: 710; }
+.button { min-height: 44px; padding: 8px 13px; border: 1px solid var(--line); background: var(--card); border-radius: 11px; color: var(--ink); font-size: .9rem; font-weight: 650; }
+.button:hover:not(:disabled) { background: #e5eee5; }
+.button.quiet { color: #254f40; background: transparent; border-color: transparent; }
+.button.primary { background: var(--deep); color: white; border-color: var(--deep); min-width: 115px; }
+.button.primary:hover:not(:disabled) { background: #245549; }
+.date-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px auto; align-items: end; gap: 6px; margin-bottom: 19px; }
+.date-nav > button { padding-inline: 8px; }
+.date-nav > button[aria-label] { font-size: 1.45rem; line-height: 1; }
+.date-label { min-width: 0; }
+.date-label span { display: block; color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.date-label input { width: 100%; }
+.card { margin: 0 0 13px; padding: 13px 15px 16px; min-inline-size: 0; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+legend { padding: 0 5px; }
+fieldset { position: relative; }
+.hint { color: var(--muted); font-size: .86rem; }
+#response-date { margin-bottom: 11px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fields > label { display: block; font-size: .9rem; font-weight: 600; }
+label small { color: var(--muted); font-size: .82rem; font-weight: 450; }
+.fields .wide { grid-column: 1 / -1; }
+input:not([type=file]), select, textarea { display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #f9fbf8; color: var(--ink); font-size: 1rem; }
+select.touch-select {
+  appearance: none;
+  padding-inline-end: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) center, calc(100% - 12px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.fields input, .fields select, .fields textarea { margin-top: 5px; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; }
+.checkbox-label input[type=checkbox] { inline-size: 1.15rem; min-block-size: 1.15rem; accent-color: var(--deep); }
+.tracking-options { display: grid; max-inline-size: 29rem; }
+.tracking-options label:last-child { margin-top: 8px; }
+textarea { resize: vertical; }
+summary { min-height: 44px; display: list-item; padding: 9px 0; cursor: pointer; }
+.secondary { padding-block: 4px; }
+.details-fields { padding: 6px 0 12px; }
+.save-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 0 8px; }
+#entry-state.error { color: var(--error); }
+#save-entry { flex-shrink: 0; }
+.status { background: #e6f4d8; border: 1px solid #bfd4b3; border-radius: 11px; padding: 8px 12px; margin-bottom: 12px; }
+.status.error { background: #fff0ec; color: var(--error); border-color: #e9c2b9; }
+.week-nav { align-items: center; }
+.week-range { display: grid; text-align: center; line-height: 1.28; }
+.week-range strong { font-size: .99rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { margin: 0; padding: 13px; }
+.stat-label { color: var(--muted); font-size: .88rem; }
+.stat-value { font-size: 1.62rem; font-weight: 750; line-height: 1.15; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: 3px; }
+.stat-caption { color: var(--muted); font-size: .81rem; margin-top: 4px; }
+.content-card { padding: 15px; }
+.content-card h2 + p { margin-top: 6px; }
+.content-card p + p { margin-top: 8px; }
+.content-card ul { margin-block: 8px; padding-inline-start: 22px; }
+.web-update { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.web-update > div { flex: 1 1 12rem; }
+.login-shell { max-inline-size: 26rem; padding-top: clamp(24px, 7vh, 68px); }
+.login-card { padding: clamp(18px, 5vw, 26px); }
+.login-card h1 { margin-bottom: 18px; }
+.login-card label { display: block; margin-bottom: 5px; font-size: .9rem; font-weight: 650; }
+.login-card button { width: 100%; margin-top: 16px; }
+.row-list { list-style: none; padding: 0 !important; margin: 6px 0 0 !important; }
+.row-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.row-list li:first-child { border-top: 0; }
+.row-list strong { flex: none; font-variant-numeric: tabular-nums; }
+.history { width: 100%; text-align: right; border-collapse: collapse; margin-top: 8px; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.history th, .history td { padding: 6px 2px; border-bottom: 1px solid var(--line); }
+.history th:first-child, .history td:first-child { text-align: left; }
+.history tbody tr[aria-current] { background: #e6f4d8; }
+.history tr:last-child td { border-bottom: 0; }
+.backup-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.bottom { position: fixed; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom); background: var(--card); border-top: 1px solid var(--line); }
+.nav-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 7px 0; }
+.nav-inner button { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: .92rem; font-weight: 650; }
+.nav-inner button[aria-current] { background: var(--accent); color: var(--deep); }
+@media (max-width: 360px) {
+  .shell { width: calc(100% - 24px); }
+  .date-nav { grid-template-columns: 40px minmax(0, 1fr) 40px auto; gap: 4px; }
+  .card { padding-inline: 11px; }
+}
+.save-row { position: sticky; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 1; background: var(--paper); padding-block: 8px; border-top: 1px solid var(--line); }
+.bottom { z-index: 2; }
+
+.workout-card { padding: clamp(14px, 4vw, 23px); }
+.workout-intro { margin: 0 0 15px; color: var(--muted); }
+.workout-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.workout-head h2 { font-size: 1.28rem; line-height: 1.18; }
+.workout-time { color: var(--muted); font-size: .86rem; margin-top: 4px; }
+.exercise-list { list-style: none; margin: 13px 0 !important; padding: 0 !important; }
+.exercise-list li { border-top: 1px solid var(--line); padding: 9px 0; }
+.exercise-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; }
+.exercise-dose { color: #295846; font-weight: 680; text-align: right; white-space: nowrap; }
+.exercise-list .hint { margin-top: 2px; }
+.exercise-list .exercise-band { border-inline-start: 2px solid #96b68c; margin-top: 6px; padding-inline-start: 8px; }
+.exercise-demo { margin-top: 5px; }
+.exercise-demo summary { min-height: 44px; padding-block: 11px; color: var(--deep); font-size: .9rem; }
+.exercise-demo[open] { margin-bottom: 10px; }
+.exercise-demo-image { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #f5f8f3; }
+.exercise-demo-media + .hint { margin-top: 7px; }
+.exercise-demo-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.upper-body-options { margin-top: 10px; padding: 0 11px 2px; border: 1px solid var(--line); border-radius: 11px; }
+.upper-body-options summary { color: var(--deep); font-weight: 650; }
+.workout-reference { margin-top: 12px; }
+.workout-reference a { color: #295846; }
+.workout-card .warmup { margin-top: 12px; }
+.workout-footer { border-top: 1px solid var(--line); padding-top: 10px; }
+.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.progression summary { padding-inline: 1px; }
+.progression[open] summary { margin-bottom: 5px; }
+.sync-status { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 375px) {
+  .exercise-row { font-size: .92rem; }
+}
+
+#strength-sets > label, #exercise-progress label { display: block; font-size: .9rem; font-weight: 650; }
+#workout-session, #progress-exercise { margin-top: 5px; }
+#workout-set-editor { margin-top: 10px; }
+.exercise-log, .exercise-week { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.exercise-log h3, .exercise-week h3 { font-size: 1rem; margin: 0; }
+.set-list { display: grid; gap: 8px; margin-block: 7px; }
+.set-row { background: #f3f6f1; padding: 8px; border-radius: 9px; }
+.set-row[tabindex="-1"]:focus { outline: 3px solid #477f68; outline-offset: 3px; }
+.set-main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) 44px; align-items: end; gap: 6px; }
+.set-row label { display: block; font-size: .84rem; font-weight: 600; }
+.set-main > .set-side-field { grid-column: 1 / -1; max-width: 9rem; }
+.set-row .set-side { block-size: 44px; }
+.set-row > label { margin-top: 5px; }
+.set-row input, .set-row select { margin-top: 4px; background-color: var(--card); padding-inline: 8px; }
+.set-row .set-resistance { padding-inline-end: 24px; }
+.set-row .set-setup { font-size: 1rem; }
+.set-remove { padding: 0; font-size: 1.15rem; }
+.exercise-result { display: flex; justify-content: space-between; gap: 8px; padding-block: 5px; align-items: baseline; }
+.exercise-result > div { min-width: 0; overflow-wrap: anywhere; }
+.exercise-result > span { flex: none; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.health-table th, .health-table td { min-width: 65px; }
+#health-import-status:empty { display: none; }
+#health-import-status { margin-top: 6px; }
+#health-import-status.error { color: var(--error); }
+
+.training-week { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; }
+.training-week li { padding: 7px 5px; background: #e5eee5; border-radius: 9px; font-size: .79rem; text-align: center; }
+.training-week strong { display: block; color: var(--deep); font-size: .88rem; }
+@media (max-width: 430px) {
+  .training-week { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#health-auto-status { margin-top: 6px; }
+.health-import-fallback { margin-top: 6px; }
+
+.health-metric-picker { display: block; margin-top: 12px; font-size: .88rem; font-weight: 650; }
+.health-metric-picker select { margin-top: 4px; }

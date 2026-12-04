@@ -1,0 +1,55 @@
+{
+  "wger_fixture_revision": "dd225d82d2da618f22787ce1861270523fe82317",
+  "recovery_revision": "cf0a8fc360f52645aee032c51b547a7bbb591231",
+  "legacy_db_sha256": "71029bf95d811830219493d0401b1e8594aaf1dd775799d137642fc97ffc32f9",
+  "credits": [
+    {
+      "id": "oedb-1124",
+      "translation_id": 2098,
+      "author": "Franpol",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1126",
+      "translation_id": 2100,
+      "author": "Franpol",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1190",
+      "translation_id": 2146,
+      "author": "Franpol",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1319",
+      "translation_id": 2290,
+      "author": "hektkaso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1322",
+      "translation_id": 2296,
+      "author": "Pete",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1444",
+      "translation_id": 2408,
+      "author": "M9",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1491",
+      "translation_id": 2454,
+      "author": "technofer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "oedb-1542",
+      "translation_id": 2493,
+      "author": "Antsy6277",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

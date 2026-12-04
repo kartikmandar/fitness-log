@@ -1,0 +1,143 @@
+Fitness Log combined exercise catalog
+
+The adapted catalog is distributed under Creative Commons
+Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+OpenExerciseDB, including contributors from the wger project
+CC BY-SA 4.0; names and movement metadata selected and normalized.
+The authoring snapshot uses the reviewed selection of the pinned export.
+For upstream merges it retains only the status and record ID. Deprecated
+records also retain their short names for existing workout history.
+Contributor credits (including individual wger authors):
+https://github.com/rfivesix/OpenExerciseDB/blob/5bf2da6f4e050732fed21a1f452bae51e173a261/ATTRIBUTION.md
+
+wger historical license authors for retained localized titles
+Earlier versions of these titles identify the following license-author
+labels in the frozen wger export. Author history is separate from the
+credits for current wording and media. The snapshot also retains prior
+source references in their original context.
+albanobattistella, alefvanoon, Ali Aliyev, Araaosf, axel, bloody_disgrace,
+bruunomooura, bxezi, Clément Mondon, devupidea, dewian000, Eduardo Celino,
+enleks, Eric, flexagoon, gbpu, Gianluca Vespignani, J. Lavoie, JasonHaak,
+Joel A, Jonathan D., Karfioli, Marco Galli, Maxime Leroy, Milo Ivir,
+Miroslav Mazel, Mohammad Hossein Tajaddini, mondstern, MorugaSkorpio, Omer
+I.S., Oğuz Ersen, perteus, phlostically, Rex_sa, Reza Almanda, rlamarca,
+Rodolfo Candido, Shimon, ToldYouThat, TP-Tobi, Vangelis Skarmoutsos,
+Vinicius Rodrigues, Wunschcoach, Александр Барышников.
+https://raw.githubusercontent.com/rfivesix/OpenExerciseDB/5bf2da6f4e050732fed21a1f452bae51e173a261/snapshot/wger-2026-09-02.json.gz
+
+wger credits for archived titles in the frozen export
+Fitness Log retains these short English names for workout history.
+oedb-801 · M123 · CC-BY-SA-4.0
+https://raw.githubusercontent.com/rfivesix/OpenExerciseDB/5bf2da6f4e050732fed21a1f452bae51e173a261/snapshot/wger-2026-09-02.json.gz
+
+wger credits for exact historical exercise names
+The June 2026 wger fixtures credit these matching English title
+records. Fitness Log retains the short labels for workout history.
+oedb-188 · aszc · CC-BY-SA-3.0
+oedb-827 · cshep442 · CC-BY-SA-4.0
+oedb-901 · enros7500 · CC-BY-SA-4.0
+oedb-924 · novadani · CC-BY-SA-4.0
+oedb-1277 · erikocobra · CC-BY-SA-4.0
+oedb-1488 · Moffi · CC-BY-SA-4.0
+oedb-1500 · JohnPreston · CC-BY-SA-4.0
+oedb-1655 · roneydya · CC-BY-SA-4.0
+oedb-1692 · daiben · CC-BY-SA-4.0
+oedb-1871 · Davidgj32 · CC-BY-SA-4.0
+oedb-1883 · Deflation · CC-BY-SA-4.0
+oedb-1897 · nishant0712 · CC-BY-SA-4.0
+oedb-1903 · nishant0712 · CC-BY-SA-4.0
+https://github.com/wger-project/wger/blob/dd225d82d2da618f22787ce1861270523fe82317/wger/exercises/fixtures/translations.json
+https://creativecommons.org/licenses/by-sa/3.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+wger source-title credits for later OpenExerciseDB names
+OpenExerciseDB edited these names after recovery. The June wger
+fixtures identify the authors of the earlier English title records.
+oedb-1124 · Franpol · CC-BY-SA-4.0
+oedb-1126 · Franpol · CC-BY-SA-4.0
+oedb-1190 · Franpol · CC-BY-SA-4.0
+oedb-1319 · hektkaso · CC-BY-SA-4.0
+oedb-1322 · Pete · CC-BY-SA-4.0
+oedb-1444 · M9 · CC-BY-SA-4.0
+oedb-1491 · technofer · CC-BY-SA-4.0
+oedb-1542 · Antsy6277 · CC-BY-SA-4.0
+https://github.com/wger-project/wger/blob/dd225d82d2da618f22787ce1861270523fe82317/wger/exercises/fixtures/translations.json
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Feeel English exercise credits
+CC BY-SA 4.0; English source credits for selected OpenExerciseDB entries.
+Fitness Log retains the identifiers and normalizes movement metadata.
+Feeel descriptions, illustrations, and app code are not copied.
+Miroslav Mazel · 981, 983, 994, 995, 1000, 1004, 1005, 1007, 1008, 1010, 1011, 1013, 1015, 1016, 1017, 1018, 1019.
+Miroslav Mazel, paolo.dev · 986, 988, 990, 1020.
+Miroslav Mazel, mondstern · 997, 998.
+https://github.com/EnjoyingFOSS/feeel/blob/1b939a57f6e1dc05b0f8e38f166e18107ada4b16/LICENSE
+https://github.com/EnjoyingFOSS/feeel/blob/1b939a57f6e1dc05b0f8e38f166e18107ada4b16/assets/json/exercisebaseinfo.json
+
+OpenBody exercise registry
+CC0 1.0; names and movement facets selected and normalized.
+OpenBody credits Free Exercise DB for its curation worklist.
+https://github.com/openbody/openbody-registry/blob/66660efd17364be3e9700997a398a208738403ee/SOURCES.md
+OpenBody credits the Compendium of Physical Activities for MET annotations.
+The Fitness Log authoring snapshot and generated catalog omit the upstream
+MET annotations.
+https://pacompendium.com/
+
+Open Yoga Poses
+Copyright (c) Steve Ryan and Open Yoga Poses contributors.
+CC BY-SA 4.0; pose names, aliases and difficulty metadata selected
+and normalized for Fitness Log.
+https://github.com/syntithenai/open-yoga-poses/blob/36b699fb4c7b05d707094539077a7270bc07f11e/ATTRIBUTION.md
+https://github.com/syntithenai/open-yoga-poses/blob/36b699fb4c7b05d707094539077a7270bc07f11e/catalog.json
+https://github.com/syntithenai/open-yoga-poses/blob/36b699fb4c7b05d707094539077a7270bc07f11e/LICENSE-DATA
+
+Workout Database, including Free Exercise DB lineage
+MIT; factual movement metadata selected and normalized.
+The original MIT notice appears below and in workout-database.MIT.txt.
+https://github.com/rthepen/workout-database/tree/ee61c50da94b60fd94b4a8fd5aefcc0fcaae28f7
+https://github.com/yuhonas/free-exercise-db
+
+Fitness Log reviewed exercise variants
+Original structured metadata and difficulty assessments by Fitness Log
+contributors are distributed under CC BY-SA 4.0. The distributed records
+contain factual fields, short original notes, and reference links that
+identify the source of each movement or level.
+
+Free Exercise DB difficulty evidence
+Unlicense. A reviewed subset contributes factual difficulty labels through
+the pinned OpenBody crosswalk. Individual rating links are in catalog.json.
+Free Exercise DB credits Ollie Jennings and the wrkout exercise dataset,
+which also publishes its JSON under the Unlicense. Fitness Log uses
+structured metadata and omits the upstream instructions and photographs.
+https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/LICENSE.md
+https://github.com/yuhonas/free-exercise-db/blob/b0eed061e1c832b3ed815fbaa4b45b3cdc14df49/README.md
+https://github.com/wrkout/exercises.json/blob/5994bea047eee4d39a2c0872be3dd8fdd258ba31/LICENSE.md
+https://github.com/wrkout/exercises.json/blob/5994bea047eee4d39a2c0872be3dd8fdd258ba31/CONTRIBUTING.md#exercise-images
+https://github.com/openbody/openbody-registry/blob/66660efd17364be3e9700997a398a208738403ee/crosswalk/free-exercise-db.json
+
+----------------------------------------------------------------------
+Workout Database license text
+
+MIT License
+
+Copyright (c) 2026 rthepen & Open-Source Workout Database Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

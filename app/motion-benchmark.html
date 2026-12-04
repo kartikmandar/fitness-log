@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d35">
+  <title>3D playback diagnostics · Fitness Log</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./motion-benchmark.css">
+  <script defer src="./motion-quality.js"></script>
+  <script type="module" src="./motion-benchmark.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell masthead">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand">Fitness Log</span>
+    </div>
+  </header>
+  <main class="shell motion-benchmark">
+    <div class="page-title">
+      <h1>3D playback diagnostics</h1>
+      <a href="./">Back to Fitness Log</a>
+    </div>
+    <p>Measure 30 seconds of Bodyweight Squat playback on this device. The result stays in this page until you leave or reload.</p>
+    <section class="card content-card" aria-labelledby="benchmark-run-title">
+      <h2 id="benchmark-run-title">Measure playback</h2>
+      <form id="benchmark-form" autocomplete="off">
+        <div class="fields benchmark-fields">
+          <label>Device model<input id="benchmark-device" placeholder="iPhone 12" maxlength="64" required></label>
+          <label>OS version<input id="benchmark-os" placeholder="iOS 26.1" maxlength="64" required></label>
+          <label>Browser and version<input id="benchmark-browser" placeholder="Safari 26.1" maxlength="64" required></label>
+        </div>
+        <label class="benchmark-position">Detailed 3D on this device
+          <select id="benchmark-quality" aria-describedby="benchmark-quality-help">
+            <option value="default">Default detail</option>
+            <option value="smoother">Smoother playback</option>
+          </select>
+        </label>
+        <p class="hint" id="benchmark-quality-help">Smoother playback can help on slower graphics hardware. Outlines may look rougher. This setting also applies to detailed workout demos, including offline.</p>
+        <div class="backup-actions">
+          <button type="submit" class="button primary" id="benchmark-start" disabled>Start 30-second test</button>
+          <button type="button" class="button" id="benchmark-preview" disabled>Check camera and pose</button>
+        </div>
+      </form>
+      <div id="benchmark-stage" class="benchmark-stage">
+        <img id="benchmark-poster" src="./exercise-demos/bodyweight-squat-still.webp" alt="Bodyweight Squat form illustration" width="640" height="410">
+      </div>
+      <div class="backup-actions" id="benchmark-actions" hidden>
+        <button type="button" class="button" id="benchmark-cancel" hidden>Cancel test</button>
+        <div id="benchmark-controls" hidden>
+          <div class="benchmark-controls" role="group" aria-label="Bodyweight Squat preview controls">
+            <button type="button" class="button" id="benchmark-play">Play</button>
+            <button type="button" class="button" data-benchmark-camera="front" aria-pressed="false">Front</button>
+            <button type="button" class="button" data-benchmark-camera="side" aria-pressed="true">Side</button>
+            <button type="button" class="button" id="benchmark-close">Close preview</button>
+          </div>
+          <label class="benchmark-position">Animation position<input id="benchmark-position" type="range" min="0" max="100" value="50"></label>
+        </div>
+      </div>
+      <p class="hint" id="benchmark-status" role="status">Keep the demo visible and the phone awake during the test.</p>
+    </section>
+    <section class="card content-card" id="benchmark-report" aria-labelledby="benchmark-result-title" hidden>
+      <h2 id="benchmark-result-title">Playback report</h2>
+      <p id="benchmark-summary"></p>
+      <label class="benchmark-position">Report text<textarea id="benchmark-result" rows="9" readonly></textarea></label>
+      <p class="hint">The draw intervals measure callbacks that submitted a WebGL frame. The report also gives the interval of all animation callbacks, the number skipped by the viewer’s frame-rate cap, changes to that cap, and the time spent updating the pose and submitting each draw. GPU completion and screen presentation are outside these measurements.</p>
+    </section>
+  </main>
+</body>
+</html>

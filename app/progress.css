@@ -1,0 +1,719 @@
+#week-view .week-nav {
+  margin-bottom: 12px;
+}
+
+.week-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  gap: 8px;
+  max-width: 24rem;
+  margin: 0 0 14px;
+}
+
+.week-filters > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.week-filters label {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.week-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+.week-health-source {
+  display: grid;
+  gap: 5px;
+  max-width: 24rem;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.week-health-source[hidden] {
+  display: none;
+}
+
+.week-health-source select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+
+.week-health-source .hint {
+  margin: 0;
+}
+
+.progress-overview,
+.progress-lift,
+.progress-muscles {
+  padding: 14px;
+  border-radius: 18px;
+  box-shadow: 0 6px 21px rgba(31, 65, 48, .04);
+}
+
+.progress-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.progress-metrics[data-metric-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.progress-metrics[data-metric-count="4"],
+.progress-metrics[data-metric-count="8"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.progress-metrics[data-metric-count="3"],
+.progress-metrics[data-metric-count="9"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.progress-metric {
+  --metric-ink: #315d49;
+  --metric-paper: #edf5ef;
+  --metric-line: #b7d1c0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 65px;
+  padding: 7px 10px;
+  text-align: left;
+  color: var(--metric-ink);
+  background: #f7faf6;
+  border: 1px solid #e4ece4;
+  border-radius: 12px;
+}
+
+.progress-metric-weight,
+.progress-metric-waist {
+  --metric-ink: #215c6c;
+  --metric-paper: #eaf5f6;
+  --metric-line: #b4d2d7;
+}
+
+.progress-metric-workoutTime {
+  --metric-ink: #286865;
+  --metric-paper: #eaf5f2;
+  --metric-line: #b6d6cc;
+}
+
+.progress-metric-steps {
+  --metric-ink: #795220;
+  --metric-paper: #fbf3e8;
+  --metric-line: #e0cba9;
+}
+
+.progress-metric-sleep {
+  --metric-ink: #51496e;
+  --metric-paper: #f2eef8;
+  --metric-line: #d3cae4;
+}
+
+.progress-metric-proteinMeals,
+.progress-metric-produceMeals {
+  --metric-ink: #724459;
+  --metric-paper: #f7eef2;
+  --metric-line: #e2bfd0;
+}
+
+.progress-metric:hover,
+.progress-metric[aria-pressed="true"] {
+  background: var(--metric-paper);
+  border-color: var(--metric-line);
+}
+
+.progress-metric[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--metric-ink);
+}
+
+.progress-metric-label {
+  color: var(--muted);
+  font-size: .79rem;
+  font-weight: 650;
+}
+
+.progress-metric-value {
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.progress-chart {
+  margin-top: 16px;
+}
+
+.progress-chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 8px;
+  padding-bottom: 6px;
+}
+
+.progress-chart-range {
+  font-size: .79rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.progress-plot {
+  min-width: 0;
+}
+
+.progress-sleep-stages {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.progress-sleep-stages h3 {
+  margin: 0 0 3px;
+  font-size: .99rem;
+}
+
+.progress-sleep-nights {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-sleep-nights :is(th, td) {
+  padding: 6px 3px;
+  border-bottom: 1px solid #e8e4ef;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.progress-sleep-nights thead th {
+  color: #51496e;
+  font-size: .76rem;
+}
+
+.progress-sleep-nights thead th:first-child {
+  width: 34%;
+}
+
+.progress-sleep-nights tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.progress-sleep-nights small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.progress-sleep-nights meter {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 2px;
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  background: #e8e4ef;
+}
+
+.progress-sleep-nights meter::-webkit-meter-bar {
+  height: 100%;
+  background: #e8e4ef;
+  border: 0;
+  border-radius: 4px;
+}
+
+.progress-sleep-nights meter::-webkit-meter-optimum-value {
+  background: var(--sleep-fill);
+  border-radius: 4px;
+}
+
+.progress-sleep-nights meter::-moz-meter-bar {
+  background: var(--sleep-fill);
+  border-radius: 4px;
+}
+
+.progress-sleepLightMinutes { --sleep-fill: #727bac; }
+.progress-sleepDeepMinutes { --sleep-fill: #494479; }
+.progress-sleepRemMinutes { --sleep-fill: #8364ad; }
+.progress-sleepAwakeMinutes { --sleep-fill: #a3673e; }
+
+.muscle-compare-control {
+  display: grid;
+  gap: 4px;
+  max-inline-size: 24rem;
+  margin-block: 8px;
+}
+
+.muscle-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .79rem;
+}
+
+.muscle-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.muscle-legend li::before {
+  inline-size: 15px;
+  block-size: 6px;
+  background: #327158;
+  border-radius: 8px;
+  content: "";
+}
+
+.muscle-legend .muscle-legend-previous::before {
+  background: #91a5a2;
+}
+
+.muscle-coverage {
+  margin: 8px 0;
+  font-size: .78rem;
+}
+
+.muscle-chart {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.muscle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 5px 9px;
+  color: var(--ink);
+  text-align: start;
+  background: #f7faf6;
+  border: 1px solid #e4ece4;
+  border-radius: 10px;
+}
+
+.muscle-row:hover,
+.muscle-row[aria-pressed="true"] {
+  border-color: #9dc2ab;
+  background: #edf5ef;
+}
+
+.muscle-row strong {
+  overflow-wrap: anywhere;
+  font-size: .87rem;
+}
+
+.muscle-bars,
+.muscle-series {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.muscle-series {
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  align-items: center;
+  color: var(--muted);
+  text-align: end;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  --bar-fill: #327158;
+}
+
+.muscle-series-previous {
+  --bar-fill: #91a5a2;
+}
+
+.muscle-series meter {
+  display: block;
+  inline-size: 100%;
+  block-size: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background: #e2ebe3;
+}
+
+.muscle-series meter::-webkit-meter-bar {
+  block-size: 100%;
+  background: #e2ebe3;
+  border: 0;
+  border-radius: 8px;
+}
+
+.muscle-series meter::-webkit-meter-optimum-value {
+  background: var(--bar-fill);
+  border-radius: 8px;
+}
+
+.muscle-series meter::-moz-meter-bar {
+  background: var(--bar-fill);
+  border-radius: 8px;
+}
+
+.muscle-expand {
+  margin-top: 6px;
+}
+
+.muscle-detail {
+  margin-top: 10px;
+  padding: 8px 9px;
+  background: #f7faf6;
+  border: 1px solid #e4ece4;
+  border-radius: 10px;
+}
+
+.muscle-exercises {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .8rem;
+}
+
+.muscle-exercises caption {
+  color: var(--deep);
+  font-weight: 650;
+  text-align: start;
+}
+
+.muscle-exercises th,
+.muscle-exercises td {
+  padding: 4px 2px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.muscle-exercises th:first-child {
+  padding-inline-end: 8px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.muscle-exercises tbody tr + tr {
+  border-top: 1px solid #e4ece4;
+}
+
+.progress-canvas {
+  display: block;
+  width: 100%;
+  height: 154px;
+}
+
+.progress-empty {
+  display: flex;
+  align-items: center;
+  min-height: 67px;
+  padding: 10px 12px;
+  background: #f7faf6;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.progress-caption {
+  margin-top: 4px;
+  font-size: .78rem;
+}
+
+.progress-target {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.progress-target::before {
+  inline-size: 19px;
+  border-top: 2px dashed #5b6d64;
+  content: "";
+}
+
+.progress-workout-week {
+  margin-top: 12px;
+}
+
+.progress-workout-week h3 {
+  margin: 0 0 6px;
+  font-size: .9rem;
+}
+
+.progress-workout-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-workout-day {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 4px 2px;
+  background: #f7faf6;
+  color: var(--muted);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.progress-workout-day span { font-size: .72rem; }
+.progress-workout-day strong { color: var(--ink); }
+.progress-workout-day[data-status="logged"] { background: #e8f4dc; color: var(--deep); }
+.progress-workout-day[data-status="scheduled"],
+.progress-workout-day[data-status="conditional"] { border-color: #9cbdab; color: var(--deep); }
+.progress-workout-day[aria-current="date"] { border-color: var(--deep); }
+
+@media (min-width: 425px) {
+  .progress-workout-days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+#progress-target-form .fields {
+  margin-top: 10px;
+}
+
+#progress-target-status:not(:empty) {
+  margin-top: 6px;
+}
+
+.progress-lift-controls:not(:empty) {
+  margin: 5px 0 9px;
+}
+
+.progress-label {
+  display: grid;
+  gap: 4px;
+  margin-top: 9px;
+  font-size: .84rem;
+  font-weight: 630;
+}
+
+.progress-label select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.progress-lift .progress-label select {
+  block-size: 44px;
+}
+
+.progress-lift .progress-plot {
+  margin-top: 10px;
+}
+
+.progress-records,
+.progress-sources {
+  margin-top: 12px;
+}
+
+.progress-records {
+  padding: 10px 12px;
+  background: #f7faf6;
+  border: 1px solid #e4ece4;
+  border-radius: 12px;
+}
+
+.progress-records h3,
+.progress-sources summary {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.progress-exercise-sources,
+#progress-weight-days {
+  border-top: 1px solid #e4ece4;
+}
+
+.progress-exercise-sources summary,
+#progress-weight-days-toggle {
+  min-height: 44px;
+  padding-block: 12px;
+  cursor: pointer;
+}
+
+.progress-exercise-sources .button {
+  margin-top: 6px;
+}
+
+.progress-stat-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+}
+
+.progress-stat-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 3px 12px;
+  padding-block: 6px;
+  font-size: .84rem;
+}
+
+.progress-stat-list li + li {
+  border-top: 1px solid #e4ece4;
+}
+
+.progress-stat-list .progress-source-row {
+  display: block;
+  padding-block: 0;
+}
+
+.progress-source-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 3px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.progress-source-set:hover {
+  background: #eaf3ea;
+}
+
+.progress-source-set small {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.progress-stat-list small {
+  display: block;
+  color: var(--muted);
+}
+
+.progress-best-value {
+  color: #315d49;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-deeper {
+  display: block;
+  margin: 0 auto;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.progress-health-results {
+  margin-top: 9px;
+}
+
+.progress-health-plot {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 460px) {
+  .progress-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .progress-metrics[data-metric-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-metrics[data-metric-count="8"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .progress-metrics[data-metric-count="8"] > .progress-metric {
+    grid-column: span 2;
+  }
+
+  .progress-metrics[data-metric-count="8"] > :is(.progress-metric-proteinMeals, .progress-metric-produceMeals) {
+    grid-column: span 3;
+  }
+
+  .progress-metric {
+    min-height: 54px;
+  }
+
+  .progress-stat-list li,
+  .progress-source-set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.muscle-target-editor {
+  margin-block-start: 14px;
+}
+
+.muscle-target-editor .fields {
+  margin-block-start: 10px;
+}
+
+#muscle-set-target-summary {
+  scroll-margin-block-start: 14px;
+}
+
+.muscle-weekly-targets {
+  margin-block-end: 14px;
+}
+
+.muscle-weekly-target-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.muscle-weekly-target-heading h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.muscle-weekly-target-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 4px 0;
+}
+
+.muscle-weekly-target-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  align-items: baseline;
+  padding-block: 6px;
+}
+
+.muscle-weekly-target-list li > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.muscle-weekly-target-list meter {
+  width: 100%;
+  grid-column: 1 / -1;
+}

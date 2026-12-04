@@ -1,0 +1,1934 @@
+openapi: 3.1.0
+info:
+  title: Fitness Log Agent API
+  version: 1.0.0
+  description: |
+    Scoped HTTP access to self-hosted training data. Use the installed instance's
+    HTTPS origin or loopback HTTP. Requests from browser origins are rejected.
+    GET routes also accept HEAD. Use the owner app to manage records outside
+    these operations.
+servers:
+  - url: /
+security:
+  - AgentToken: []
+paths:
+  /api/v1/credential:
+    get:
+      operationId: checkAgentCredential
+      summary: Check that the supplied agent credential is active
+      description: Requires any active owner-issued agent token. Returns no identity, expiration, or scope values. Accepts no query parameters.
+      x-fitnesslog-required-scopes: []
+      responses:
+        '200':
+          description: The supplied credential is active.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [active]
+                additionalProperties: false
+                properties:
+                  active: {type: boolean, const: true}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/exercises:
+    get:
+      operationId: searchExercises
+      summary: Search exercises
+      x-fitnesslog-required-scopes: ['catalog:read']
+      parameters:
+        - name: q
+          in: query
+          schema: {type: string, maxLength: 120}
+        - name: equipment
+          in: query
+          schema: {$ref: '#/components/schemas/Equipment'}
+        - name: difficulty
+          in: query
+          schema: {$ref: '#/components/schemas/Difficulty'}
+        - name: cursor
+          in: query
+          description: Use the next cursor with the same search filters and, for availableOnly, the same active gear.
+          schema: {type: string, pattern: '^[A-Za-z0-9_-]{1,32}$'}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+        - name: includeCustom
+          in: query
+          description: Also search the owner's custom exercise names. Requires routines:read in addition to catalog:read.
+          schema: {type: boolean, default: false}
+        - name: includeDetails
+          in: query
+          description: Include equipment tags, the logging measurement type, and load mode when the bundled catalog supplies all three.
+          schema: {type: boolean, default: false}
+        - name: availableOnly
+          in: query
+          description: >-
+            Restrict results to exercises supported by the active equipment profile. Requires equipment:read
+            in addition to catalog:read. An empty profile matches exercises that need no equipment.
+            Select a profile in Settings before using this filter.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: Matching exercise metadata.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ExercisePage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409':
+          description: The available equipment filter was requested without an active equipment profile.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/exercises/variations:
+    get:
+      operationId: getExerciseVariations
+      summary: Read easier, harder, and alternative exercises
+      description: >-
+        Looks up an exact active catalog or built-in exercise ID. Equivalent active exercises
+        may share authored links. The response keeps the requested ID and returns each group in
+        authored order. A public exercise without links returns three empty arrays. This read-only
+        operation uses bundled catalog definitions.
+      x-fitnesslog-required-scopes: ['catalog:read']
+      parameters:
+        - name: exerciseId
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Identifier'}
+      responses:
+        '200':
+          description: The requested public exercise ID and its variation groups.
+          content: {application/json: {schema: {$ref: '#/components/schemas/ExerciseVariations'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The ID does not identify an active public exercise. Retired IDs, historical redirects, and custom-only IDs are unavailable.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/equipment:
+    get:
+      operationId: getActiveEquipment
+      summary: Read the active equipment inventory for planning
+      description: Returns the canonical tags from the active owner profile. An empty inventory or an unset profile returns an empty list.
+      x-fitnesslog-required-scopes: ['equipment:read']
+      responses:
+        '200':
+          description: The available equipment tags, in alphabetical order.
+          content: {application/json: {schema: {$ref: '#/components/schemas/ActiveEquipment'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/routines:
+    get:
+      operationId: listRoutines
+      summary: List routines and weekday assignments
+      x-fitnesslog-required-scopes: ['routines:read']
+      parameters:
+        - name: offset
+          in: query
+          schema: {type: integer, minimum: 0, maximum: 199, default: 0}
+        - name: limit
+          in: query
+          description: Maximum routine count. Large pages may return fewer items. Use nextOffset from the response to continue.
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+      responses:
+        '200':
+          description: A page of routines and the full weekday assignment map.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RoutinePage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/planned-workout:
+    get:
+      operationId: getPlannedWorkout
+      summary: Resolve the base workout assigned to a reporting date
+      description: >-
+        Takes the current routine plan and workout journal from one snapshot. Date overrides take precedence over the
+        active program, then rotation, then the weekly schedule. A missing routine represents a skipped or unassigned
+        date. Future rotation results preview the next routine with current completion history. Per-set targets override
+        defaults for individual sets. Read recorded sessions and dated exercise replacements separately.
+      x-fitnesslog-required-scopes: ['routines:read', 'workouts:read']
+      parameters:
+        - name: date
+          in: query
+          description: Defaults to today in the configured reporting timezone. Future dates can be previewed.
+          schema: {$ref: '#/components/schemas/PlanningDate'}
+      responses:
+        '200':
+          description: The base prescription, owning schedule source, and plan and journal revisions.
+          content: {application/json: {schema: {$ref: '#/components/schemas/PlannedWorkout'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-schedule:
+    get:
+      operationId: getWorkoutSchedule
+      summary: Read upcoming workout assignments
+      description: >-
+        Reads a consecutive range against one snapshot of the saved plan and workout journal. Date overrides take
+        precedence over the active program, then rotation, then the weekly schedule. Future rotation dates are
+        conditional and have no assigned routine in this response. The calendar uses the configured reporting timezone.
+      x-fitnesslog-required-scopes: ['routines:read', 'workouts:read']
+      parameters:
+        - name: date
+          in: query
+          description: Inclusive first date. Defaults to today and must be today or later.
+          schema: {$ref: '#/components/schemas/PlanningDate'}
+        - name: days
+          in: query
+          description: Number of dates to return. The range must end by 9999-12-31.
+          schema: {type: integer, minimum: 1, maximum: 28, default: 7}
+      responses:
+        '200':
+          description: Routine names and IDs, schedule sources, and statuses in date order.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutSchedule'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/training-week:
+    get:
+      operationId: getTrainingWeek
+      summary: Read logged workout days and the current schedule for a calendar week
+      description: >-
+        Reads one snapshot of the plan and journal for the Monday-based reporting week. A day through today is
+        logged if it has performed sets in any slot, a legacy strength flag set to true, or a saved rotation completion.
+        Past dates show a null schedule. Current and future dates use the effective schedule, including conditional
+        future rotations. Dates outside the supported reporting window are omitted from the first and last weeks.
+      x-fitnesslog-required-scopes: ['routines:read', 'workouts:read']
+      parameters:
+        - name: date
+          in: query
+          description: Any date in the week. Defaults to today in the configured reporting timezone.
+          schema: {$ref: '#/components/schemas/PlanningDate'}
+      responses:
+        '200':
+          description: Date flags, current assignments and both snapshot revisions.
+          content: {application/json: {schema: {$ref: '#/components/schemas/TrainingWeekReport'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/routine-drafts:
+    post:
+      operationId: proposeRoutine
+      summary: Propose a routine for owner review
+      description: >-
+        Propose a new or revised routine, including optional interval timing, using the revision from routine listing.
+        A proposal can keep a known historical exercise ID in the routine it already belongs to. Include every setTargets
+        override to retain when proposing a replacement. An optional scheduleDate proposes assigning the routine to one
+        date and additionally requires workouts:read.
+        The owner app previews the prior effective assignment and approves the routine and date together.
+      x-fitnesslog-required-scopes: ['routines:draft', 'routines:read']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: Prefer
+          in: header
+          description: Send review-link=exact to receive a direct proposal link. Omit for the original Library link.
+          schema: {type: string}
+          example: review-link=exact
+      requestBody:
+        required: true
+        description: JSON body of up to 4096 bytes.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoutineDraftInput'}
+      responses:
+        '201':
+          description: The original proposal receipt for the requested link format, including on replay after review.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+            Preference-Applied:
+              description: Indicates that the requested direct review link was included.
+              schema: {type: string, const: 'review-link=exact'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RoutineDraftReceipt'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: An exercise is unavailable for this proposal.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: Stale revision, no effective change, proposal limits, or a key already used with a different proposal or credential for a dated proposal.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/progress/weekly:
+    get:
+      operationId: getWeeklyProgress
+      summary: Read weekly training totals
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: from
+          in: query
+          description: Start with the Monday of this date's week. Omit to end on the current week.
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: weeks
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 16, default: 4}
+      responses:
+        '200':
+          description: Weekly totals ordered by week start.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    maxItems: 16
+                    items: {$ref: '#/components/schemas/TrainingWeek'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/active-workout:
+    get:
+      operationId: getActiveWorkout
+      summary: Read the active workout's journal context
+      description: >-
+        Returns the current running or paused workout and elapsed seconds sampled at serverNow. The stored date
+        and slot identify the journal location even after the reporting day changes. The active field is null when
+        there is no running or paused workout.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      responses:
+        '200':
+          description: The sampled active workout context and server reporting date.
+          content: {application/json: {schema: {$ref: '#/components/schemas/ActiveWorkoutSample'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-timer:
+    get:
+      operationId: getWorkoutTimer
+      summary: Read the shared workout timer and its current revision
+      description: Returns the running or paused timer, or null when the timer is idle.
+      x-fitnesslog-required-scopes: ['workout-timer:write']
+      responses:
+        '200':
+          description: The sampled active timer and current reporting date.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutTimerSample'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-timer/actions:
+    post:
+      operationId: changeWorkoutTimer
+      summary: Start, pause, resume, or finish the shared workout timer
+      description: >-
+        Start is limited to today's reporting date and assigns the request UUID's lowercase hex digits as the timer ID.
+        One timer can be active across devices. A transition requires the active timer's ID and current revision.
+        Finishing records time on the original date and slot. Reuse the originating credential, key, and inputs
+        after a lost response to recover the original receipt.
+      x-fitnesslog-required-scopes: ['workout-timer:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkoutTimerAction'}
+      responses:
+        '200':
+          description: The affected timer at the time of the action or the original receipt for a matching replay.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutTimerReceipt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409':
+          description: The date, timer state, revision, or credential-bound key conflicts with the request.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/progress/workout-duration:
+    get:
+      operationId: getWorkoutDuration
+      summary: Read whole-workout duration totals
+      description: >-
+        Totals elapsed seconds from completed workout stopwatches and durations entered manually by
+        the owner. The totals use the current seconds for each included entry, with owner corrections
+        and exclusions applied. Each entry counts on its recorded workout date, including stopwatch
+        sessions that finish after midnight. Entries through today in the reporting timezone contribute
+        to the selected week. The report returns aggregate totals. The owner manages individual entries
+        in the Fitness Log app.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: week
+          in: query
+          description: A Monday on or after 1900-12-31. Omit for the current reporting week. A future Monday uses the current week.
+          schema: {type: string, format: date}
+        - name: weeks
+          in: query
+          description: Number of weeks ending with the selected week.
+          schema: {type: integer, enum: [4, 8, 12, 26], default: 4}
+      responses:
+        '200':
+          description: Whole-workout duration by week, previous-week comparison, and daily totals for the selected week.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutDurationReport'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/progress/exercise:
+    get:
+      operationId: getExerciseProgress
+      summary: Read comparable weekly work for one exercise
+      description: >-
+        Groups saved work sets by exact exercise ID, resistance, recorded load and unit, side, and private setup.
+        The setup note's text is omitted. Group numbers follow first appearance and apply only to the same
+        exercise, through date, week count, side filter, visibility and journal revision. Warm-ups are excluded.
+        Continue with the same filters and the returned through date, revision and nextOffset.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: exerciseId
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Identifier'}
+        - name: through
+          in: query
+          description: Inclusive last reporting date. Omit to use today in the configured reporting timezone. Required when offset is positive.
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: weeks
+          in: query
+          description: Calendar weeks ending on the week that contains through. The earliest supported dates can return fewer weeks.
+          schema: {type: integer, minimum: 1, maximum: 16, default: 8}
+        - name: side
+          in: query
+          description: Omit to show all sides as separate groups. Use unlabelled for sets without a recorded side.
+          schema: {type: string, enum: [left, right, unlabelled]}
+        - name: includeCustom
+          in: query
+          description: Also allow current custom exercise IDs. The true value additionally requires routines:read.
+          schema: {type: boolean, default: false}
+        - name: offset
+          in: query
+          description: Number of comparable groups to skip. Use nextOffset with the same filters to continue.
+          schema: {type: integer, minimum: 0, maximum: 6272, default: 0}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 24, default: 12}
+        - name: revision
+          in: query
+          description: Expected journal revision from the previous page. Required when offset is positive.
+          schema: {type: integer, minimum: 0, maximum: 9007199254740991}
+      responses:
+        '200':
+          description: Groups ordered by first matching work set. A visible exercise with no matching work returns an empty items array.
+          content: {application/json: {schema: {$ref: '#/components/schemas/ExerciseProgress'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The exercise is unavailable. The same response covers unknown exercises and exercises outside the request's visibility.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: The journal revision changed. Restart at offset zero.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sets:
+    post:
+      operationId: logWorkoutSet
+      summary: Record one completed set
+      description: >-
+        Append to the log for the given date. A token with workouts:read and routines:read can preserve a known
+        historical exercise ID on an existing workout card for that day, including an applied substitution or a saved Quick Workout.
+        Ad hoc sets use the current target of an old alias. A registered custom ID, including one that shadows a
+        catalog ID, additionally requires routines:read.
+        Reuse the original credential, UUID, and exact input when retrying.
+      x-fitnesslog-required-scopes: ['workouts:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        description: JSON body of up to 4096 bytes.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkoutSetInput'}
+      responses:
+        '201':
+          description: The recorded set, or the original receipt for a matching replay.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WorkoutSetReceipt'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The exercise is unavailable for this request, including a retired identifier outside an authorized saved workout slot.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: The idempotency key matched a different set, or the day or exercise has reached its limit.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-adjustments:
+    get:
+      operationId: getWorkoutAdjustments
+      summary: Read the saved replacements for a workout date
+      description: >-
+        Returns an ID map by weekday slot from one journal revision, with only pairs whose IDs are visible.
+        A valid date without visible replacements returns an empty map.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: includeCustom
+          in: query
+          description: Also include pairs that use a currently registered custom exercise. Requires routines:read.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: The date, journal revision, and dated exercise replacements.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutAdjustments'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-day:
+    get:
+      operationId: getWorkoutDay
+      summary: Find the recorded exercises and set counts for a workout date
+      description: >-
+        Returns the exact stored exercise IDs, including stable public legacy IDs that have been retired or redirected.
+        Use the stored ID and weekday slot to look up individual sets. Archived custom and unknown exercise IDs are omitted.
+        Slots with no visible sets are omitted.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: includeCustom
+          in: query
+          description: Also include current custom exercise IDs. Requires routines:read in addition to workouts:read.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: The reporting date, journal revision, and recorded exercise counts. A date without visible sets returns an empty slots object.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutDay'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sessions:
+    get:
+      operationId: listWorkoutSessions
+      summary: Find saved workout sessions across reporting dates
+      description: >-
+        Returns up to 56 inclusive reporting days. Entries come newest date first with Monday-through-Sunday stored
+        weekday slots for same-date ties. The weekday slot can differ from the calendar weekday for an imported
+        session. The response omits slots without visible sets and exposes counts only, including warm-ups.
+        A saved Quick Workout marker applies only to its slot. Use the date with workout-day lookup for exact IDs.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: from
+          in: query
+          description: Inclusive first date. Defaults to 13 days before through, clamped to 1901-01-01.
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: through
+          in: query
+          description: Inclusive last date. Defaults to today in the configured reporting timezone.
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: includeCustom
+          in: query
+          description: Also count current custom exercises. Requires routines:read in addition to workouts:read.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: The effective date range, journal revision, and visible session counts.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutSessions'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-history:
+    get:
+      operationId: getWorkoutHistory
+      summary: Read recent saved sessions for one exercise
+      description: >-
+        Looks up the exact stored exercise ID, including public legacy IDs. Results use descending reporting dates,
+        Monday-through-Sunday weekday slots for ties, and the original stored set numbers. The side filter returns
+        only matching sets and omits slots without matches. Use the individual set lookup for a correction snapshot.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: exerciseId
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Identifier'}
+        - name: through
+          in: query
+          description: Inclusive last reporting date. Omit to use today in the configured reporting timezone.
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: limit
+          in: query
+          description: Maximum number of matching date and weekday slot pairs.
+          schema: {type: integer, minimum: 1, maximum: 12, default: 8}
+        - name: side
+          in: query
+          description: Return only sets recorded for the selected side. Use unlabelled for sets with no recorded side. Omit to include all sets.
+          schema: {type: string, enum: [left, right, unlabelled]}
+        - name: includeCustom
+          in: query
+          description: Also allow current custom exercise IDs. The true value requires routines:read in addition to workouts:read.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: The matching saved sessions for a visible exercise. A visible exercise without matching sets returns an empty sessions list.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutHistory'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The exercise is unavailable. The same response covers unknown exercises and exercises outside the request's visibility.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sets/by-exercise:
+    get:
+      operationId: getWorkoutSets
+      summary: Read the numbered sets for one exercise in a saved workout slot
+      description: >-
+        Returns a correction snapshot and up to eight sets. Use the exact date, exercise ID and weekday slot saved
+        in the journal. This includes archived IDs supplied directly. Registered custom exercises require opt-in.
+      x-fitnesslog-required-scopes: ['workouts:read']
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/RecordDate'}
+        - name: weekday
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Weekday'}
+        - name: exerciseId
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Identifier'}
+        - name: includeCustom
+          in: query
+          description: Read a currently registered custom exercise, including one that shadows a catalog ID. Requires routines:read.
+          schema: {type: boolean, default: false}
+      responses:
+        '200':
+          description: The scoped set list and its opaque snapshot. A slot with no visible sets returns an empty list.
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutSetList'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sets/batches:
+    post:
+      operationId: logWorkoutSets
+      summary: Append completed sets atomically to one exact workout slot and exercise
+      description: >-
+        Requires a fresh snapshot from the exact workout-set lookup. An empty lookup may target the calendar weekday.
+        An alternate weekday slot must already have saved sets. Uses the exact exercise ID. Registered custom exercises
+        additionally require routines:read and use an opted-in snapshot from the exact lookup. A known historical ID is
+        available when it already has sets in that slot, or with routines:read when its exact card is authorized on the
+        calendar date by the current plan or saved workout.
+        An identical retry with the originating credential, UUID, snapshot and measured values returns the same receipt.
+      x-fitnesslog-required-scopes: ['workouts:read', 'workouts:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        description: JSON body of up to 4096 bytes.
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkoutSetBatchInput'}
+      responses:
+        '201':
+          description: The appended sets and their absolute one-based ordinals, or the original receipt on replay.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WorkoutSetBatchReceipt'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The requested exercise or alternate workout slot is unavailable.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: The snapshot is stale, the request exceeds workout capacity, or the key belongs to a different batch or agent credential.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sets/corrections:
+    post:
+      operationId: replaceWorkoutSet
+      summary: Replace the training values of one numbered set
+      description: >-
+        Requires a current snapshot from set lookup. For a registered custom exercise, pass includeCustom
+        and use a credential that also has routines:read. Supply the complete corrected values and reuse the
+        original credential, UUID and inputs after a lost response. With the same resistance type, omitting load
+        and unit preserves an existing auxiliary load. Supply both fields to replace it, or send both as null
+        to clear it. A change of resistance without a new pair clears the previous auxiliary load.
+      x-fitnesslog-required-scopes: ['workouts:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkoutSetCorrection'}
+      responses:
+        '200':
+          description: The corrected set, or the original receipt for a matching replay.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutSetReceipt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The selected set is unavailable within the request's visibility or the set number is absent.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: The snapshot is stale or covers another workout slot, or the UUID was used with different inputs.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/workout-sets/removals:
+    post:
+      operationId: removeWorkoutSet
+      summary: Remove one exact numbered workout set
+      description: >-
+        Requires the current snapshot from set lookup for the exact date, weekday slot and stored exercise ID.
+        For a registered custom exercise, use an opted-in snapshot, pass includeCustom and grant routines:read.
+        After removal, look up the sets again to get their new ordinals. If a response was lost, retry with the
+        original credential, UUID, snapshot and ordinal before issuing a new request.
+      x-fitnesslog-required-scopes: ['workouts:read', 'workouts:delete']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WorkoutSetRemoval'}
+      responses:
+        '200':
+          description: The original ordinal and remaining set count for its exercise and slot, or the same receipt on replay.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content: {application/json: {schema: {$ref: '#/components/schemas/WorkoutSetRemovalReceipt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404':
+          description: The selected set is unavailable within the request's visibility or the set number is absent.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '409':
+          description: The snapshot is stale or covers another workout slot, or the UUID was used with different inputs or by another credential.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/food-habits:
+    get:
+      operationId: getFoodHabits
+      summary: Read the two meal check-in counts for one date
+      x-fitnesslog-required-scopes: ['food:read']
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/RecordDate'}
+      responses:
+        '200':
+          description: The reporting date and its recorded counts. Unrecorded counts are omitted. An explicit zero remains zero.
+          content: {application/json: {schema: {$ref: '#/components/schemas/FoodHabits'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/food-habits/updates:
+    post:
+      operationId: logFoodHabits
+      summary: Enter or correct daily meal check-in counts
+      description: >-
+        Supply the expected saved value for each submitted count. Null expects an unrecorded count.
+        A non-null expectation requires food:read in addition to food:write.
+        All submitted counts update together when their expectations match.
+      x-fitnesslog-required-scopes: ['food:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FoodHabitUpdate'}
+      responses:
+        '200':
+          description: The reporting date and only the submitted counts, including on an exact replay by the original token.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content: {application/json: {schema: {$ref: '#/components/schemas/FoodHabits'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409':
+          description: The expected count changed, or this UUID was used with different inputs or another token.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/supplemental-workout:
+    get:
+      operationId: getSupplementalWorkout
+      summary: Read the supplemental checklist for a reporting date
+      description: >-
+        Defaults to today in the server's reporting timezone. The grant covers the assigned or
+        frozen routine's name and prescribed exercises, including names and IDs of custom exercises
+        on that checklist. A future date can return the routine preview without a write snapshot.
+      x-fitnesslog-required-scopes: ['supplemental:read']
+      parameters:
+        - name: date
+          in: query
+          schema: {$ref: '#/components/schemas/PlanningDate'}
+      responses:
+        '200':
+          description: The checklist and any recorded completions, or a null routine on an unassigned date.
+          content: {application/json: {schema: {$ref: '#/components/schemas/SupplementalChecklist'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /api/v1/supplemental-workout/updates:
+    post:
+      operationId: logSupplementalCompletion
+      summary: Save the complete list of checked exercises for a supplemental checklist
+      description: >-
+        Supply the snapshot from a recent read of the same reporting date and the complete list of
+        exercises that should be checked. An empty list clears all checks. The snapshot protects
+        concurrent edits and the currently assigned prescription on a date with no saved checklist.
+        Only today and past dates can be written. Strength sets and schedules use their own routes.
+      x-fitnesslog-required-scopes: ['supplemental:read', 'supplemental:write']
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SupplementalChecklistUpdate'}
+      responses:
+        '200':
+          description: The resulting checks in routine order, including on an exact replay by the original credential.
+          headers:
+            Idempotency-Replayed:
+              description: Present with value true on a replay.
+              schema: {type: string, const: 'true'}
+          content: {application/json: {schema: {$ref: '#/components/schemas/SupplementalChecklistReceipt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409':
+          description: The checklist snapshot changed, or this UUID was used with different inputs or another credential.
+          content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Lowercase UUID with the RFC variant.
+      schema:
+        type: string
+        format: uuid
+        pattern: '^[0-9a-f]{8}-(?:[0-9a-f]{4}-){2}[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+  securitySchemes:
+    AgentToken:
+      type: http
+      scheme: bearer
+      description: An owner-issued Fitness Log agent token with the scopes listed for the operation.
+  responses:
+    BadRequest:
+      description: Invalid input, date, query, header, or idempotency key.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unauthenticated:
+      description: Missing, invalid, expired, or revoked agent token.
+      headers:
+        WWW-Authenticate:
+          schema: {type: string, const: Bearer}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Forbidden:
+      description: The token lacks a scope, or the request origin or host is disallowed.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    TooLarge:
+      description: The request body exceeds the allowed size.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    UnsupportedMedia:
+      description: The request body requires the application/json media type.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unavailable:
+      description: The application's data store is temporarily unavailable.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error: {type: string}
+    Identifier:
+      type: string
+      pattern: '^[a-z][a-z0-9-]{0,47}$'
+    Equipment:
+      type: string
+      enum: [bodyweight, minimal_equipment, full_gym]
+    Difficulty:
+      type: string
+      enum: [beginner, intermediate, advanced, unknown]
+    Weekday:
+      type: string
+      enum: [monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+    RecordDate:
+      type: string
+      format: date
+      description: Calendar date from 1901 through today in the configured reporting timezone.
+    PlanningDate:
+      type: string
+      format: date
+      description: Calendar date from 1901 through 9999 in the configured reporting timezone.
+    MealCount:
+      type: integer
+      minimum: 0
+      maximum: 3
+    FoodHabits:
+      type: object
+      required: [date]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        proteinMeals: {$ref: '#/components/schemas/MealCount'}
+        produceMeals: {$ref: '#/components/schemas/MealCount'}
+    FoodHabitUpdate:
+      type: object
+      required: [date, expected]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        proteinMeals: {$ref: '#/components/schemas/MealCount'}
+        produceMeals: {$ref: '#/components/schemas/MealCount'}
+        expected:
+          type: object
+          additionalProperties: false
+          properties:
+            proteinMeals: {type: [integer, 'null'], minimum: 0, maximum: 3}
+            produceMeals: {type: [integer, 'null'], minimum: 0, maximum: 3}
+      anyOf:
+        - required: [proteinMeals]
+        - required: [produceMeals]
+      allOf:
+        - if: {required: [proteinMeals]}
+          then: {properties: {expected: {required: [proteinMeals]}}}
+          else: {properties: {expected: {not: {required: [proteinMeals]}}}}
+        - if: {required: [produceMeals]}
+          then: {properties: {expected: {required: [produceMeals]}}}
+          else: {properties: {expected: {not: {required: [produceMeals]}}}}
+    SupplementalSnapshot:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+      description: Opaque snapshot from a read of the same date.
+    SupplementalCompleted:
+      type: array
+      uniqueItems: true
+      maxItems: 16
+      items: {$ref: '#/components/schemas/Identifier'}
+    SupplementalChecklist:
+      type: object
+      required: [date, routine, completed, saved, snapshot]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/PlanningDate'}
+        routine:
+          anyOf:
+            - $ref: '#/components/schemas/SupplementalRoutine'
+            - type: 'null'
+        completed: {$ref: '#/components/schemas/SupplementalCompleted'}
+        saved: {type: boolean}
+        snapshot:
+          anyOf:
+            - $ref: '#/components/schemas/SupplementalSnapshot'
+            - type: 'null'
+    SupplementalRoutine:
+      type: object
+      required: [id, name, exercises]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string, minLength: 1, maxLength: 80}
+        exercises:
+          type: array
+          minItems: 1
+          maxItems: 16
+          items:
+            type: object
+            required: [exerciseId, sets, reps]
+            additionalProperties: false
+            properties:
+              exerciseId: {$ref: '#/components/schemas/Identifier'}
+              name: {type: string, minLength: 1}
+              sets: {type: integer, minimum: 1, maximum: 8}
+              reps: {$ref: '#/components/schemas/Reps'}
+              durationSeconds: {type: integer, minimum: 1, maximum: 600}
+              restSeconds: {type: integer, minimum: 0, maximum: 600}
+              targetResistance: {$ref: '#/components/schemas/RoutineTargetResistance'}
+              setTargets: {$ref: '#/components/schemas/RoutineSetTargets'}
+              progression:
+                type: object
+                required: [minReps, maxReps]
+                additionalProperties: false
+                properties:
+                  minReps: {$ref: '#/components/schemas/Reps'}
+                  maxReps: {$ref: '#/components/schemas/Reps'}
+    SupplementalChecklistUpdate:
+      type: object
+      required: [date, snapshot, completed]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        snapshot: {$ref: '#/components/schemas/SupplementalSnapshot'}
+        completed: {$ref: '#/components/schemas/SupplementalCompleted'}
+    SupplementalChecklistReceipt:
+      type: object
+      required: [date, completed, saved, snapshot]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        completed: {$ref: '#/components/schemas/SupplementalCompleted'}
+        saved: {type: boolean}
+        snapshot: {$ref: '#/components/schemas/SupplementalSnapshot'}
+    Exercise:
+      type: object
+      required: [id, name, equipmentGroup, difficulty]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string}
+        equipmentGroup: {$ref: '#/components/schemas/Equipment'}
+        difficulty: {$ref: '#/components/schemas/Difficulty'}
+    ExerciseWithDetails:
+      type: object
+      required: [id, name, equipmentGroup, difficulty, details]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string}
+        equipmentGroup: {$ref: '#/components/schemas/Equipment'}
+        difficulty: {$ref: '#/components/schemas/Difficulty'}
+        details:
+          type: object
+          required: [equipment, trackingType, loadMode]
+          additionalProperties: false
+          properties:
+            equipment:
+              type: array
+              items: {type: string, minLength: 1, maxLength: 48, pattern: '^[a-z][a-z0-9_]*$'}
+            trackingType: {type: string, enum: [bodyweight_reps, weight_reps, time, time_weight, distance_time]}
+            loadMode: {type: string, enum: [assisted, bodyweight, external, variable]}
+    ExercisePage:
+      type: object
+      required: [items, nextCursor]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/Exercise'
+              - $ref: '#/components/schemas/ExerciseWithDetails'
+        nextCursor: {type: [string, 'null']}
+    ExerciseVariations:
+      type: object
+      required: [exerciseId, easier, harder, alternatives]
+      additionalProperties: false
+      properties:
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        easier:
+          type: array
+          items: {$ref: '#/components/schemas/Exercise'}
+        harder:
+          type: array
+          items: {$ref: '#/components/schemas/Exercise'}
+        alternatives:
+          type: array
+          items: {$ref: '#/components/schemas/Exercise'}
+    ActiveEquipment:
+      type: object
+      required: [equipment]
+      additionalProperties: false
+      properties:
+        equipment:
+          type: array
+          uniqueItems: true
+          items: {type: string, minLength: 1, maxLength: 48, pattern: '^[a-z][a-z0-9_]*$'}
+    RoutineExercise:
+      type: object
+      required: [exerciseId, sets, reps]
+      additionalProperties: false
+      properties:
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        sets: {type: integer, minimum: 1, maximum: 8}
+        reps: {$ref: '#/components/schemas/Reps'}
+        durationSeconds:
+          type: integer
+          minimum: 1
+          maximum: 600
+          description: >-
+            Work duration in seconds for this exercise's timed sets. Omit to use the routine work duration or the browser default.
+            Sets and reps are required for both timed and rep-based exercises.
+        restSeconds:
+          type: integer
+          minimum: 0
+          maximum: 600
+          description: Rest target for this exercise in seconds. Zero skips the rest. Omit to use the routine or browser rest default.
+        pairedWithNext:
+          type: boolean
+          default: false
+          description: True pairs this exercise with the next one in a superset. A final exercise cannot start a pair.
+        progression: {$ref: '#/components/schemas/RoutineProgression'}
+        targetResistance: {$ref: '#/components/schemas/RoutineTargetResistance'}
+        setTargets: {$ref: '#/components/schemas/RoutineSetTargets'}
+    RoutineSetTargets:
+      type: array
+      minItems: 1
+      maxItems: 8
+      description: >-
+        Optional planned overrides returned in one-based set order. Set numbers must be unique and no greater
+        than the exercise's sets value. A missing row or field inherits the exercise default.
+      items: {$ref: '#/components/schemas/RoutineSetTarget'}
+    RoutineSetTarget:
+      type: object
+      required: [setNumber]
+      additionalProperties: false
+      anyOf:
+        - required: [reps]
+        - required: [durationSeconds]
+        - required: [targetResistance]
+      properties:
+        setNumber: {type: integer, minimum: 1, maximum: 8}
+        reps: {$ref: '#/components/schemas/Reps'}
+        durationSeconds: {type: integer, minimum: 1, maximum: 600}
+        targetResistance: {$ref: '#/components/schemas/RoutineTargetResistance'}
+    RoutineTargetResistance:
+      description: Optional planned resistance for the exercise. Performed sets record their resistance and load separately.
+      oneOf:
+        - type: object
+          required: [resistance]
+          additionalProperties: false
+          properties:
+            resistance: {type: string, enum: [bodyweight, band-1, band-2, band-3, band-4, band-5]}
+        - type: object
+          required: [resistance, load, unit]
+          additionalProperties: false
+          properties:
+            resistance: {type: string, const: external-load}
+            load:
+              type: number
+              minimum: 0
+              maximum: 2500
+              description: Numeric target load with at most two decimal places.
+            unit: {$ref: '#/components/schemas/Unit'}
+    RoutineProgression:
+      type: object
+      description: >-
+        Opt-in rep range with minReps at most maxReps. Omit progression for manual progression.
+        Supply a load step and unit together when the exercise should also suggest a load increase.
+      required: [minReps, maxReps]
+      additionalProperties: false
+      dependentRequired:
+        loadStep: [loadUnit]
+        loadUnit: [loadStep]
+      properties:
+        minReps: {$ref: '#/components/schemas/Reps'}
+        maxReps: {$ref: '#/components/schemas/Reps'}
+        loadStep:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 2500
+          description: A finite load increase with at most two decimal places.
+        loadUnit: {$ref: '#/components/schemas/Unit'}
+    RoutineIntervals:
+      type: object
+      description: >-
+        Default work and rest durations for timed sets in this routine. Omit intervals to use the browser's timing defaults.
+      required: [workSeconds, restSeconds]
+      additionalProperties: false
+      properties:
+        workSeconds:
+          type: integer
+          minimum: 1
+          maximum: 600
+        restSeconds:
+          type: integer
+          minimum: 0
+          maximum: 600
+          description: A value of zero skips the rest phase.
+    Routine:
+      type: object
+      required: [id, name, exercises]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string, minLength: 1, maxLength: 80}
+        exercises:
+          type: array
+          maxItems: 16
+          items: {$ref: '#/components/schemas/RoutineExercise'}
+        intervals: {$ref: '#/components/schemas/RoutineIntervals'}
+    RoutinePage:
+      type: object
+      required: [revision, items, schedule, nextOffset]
+      additionalProperties: false
+      properties:
+        revision: {$ref: '#/components/schemas/PlanRevision'}
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Routine'}
+        schedule:
+          type: object
+          propertyNames: {$ref: '#/components/schemas/Weekday'}
+          additionalProperties: {$ref: '#/components/schemas/Identifier'}
+        nextOffset: {type: [integer, 'null'], minimum: 1, maximum: 199}
+    PlannedWorkout:
+      type: object
+      required: [date, weekday, source, planRevision, journalRevision, routine]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/PlanningDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        source: {type: string, enum: [override, program, rotation, weekly]}
+        planRevision: {$ref: '#/components/schemas/PlanRevision'}
+        journalRevision: {$ref: '#/components/schemas/PlanRevision'}
+        routine:
+          anyOf:
+            - $ref: '#/components/schemas/Routine'
+            - type: 'null'
+        program:
+          type: object
+          description: Present during an active program week, including a date override within that week.
+          required: [week, totalWeeks]
+          additionalProperties: false
+          properties:
+            week: {type: integer, minimum: 1, maximum: 16}
+            totalWeeks: {type: integer, minimum: 1, maximum: 16}
+        rotation:
+          type: object
+          description: Present when the rotation assigns the routine for the date.
+          required: [ordinal, completed]
+          additionalProperties: false
+          properties:
+            ordinal: {type: integer, minimum: 0, maximum: 3000000}
+            completed: {type: boolean}
+    ActiveWorkoutSample:
+      type: object
+      required: [serverNow, today, active]
+      additionalProperties: false
+      properties:
+        serverNow:
+          type: integer
+          description: Server sample time in whole Unix epoch seconds.
+        today:
+          allOf: [{$ref: '#/components/schemas/PlanningDate'}]
+          description: The reporting date at the sample time in the installation's timezone.
+        active:
+          anyOf:
+            - type: object
+              required: [date, slot, status, elapsedSeconds]
+              additionalProperties: false
+              properties:
+                date:
+                  allOf: [{$ref: '#/components/schemas/PlanningDate'}]
+                  description: Stored journal reporting date, which can differ from today.
+                slot: {$ref: '#/components/schemas/Weekday'}
+                status: {type: string, enum: [running, paused]}
+                elapsedSeconds:
+                  type: integer
+                  minimum: 0
+                  description: Total elapsed seconds at serverNow, including the current running segment and excluding paused time.
+            - type: 'null'
+    WorkoutTimerId:
+      type: string
+      minLength: 32
+      maxLength: 32
+      pattern: '^[a-f0-9]{32}$'
+    WorkoutTimerRevision:
+      type: integer
+      minimum: 1
+      maximum: 9007199254740991
+    WorkoutTimer:
+      type: object
+      required: [id, date, slot, revision, status, elapsedSeconds]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/WorkoutTimerId'}
+        date: {$ref: '#/components/schemas/PlanningDate'}
+        slot: {$ref: '#/components/schemas/Weekday'}
+        revision: {$ref: '#/components/schemas/WorkoutTimerRevision'}
+        status: {type: string, enum: [running, paused, finished]}
+        elapsedSeconds: {type: integer, minimum: 0}
+    WorkoutTimerSample:
+      type: object
+      required: [serverNow, today, active]
+      additionalProperties: false
+      properties:
+        serverNow: {type: integer, minimum: 0, description: Server sample time in whole Unix epoch seconds.}
+        today: {$ref: '#/components/schemas/PlanningDate'}
+        active:
+          anyOf:
+            - allOf:
+                - $ref: '#/components/schemas/WorkoutTimer'
+                - properties:
+                    status: {enum: [running, paused]}
+            - type: 'null'
+    WorkoutTimerAction:
+      oneOf:
+        - type: object
+          required: [action, date, slot]
+          additionalProperties: false
+          properties:
+            action: {const: start}
+            date: {$ref: '#/components/schemas/PlanningDate'}
+            slot: {$ref: '#/components/schemas/Weekday'}
+        - type: object
+          required: [action, id, revision]
+          additionalProperties: false
+          properties:
+            action: {enum: [pause, resume, finish]}
+            id: {$ref: '#/components/schemas/WorkoutTimerId'}
+            revision: {$ref: '#/components/schemas/WorkoutTimerRevision'}
+    WorkoutTimerReceipt:
+      type: object
+      required: [action, serverNow, timer]
+      additionalProperties: false
+      properties:
+        action: {enum: [start, pause, resume, finish]}
+        serverNow: {type: integer, minimum: 0, description: Server sample time in whole Unix epoch seconds.}
+        timer: {$ref: '#/components/schemas/WorkoutTimer'}
+    WorkoutSchedule:
+      type: object
+      required: [from, through, today, planRevision, journalRevision, items]
+      additionalProperties: false
+      properties:
+        from: {$ref: '#/components/schemas/PlanningDate'}
+        through: {$ref: '#/components/schemas/PlanningDate'}
+        today: {$ref: '#/components/schemas/PlanningDate'}
+        planRevision: {$ref: '#/components/schemas/PlanRevision'}
+        journalRevision: {$ref: '#/components/schemas/PlanRevision'}
+        items:
+          type: array
+          minItems: 1
+          maxItems: 28
+          items: {$ref: '#/components/schemas/WorkoutScheduleDay'}
+    TrainingWeekReport:
+      type: object
+      required: [week, today, planRevision, journalRevision, items]
+      additionalProperties: false
+      properties:
+        week:
+          type: string
+          format: date
+          description: Monday of the selected week. The first supported date belongs to the week starting 1900-12-31.
+        today: {$ref: '#/components/schemas/PlanningDate'}
+        planRevision: {$ref: '#/components/schemas/PlanRevision'}
+        journalRevision: {$ref: '#/components/schemas/PlanRevision'}
+        items:
+          type: array
+          minItems: 1
+          maxItems: 7
+          description: Chronological dates in the week within the supported reporting window.
+          items: {$ref: '#/components/schemas/TrainingWeekDay'}
+    TrainingWeekDay:
+      type: object
+      required: [date, logged, schedule]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/PlanningDate'}
+        logged: {type: boolean, description: Whether training was recorded for the date. Always false for future dates.}
+        schedule:
+          anyOf:
+            - type: 'null'
+              description: Past dates show their journal flag only.
+            - type: object
+              required: [status, routine]
+              additionalProperties: false
+              properties:
+                status: {type: string, enum: [scheduled, rest, skipped, conditional, completed]}
+                routine:
+                  anyOf:
+                    - $ref: '#/components/schemas/ScheduledRoutine'
+                    - type: 'null'
+                  description: Present for scheduled or completed assignments. Future rotations are conditional.
+    ScheduledRoutine:
+      type: object
+      required: [id, name]
+      additionalProperties: false
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string, minLength: 1, maxLength: 80}
+    WorkoutScheduleDay:
+      type: object
+      required: [date, weekday, source, status, routine]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/PlanningDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        source: {type: string, enum: [override, program, rotation, weekly]}
+        status:
+          type: string
+          enum: [scheduled, rest, skipped, conditional, completed]
+          description: A skipped date has an explicit override. A completed date records today's completed rotation.
+        routine:
+          anyOf:
+            - $ref: '#/components/schemas/ScheduledRoutine'
+            - type: 'null'
+        program:
+          type: object
+          description: Present during an active program week, including a date override within that week.
+          required: [week, totalWeeks]
+          additionalProperties: false
+          properties:
+            week: {type: integer, minimum: 1, maximum: 16}
+            totalWeeks: {type: integer, minimum: 1, maximum: 16}
+    PlanRevision:
+      type: integer
+      minimum: 0
+      maximum: 9007199254740991
+    RoutineDraftInput:
+      type: object
+      required: [baseRevision, routine]
+      additionalProperties: false
+      properties:
+        baseRevision: {$ref: '#/components/schemas/PlanRevision'}
+        scheduleDate:
+          allOf: [{$ref: '#/components/schemas/PlanningDate'}]
+          description: Assign this routine on one reporting date today or later, after owner approval.
+        routine:
+          allOf:
+            - $ref: '#/components/schemas/Routine'
+            - properties:
+                exercises:
+                  minItems: 1
+                  description: Entries must use distinct exercise identifiers from the installed or custom library.
+    RoutineDraftReceipt:
+      type: object
+      required: [draftId, status, baseRevision, reviewPath]
+      additionalProperties: false
+      properties:
+        draftId: {type: string, pattern: '^[0-9a-f]{32}$'}
+        status: {type: string, const: pending}
+        baseRevision: {$ref: '#/components/schemas/PlanRevision'}
+        reviewPath:
+          type: string
+          pattern: '^/#routine-drafts(?:/[0-9a-f]{32})?$'
+          description: The Library link by default, or the exact proposal link when Prefer requests it.
+    Reps:
+      type: integer
+      minimum: 1
+      maximum: 99
+    DurationSeconds:
+      type: integer
+      minimum: 1
+      maximum: 86400
+    DistanceMeters:
+      type: number
+      minimum: 0.1
+      maximum: 1000000
+      description: Distance in meters. The stored value and receipt are rounded to the nearest 0.1 meter.
+    Resistance:
+      type: string
+      enum: [bodyweight, band-1, band-2, band-3, band-4, band-5, external-load]
+    Load:
+      type: number
+      minimum: 0
+      maximum: 2500
+    Unit:
+      type: string
+      enum: [kg, lb]
+    SetType:
+      type: string
+      enum: [warm-up, work, drop, failure]
+      description: An explicitly supplied work label and an omitted label have the same stored representation.
+    SetSide:
+      type: string
+      enum: [left, right]
+      description: The recorded side of the set. Sets without a side omit this property.
+    Rpe:
+      type: number
+      minimum: 1
+      maximum: 10
+      multipleOf: 0.5
+      description: The reported rating of perceived exertion. Omit when unknown.
+    Rir:
+      type: integer
+      minimum: 0
+      maximum: 10
+      description: Estimated additional reps at the end of a set. Requires recorded reps. Omit when unknown.
+    WorkoutSetInput:
+      allOf:
+        - $ref: '#/components/schemas/WorkoutSetValues'
+        - type: object
+          required: [date, exerciseId]
+          properties:
+            date: {$ref: '#/components/schemas/RecordDate'}
+            exerciseId: {$ref: '#/components/schemas/Identifier'}
+            side: {$ref: '#/components/schemas/SetSide'}
+      unevaluatedProperties: false
+    WorkoutSetMeasurements:
+      type: object
+      required: [resistance]
+      properties:
+        reps: {$ref: '#/components/schemas/Reps'}
+        durationSeconds: {$ref: '#/components/schemas/DurationSeconds'}
+        distanceMeters: {$ref: '#/components/schemas/DistanceMeters'}
+        resistance: {$ref: '#/components/schemas/Resistance'}
+        setType: {$ref: '#/components/schemas/SetType'}
+        rpe: {$ref: '#/components/schemas/Rpe'}
+        rir: {$ref: '#/components/schemas/Rir'}
+      dependentRequired:
+        rir: [reps]
+      anyOf:
+        - required: [reps]
+        - required: [durationSeconds]
+        - required: [distanceMeters]
+    WorkoutSetValues:
+      allOf: [{$ref: '#/components/schemas/WorkoutSetMeasurements'}]
+      description: >-
+        Use a numeric load and its unit together when a set has a measured load. A bodyweight or band set may
+        include an additional measured load while keeping its resistance type. External-load sets require the pair.
+      properties:
+        load: {$ref: '#/components/schemas/Load'}
+        unit: {$ref: '#/components/schemas/Unit'}
+      dependentRequired:
+        load: [unit]
+        unit: [load]
+      if:
+        properties:
+          resistance: {const: external-load}
+      then:
+        required: [load, unit]
+    WorkoutAdjustments:
+      type: object
+      additionalProperties: false
+      required: [date, revision, exerciseSwaps]
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        revision: {type: integer, minimum: 0}
+        exerciseSwaps:
+          type: object
+          maxProperties: 7
+          propertyNames: {$ref: '#/components/schemas/Weekday'}
+          additionalProperties:
+            type: object
+            minProperties: 1
+            maxProperties: 16
+            propertyNames: {$ref: '#/components/schemas/Identifier'}
+            additionalProperties: {$ref: '#/components/schemas/Identifier'}
+            description: Maps planned exercise IDs to distinct replacement IDs. Chains and cycles are excluded.
+    WorkoutDay:
+      type: object
+      required: [date, revision, slots]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        revision: {type: integer, minimum: 0}
+        slots:
+          type: object
+          description: Weekday slots are emitted Monday through Sunday. Exercises in each slot are ordered lexically by stored exercise ID.
+          maxProperties: 7
+          propertyNames: {$ref: '#/components/schemas/Weekday'}
+          additionalProperties:
+            type: array
+            minItems: 1
+            maxItems: 16
+            items:
+              type: object
+              required: [exerciseId, setCount]
+              additionalProperties: false
+              properties:
+                exerciseId: {$ref: '#/components/schemas/Identifier'}
+                setCount: {type: integer, minimum: 1, maximum: 8}
+    WorkoutSessions:
+      type: object
+      required: [from, through, revision, sessions]
+      additionalProperties: false
+      properties:
+        from: {$ref: '#/components/schemas/RecordDate'}
+        through: {$ref: '#/components/schemas/RecordDate'}
+        revision: {type: integer, minimum: 0}
+        sessions:
+          type: array
+          maxItems: 392
+          items:
+            type: object
+            required: [date, weekday, kind, exerciseCount, setCount]
+            additionalProperties: false
+            properties:
+              date: {$ref: '#/components/schemas/RecordDate'}
+              weekday: {$ref: '#/components/schemas/Weekday'}
+              kind: {type: string, enum: [quick, standard]}
+              exerciseCount: {type: integer, minimum: 1, maximum: 16}
+              setCount: {type: integer, minimum: 1, maximum: 128}
+    WorkoutSetSnapshot:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+      description: Opaque snapshot bound to the workout slot and current journal revision.
+    WorkoutHistory:
+      type: object
+      required: [exerciseId, through, sessions]
+      additionalProperties: false
+      properties:
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        through: {$ref: '#/components/schemas/RecordDate'}
+        sessions:
+          type: array
+          maxItems: 12
+          items:
+            type: object
+            required: [date, weekday, sets]
+            additionalProperties: false
+            properties:
+              date: {$ref: '#/components/schemas/RecordDate'}
+              weekday: {$ref: '#/components/schemas/Weekday'}
+              sets:
+                type: array
+                minItems: 1
+                maxItems: 8
+                items: {$ref: '#/components/schemas/WorkoutSetReceipt'}
+    WorkoutSetBatchInput:
+      type: object
+      required: [date, weekday, exerciseId, snapshot, sets]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        snapshot: {$ref: '#/components/schemas/WorkoutSetSnapshot'}
+        sets:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            allOf: [{$ref: '#/components/schemas/WorkoutSetValues'}]
+            properties:
+              side: {$ref: '#/components/schemas/SetSide'}
+            unevaluatedProperties: false
+    WorkoutSetBatchReceipt:
+      type: object
+      required: [date, weekday, exerciseId, sets]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        sets:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items: {$ref: '#/components/schemas/WorkoutSetReceipt'}
+    WorkoutSetRemoval:
+      type: object
+      required: [date, weekday, exerciseId, setNumber, snapshot]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        setNumber: {type: integer, minimum: 1, maximum: 8}
+        snapshot: {$ref: '#/components/schemas/WorkoutSetSnapshot'}
+        includeCustom:
+          type: boolean
+          default: false
+          description: Opt in to removing a set of a registered custom exercise. Requires routines:read.
+    WorkoutSetRemovalReceipt:
+      type: object
+      required: [date, weekday, exerciseId, setNumber, remainingSets]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        setNumber:
+          type: integer
+          minimum: 1
+          maximum: 8
+          description: The removed set's one-based ordinal before removal.
+        remainingSets: {type: integer, minimum: 0, maximum: 7}
+    WorkoutSetCorrection:
+      type: object
+      required: [date, weekday, exerciseId, setNumber, snapshot, replacement]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        setNumber: {type: integer, minimum: 1, maximum: 8}
+        snapshot: {$ref: '#/components/schemas/WorkoutSetSnapshot'}
+        includeCustom:
+          type: boolean
+          default: false
+          description: Opt in to correcting a registered custom exercise. Requires routines:read.
+        replacement:
+          allOf: [{$ref: '#/components/schemas/WorkoutSetMeasurements'}]
+          properties:
+            load:
+              anyOf:
+                - $ref: '#/components/schemas/Load'
+                - type: 'null'
+            unit:
+              anyOf:
+                - $ref: '#/components/schemas/Unit'
+                - type: 'null'
+            side:
+              description: Set the recorded side, send null to clear it, or omit to preserve the saved value.
+              anyOf:
+                - $ref: '#/components/schemas/SetSide'
+                - type: 'null'
+          if:
+            properties:
+              resistance: {const: external-load}
+          then:
+            required: [load, unit]
+            properties:
+              load: {$ref: '#/components/schemas/Load'}
+              unit: {$ref: '#/components/schemas/Unit'}
+          else:
+            oneOf:
+              - not:
+                  anyOf:
+                    - required: [load]
+                    - required: [unit]
+              - required: [load, unit]
+                properties:
+                  load: {$ref: '#/components/schemas/Load'}
+                  unit: {$ref: '#/components/schemas/Unit'}
+              - required: [load, unit]
+                properties:
+                  load: {type: 'null'}
+                  unit: {type: 'null'}
+          unevaluatedProperties: false
+    WorkoutSetList:
+      type: object
+      required: [date, weekday, exerciseId, snapshot, sets]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        snapshot: {$ref: '#/components/schemas/WorkoutSetSnapshot'}
+        sets:
+          type: array
+          maxItems: 8
+          items: {$ref: '#/components/schemas/WorkoutSetReceipt'}
+    WorkoutSetReceipt:
+      type: object
+      required: [date, weekday, exerciseId, setNumber, resistance]
+      additionalProperties: false
+      properties:
+        date: {$ref: '#/components/schemas/RecordDate'}
+        weekday: {$ref: '#/components/schemas/Weekday'}
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        setNumber: {type: integer, minimum: 1, maximum: 8}
+        reps: {$ref: '#/components/schemas/Reps'}
+        durationSeconds: {$ref: '#/components/schemas/DurationSeconds'}
+        distanceMeters: {$ref: '#/components/schemas/DistanceMeters'}
+        resistance: {$ref: '#/components/schemas/Resistance'}
+        load: {$ref: '#/components/schemas/Load'}
+        unit: {$ref: '#/components/schemas/Unit'}
+        setType: {type: string, enum: [warm-up, drop, failure]}
+        side: {$ref: '#/components/schemas/SetSide'}
+        rpe: {$ref: '#/components/schemas/Rpe'}
+        rir: {$ref: '#/components/schemas/Rir'}
+      dependentRequired:
+        rir: [reps]
+      anyOf:
+        - required: [reps]
+        - required: [durationSeconds]
+        - required: [distanceMeters]
+    TrainingWeek:
+      type: object
+      required: [weekStart, sessions, sets, reps, resistanceVolumeKg]
+      additionalProperties: false
+      properties:
+        weekStart: {type: string, format: date}
+        sessions: {type: integer, minimum: 0}
+        sets: {type: integer, minimum: 0}
+        reps: {type: integer, minimum: 0}
+        resistanceVolumeKg: {type: number, minimum: 0}
+    WorkoutDurationReport:
+      type: object
+      required: [week, today, weeks, comparison, daily]
+      additionalProperties: false
+      properties:
+        week:
+          type: string
+          format: date
+          description: Monday of the selected reporting week after capping future requests.
+        today: {$ref: '#/components/schemas/RecordDate'}
+        weeks:
+          type: array
+          minItems: 4
+          maxItems: 26
+          description: Weekly totals from oldest to newest, ending with the selected week.
+          items: {$ref: '#/components/schemas/WorkoutDurationWeek'}
+        comparison: {$ref: '#/components/schemas/WorkoutDurationComparison'}
+        daily:
+          type: array
+          maxItems: 7
+          description: Dates in the selected week with at least one included duration entry, in ascending order.
+          items: {$ref: '#/components/schemas/WorkoutDurationDay'}
+    WorkoutDurationWeek:
+      type: object
+      required: [week, seconds, sessions, days]
+      additionalProperties: false
+      properties:
+        week: {type: string, format: date}
+        seconds:
+          type: [integer, 'null']
+          minimum: 0
+          description: Elapsed seconds. A recorded zero counts. Null means the week has no included duration entries.
+        sessions: {type: integer, minimum: 0}
+        days: {type: integer, minimum: 0, maximum: 7, description: Distinct dates with at least one included duration entry.}
+    WorkoutDurationComparison:
+      type: object
+      required: [week, through, seconds, sessions, days]
+      additionalProperties: false
+      properties:
+        week: {type: string, format: date, description: Monday of the week before the selected week.}
+        through:
+          type: string
+          format: date
+          description: Inclusive last comparison date. Uses the same weekday as today for the current week or Sunday for a past week.
+        seconds:
+          type: [integer, 'null']
+          minimum: 0
+          description: Elapsed seconds. A recorded zero counts. Null means the comparison period has no included duration entries.
+        sessions: {type: integer, minimum: 0}
+        days: {type: integer, minimum: 0, maximum: 7, description: Distinct dates with at least one included duration entry.}
+    WorkoutDurationDay:
+      type: object
+      required: [date, seconds, sessions]
+      additionalProperties: false
+      properties:
+        date: {type: string, format: date}
+        seconds: {type: integer, minimum: 0, description: Combined elapsed seconds for all included duration entries on the date.}
+        sessions: {type: integer, minimum: 1}
+    ExerciseProgress:
+      type: object
+      required: [exerciseId, through, revision, weekStarts, items, nextOffset]
+      additionalProperties: false
+      properties:
+        exerciseId: {$ref: '#/components/schemas/Identifier'}
+        through: {$ref: '#/components/schemas/RecordDate'}
+        revision: {type: integer, minimum: 0, maximum: 9007199254740991}
+        weekStarts:
+          type: array
+          minItems: 1
+          maxItems: 16
+          description: All requested week starts in ascending order, including weeks without matching work.
+          items: {type: string, format: date}
+        items:
+          type: array
+          maxItems: 24
+          items: {$ref: '#/components/schemas/ExerciseProgressGroup'}
+        nextOffset: {type: [integer, 'null'], minimum: 0, maximum: 6272}
+    ExerciseProgressGroup:
+      type: object
+      required: [group, resistance, side, weeks]
+      additionalProperties: false
+      dependentRequired:
+        load: [unit]
+        unit: [load]
+      allOf:
+        - if:
+            properties:
+              resistance: {const: external-load}
+          then:
+            required: [load, unit]
+      properties:
+        group: {type: integer, minimum: 1, maximum: 6272}
+        resistance: {type: string, enum: [bodyweight, band-1, band-2, band-3, band-4, band-5, external-load]}
+        side: {type: string, enum: [left, right, unlabelled]}
+        load: {type: number, minimum: 0, maximum: 2500}
+        unit: {type: string, enum: [kg, lb]}
+        weeks:
+          type: array
+          minItems: 1
+          maxItems: 16
+          description: Matching weeks in ascending order. Weeks without matching work are absent here.
+          items: {$ref: '#/components/schemas/ExerciseProgressWeek'}
+    ExerciseProgressWeek:
+      type: object
+      required: [weekStart, sets]
+      additionalProperties: false
+      anyOf:
+        - required: [reps]
+        - required: [durationSeconds]
+        - required: [distanceMeters]
+      properties:
+        weekStart: {type: string, format: date}
+        sets: {type: integer, minimum: 1, maximum: 392}
+        reps: {$ref: '#/components/schemas/ExerciseProgressCount'}
+        durationSeconds: {$ref: '#/components/schemas/ExerciseProgressCount'}
+        distanceMeters:
+          type: object
+          required: [total, sets]
+          additionalProperties: false
+          properties:
+            total: {type: number, minimum: 0.1, description: Rounded to the nearest tenth of a meter.}
+            sets: {type: integer, minimum: 1, maximum: 392}
+    ExerciseProgressCount:
+      type: object
+      required: [total, sets]
+      additionalProperties: false
+      properties:
+        total: {type: integer, minimum: 1}
+        sets: {type: integer, minimum: 1, maximum: 392}

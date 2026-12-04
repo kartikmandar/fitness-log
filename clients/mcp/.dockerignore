@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!LICENSE
+!README.md
+!pyproject.toml
+!uv.lock
+!verify_runtime.py
+!src/
+!src/fitness_log_mcp/
+!src/fitness_log_mcp/*.py
+!notices/
+!notices/*
