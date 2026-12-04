@@ -1,6 +1,7 @@
 clients/android/gradlew text eol=lf
 clients/android/gradlew.bat text eol=crlf
 app/animations/viewer.js -whitespace linguist-generated=true
+app/data/catalog.json text eol=lf
 app/data/CATALOG-LICENSES.txt text eol=lf
 docs/catalog/openexercisedb-attribution.md text eol=lf
 tools/catalog-sources/wger-compatibility-title-credits.json text eol=lf

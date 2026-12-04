@@ -180,7 +180,8 @@ jobs:
         run: |
           java -version
           grep -Fx 'JAVA_RUNTIME_VERSION="21.0.13.1+2-LTS"' "$JAVA_HOME/release"
-          sdkmanager --sdk_root="$ANDROID_HOME" 'platforms;android-36.1' 'build-tools;36.1.0' 'cmdline-tools;latest'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+            'platforms;android-36.1' 'build-tools;36.1.0'
       - name: Compile both APKs and run Android unit tests
         working-directory: clients/android
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest

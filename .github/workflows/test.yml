@@ -75,6 +75,24 @@ jobs:
             aarch64:linux/aarch64|aarch64:linux/arm64) architecture=arm64 ;;
             *) printf 'Docker Engine platform %s does not match the Linux runner architecture %s.\n' "$engine_platform" "$host_arch" >&2; exit 1 ;;
           esac
+          # The built-in Buildx driver needs the containerd store to export a Docker tar.
+          if ! docker info --format '{{.DriverStatus}}' | grep -Fq io.containerd.snapshotter.v1; then
+            sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          config_path = Path('/etc/docker/daemon.json')
+          config = json.loads(config_path.read_text()) if config_path.exists() else {}
+          config.setdefault('features', {})['containerd-snapshotter'] = True
+          config_path.write_text(json.dumps(config, indent=2) + '\n')
+          PY
+            sudo dockerd --validate --config-file /etc/docker/daemon.json
+            sudo systemctl restart docker
+          fi
+          if ! docker info --format '{{.DriverStatus}}' | grep -Fq io.containerd.snapshotter.v1; then
+            printf 'Docker did not enable the containerd image store required for package export.\n' >&2
+            exit 1
+          fi
           docker compose config --quiet
           checkout="$(mktemp -d)"
           trap 'rm -rf -- "$checkout"' EXIT
