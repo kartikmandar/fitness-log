@@ -4,6 +4,7 @@ app/animations/viewer.js -whitespace linguist-generated=true
 app/data/catalog.json text eol=lf
 app/data/CATALOG-LICENSES.txt text eol=lf
 docs/catalog/openexercisedb-attribution.md text eol=lf
+tools/catalog-sources/fitness-log-variants.json text eol=lf
 tools/catalog-sources/wger-compatibility-title-credits.json text eol=lf
 tools/catalog-sources/wger-renamed-title-credits.json text eol=lf
 clients/mcp/notices/*.txt -text -whitespace
