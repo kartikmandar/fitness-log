@@ -1,12 +1,12 @@
 package org.fitnesslog.health
 
 import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.changes.Change
 import androidx.health.connect.client.changes.DeletionChange
 import androidx.health.connect.client.changes.UpsertionChange
 import androidx.health.connect.client.permission.HealthPermission.Companion.PERMISSION_READ_HEALTH_DATA_HISTORY
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.request.ChangesTokenRequest
-import androidx.health.connect.client.response.ChangesResponse
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.IOException
@@ -44,6 +44,12 @@ internal data class WeightChangeMonitor(
     val deferredWeightEvidence: Map<LocalDate, Set<WeightEvidence>> = emptyMap(),
 )
 
+private data class WeightChangePage(
+    val changes: List<Change>,
+    val nextChangesToken: String,
+    val hasMore: Boolean,
+)
+
 internal sealed interface WeightCorrectionResult {
     data class Continue(
         val token: String,
@@ -77,18 +83,19 @@ internal suspend fun inspectWeightChanges(
     val weightPermission = ReviewedMetric.WEIGHT.readPermission
     val granted = client.permissionController.getGrantedPermissions()
     if (weightPermission !in granted) return WeightCorrectionResult.NeedWeightAccess
-    var changePage = try {
+    val first = try {
         client.getChanges(monitor.token)
     } catch (_: IllegalArgumentException) {
         return WeightCorrectionResult.Continue(startWeightTracking(client), hasMore = false, expired = true,
             deferredWeightEvidence = monitor.deferredWeightEvidence)
     }
-    if (changePage.changesTokenExpired) {
+    if (first.changesTokenExpired) {
         return WeightCorrectionResult.Continue(startWeightTracking(client), hasMore = false, expired = true,
             deferredWeightEvidence = monitor.deferredWeightEvidence)
     }
 
     val visited = mutableSetOf(monitor.token)
+    var changePage = WeightChangePage(first.changes, first.nextChangesToken, first.hasMore)
     for (pageNumber in 1..MAX_WEIGHT_REVIEW_PAGES) {
         evaluateWeightChanges(client, zone, monitor, clock, granted, changePage)?.let { return it }
         // A deletion on a later page may settle whether the unseen candidate still exists.
@@ -121,7 +128,7 @@ internal suspend fun inspectWeightChanges(
         if (next.changes.filterIsInstance<UpsertionChange>().any { it.record.metadata.id in deletedEarlier }) {
             return WeightCorrectionResult.ChangedDuringReview
         }
-        changePage = ChangesResponse(changePage.changes + next.changes, next.nextChangesToken, next.hasMore, false)
+        changePage = WeightChangePage(changePage.changes + next.changes, next.nextChangesToken, next.hasMore)
     }
     return WeightCorrectionResult.ChangedDuringReview
 }
@@ -133,7 +140,7 @@ private suspend fun evaluateWeightChanges(
     monitor: WeightChangeMonitor,
     clock: Clock,
     granted: Set<String>,
-    changePage: ChangesResponse,
+    changePage: WeightChangePage,
 ): WeightCorrectionResult? {
     val deleted = changePage.changes.filterIsInstance<DeletionChange>().mapTo(mutableSetOf()) { it.recordId }
     val edits = changePage.changes.filterIsInstance<UpsertionChange>()

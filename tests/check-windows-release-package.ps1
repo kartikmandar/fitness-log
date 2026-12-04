@@ -258,28 +258,18 @@ with tarfile.open(sys.argv[2]) as archive:
         if ($LASTEXITCODE -ne 0) { throw 'Source archive preflight or extraction failed.' }
     }
     if (-not $extractInPython) {
-        # Keep Windows tar arguments ASCII. Open the literal archive and extraction directory with .NET.
-        $tarStart = [Diagnostics.ProcessStartInfo]::new($tarCommand, '-xf -')
-        $tarStart.WorkingDirectory = $extracted
-        $tarStart.UseShellExecute = $false
-        $tarStart.RedirectStandardInput = $true
-        $archiveStream = [IO.File]::OpenRead($archive)
-        try {
-            $extract = [Diagnostics.Process]::Start($tarStart)
-            try {
-                try {
-                    $archiveStream.CopyTo($extract.StandardInput.BaseStream)
-                } finally {
-                    $extract.StandardInput.Close()
-                    $extract.WaitForExit()
-                }
-                if ($extract.ExitCode -ne 0) { throw 'Source archive extraction failed.' }
-            } finally {
-                $extract.Dispose()
-            }
-        } finally {
-            $archiveStream.Dispose()
-        }
+        # Windows PowerShell's redirected text input can prefix its encoding preamble.
+        # Pass the archive as a binary file handle to tar and keep its arguments ASCII.
+        $extractSource = @'
+import subprocess
+import sys
+
+tar, archive, destination = sys.argv[1:]
+with open(archive, 'rb') as stream:
+    subprocess.run([tar, '-xf', '-'], cwd=destination, stdin=stream, check=True)
+'@
+        & $python.Source @pythonArgs -I -c $extractSource $tarCommand $archive $extracted
+        if ($LASTEXITCODE -ne 0) { throw 'Source archive extraction failed.' }
     }
     # Git bounds GIT_DIR to PATH_MAX - 40 UTF-8 bytes even with core.longpaths.
     # Keep the original long extraction tree and audit this independent checkout in user-local scratch.
